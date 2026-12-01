@@ -2537,22 +2537,27 @@ CREATE POLICY "Allow public write dalisi"
   ON public.dalisi_portal_state FOR ALL
   USING (true) WITH CHECK (true);
 
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT ALL ON TABLE public.dalisi_portal_state TO anon, authenticated;
+
 DO $$
 BEGIN
   ALTER PUBLICATION supabase_realtime ADD TABLE public.dalisi_portal_state;
 EXCEPTION
   WHEN duplicate_object THEN NULL;
-END $$;</pre>
+END $$;
+
+NOTIFY pgrst, 'reload schema';</pre>
             </div>
 
             <div class="customizer-grid" style="margin-bottom:10px;">
               <div>
                 <label>SUPABASE_URL (ใช้ได้เฉพาะ URL สาธารณะ):</label>
-                <input type="url" id="supabaseUrlInput" placeholder="https://xxxxx.supabase.co" style="font-family:monospace; font-size:0.84rem;">
+                <input type="url" id="supabaseUrlInput" placeholder="https://xxxxx.supabase.co" style="width:100%; box-sizing:border-box; font-family:monospace; font-size:0.84rem;">
               </div>
               <div>
                 <label>ชื่อตาราง (Table Name):</label>
-                <input type="text" id="supabaseTableInput" value="dalisi_portal_state" placeholder="dalisi_portal_state" style="font-family:monospace; font-size:0.84rem;">
+                <input type="text" id="supabaseTableInput" value="dalisi_portal_state" placeholder="dalisi_portal_state" style="width:100%; box-sizing:border-box; font-family:monospace; font-size:0.84rem;">
               </div>
               <div style="grid-column: 1 / -1;">
                 <label>SUPABASE_ANON_KEY / Publishable Key (คีย์สาธารณะเท่านั้น):</label>
@@ -2705,11 +2710,8 @@ window.__BAKED_INITIAL_CASES__ = null;
     function buildSupabaseHeaders(cfg, extraHeaders) {
       const apiKey = String((cfg && (cfg.publishableKey || cfg.anonKey)) || '').trim();
       const headers = { 'apikey': apiKey };
-      // Only send JWT Bearer token when key is JWT (eyJ...) or fallback JWT anonKey exists
       if (apiKey.startsWith('eyJ')) {
         headers['Authorization'] = 'Bearer ' + apiKey;
-      } else if (cfg && cfg.anonKey && String(cfg.anonKey).startsWith('eyJ')) {
-        headers['Authorization'] = 'Bearer ' + String(cfg.anonKey).trim();
       }
       if (extraHeaders) {
         Object.assign(headers, extraHeaders);
@@ -2804,13 +2806,23 @@ window.__BAKED_INITIAL_CASES__ = null;
 
     function formatSupabaseErrorMessage(status, bodyText) {
       const msg = String(bodyText || '');
-      if (status === 404 || msg.includes('PGRST205') || msg.includes('does not exist') || msg.includes('42P01')) {
-        return 'ยังไม่ได้สร้างตาราง "dalisi_portal_state" ใน Supabase (กรุณารัน SQL ในแท็บเผยแพร่ขึ้นเว็บ)';
+      let detail = msg;
+      try {
+        const parsed = JSON.parse(msg);
+        detail = [parsed.code, parsed.message, parsed.hint].filter(Boolean).join(' - ') || msg;
+      } catch (e) {}
+      const shortDetail = detail ? ' [' + String(detail).slice(0, 140) + ']' : '';
+
+      if (msg.includes('PGRST205')) {
+        return 'Supabase ยังไม่รีเฟรช Schema Cache สำหรับตาราง "dalisi_portal_state" (กรุณารัน NOTIFY pgrst, \'reload schema\'; หรือรัน SQL ชุดล่าสุดอีกครั้ง)' + shortDetail;
       }
-      if (status === 401 || status === 403 || msg.includes('42501') || msg.toLowerCase().includes('row-level security')) {
-        return 'Supabase ปฏิเสธสิทธิ์เข้าถึง (RLS / Key) กรุณารัน SQL ตั้ง Policy ในแท็บเผยแพร่ขึ้นเว็บ';
+      if (status === 404 || msg.includes('does not exist') || msg.includes('42P01')) {
+        return 'ยังไม่พบตาราง "dalisi_portal_state" ใน Supabase โปรเจกต์นี้ (กรุณาตรวจสอบว่าเลือกโปรเจกต์ ufvoptbbijccklbxsyvp แล้วรัน SQL ในแท็บเผยแพร่ขึ้นเว็บ)' + shortDetail;
       }
-      return 'เชื่อมต่อ Supabase ไม่สำเร็จ (' + (status || 'Network Error') + ')';
+      if (status === 401 || status === 403 || msg.includes('42501') || msg.toLowerCase().includes('row-level security') || msg.toLowerCase().includes('permission denied')) {
+        return 'Supabase ปฏิเสธสิทธิ์เข้าถึง (RLS / GRANT / Key) กรุณารัน SQL ชุดล่าสุดเพื่อเปิด GRANT และ Policy' + shortDetail;
+      }
+      return 'เชื่อมต่อ Supabase ไม่สำเร็จ (' + (status || 'Network Error') + ')' + shortDetail;
     }
 
     async function pullAllFromSupabase(showNotify) {
