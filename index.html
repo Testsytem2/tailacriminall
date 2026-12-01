@@ -2537,7 +2537,12 @@ CREATE POLICY "Allow public write dalisi"
   ON public.dalisi_portal_state FOR ALL
   USING (true) WITH CHECK (true);
 
-ALTER PUBLICATION supabase_realtime ADD TABLE public.dalisi_portal_state;</pre>
+DO $$
+BEGIN
+  ALTER PUBLICATION supabase_realtime ADD TABLE public.dalisi_portal_state;
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
+END $$;</pre>
             </div>
 
             <div class="customizer-grid" style="margin-bottom:10px;">
