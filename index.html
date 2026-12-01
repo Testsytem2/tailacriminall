@@ -81,9 +81,38 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #22c55e;
+      background: #f59e0b;
       margin-right: 6px;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.75);
+    }
+    .db-status-dot.connected {
+      background: #22c55e;
       box-shadow: 0 0 8px #22c55e;
+    }
+    .db-status-dot.offline {
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.75);
+    }
+    .sync-warning-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #f59e0b;
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: #78350f;
+    }
+    .sync-step-list {
+      margin: 0.6rem 0 0 1.2rem;
+      padding: 0;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #44372c;
     }
 
     /* Header & Navigation */
@@ -1557,8 +1586,8 @@
   <!-- Realtime Sync & Admin Bar -->
   <div class="db-sync-bar">
     <div style="display:flex; align-items:center;">
-      <span class="db-status-dot" id="syncDot"></span>
-      <span id="syncText">ระบบฐานข้อมูล Real-time: พร้อมทำงาน (ซิงค์อัตโนมัติ)</span>
+      <span class="db-status-dot offline" id="syncDot"></span>
+      <span id="syncText">โหมดบันทึกเฉพาะเครื่องนี้ (Local) — ยังไม่ได้เชื่อมต่อ Cloud ซิงค์ทุกคน</span>
     </div>
     <div style="font-size: 0.78rem; opacity: 0.9;">
       <span id="adminStatusBadge"><i class="fas fa-lock"></i> สถานะ: ประชาชนทั่วไป</span>
@@ -2017,7 +2046,16 @@
 
       <!-- Admin Management Panel -->
       <div id="adminPanelContent" style="display: none;">
-        
+        <div id="adminLocalOnlyNotice" class="sync-warning-banner" style="display: none;">
+          <div>
+            <strong><i class="fas fa-triangle-exclamation" style="color:#d97706;"></i> แจ้งเตือนสำคัญสำหรับผู้ดูแลเว็บ:</strong>
+            ขณะนี้ระบบยังทำงานใน <strong>โหมดเฉพาะเบราว์เซอร์เครื่องนี้ (Local Mode)</strong> — การแก้ไขข้อความ ประกาศ หรือคดี จะยังไม่ไปแสดงบนเครื่องของคนอื่นจนกว่าจะเชื่อมต่อ Firebase หรือส่งออกไฟล์อัปโหลดใหม่
+          </div>
+          <button type="button" class="btn-gold" style="padding: 7px 14px; font-size: 0.86rem; white-space:nowrap;" onclick="switchAdminTab('publishsync')">
+            <i class="fas fa-cloud-arrow-up"></i> ตั้งค่าซิงค์ทุกคน / ส่งออกเว็บ
+          </button>
+        </div>
+
         <!-- Admin Sub-navigation -->
         <div class="admin-subnav">
           <button class="admin-subnav-btn active" id="btnSubnavCases" onclick="switchAdminTab('cases')">
@@ -2040,6 +2078,9 @@
           </button>
           <button class="admin-subnav-btn" id="btnSubnavAuditLogs" onclick="switchAdminTab('auditlogs')">
             <i class="fas fa-clock-rotate-left"></i> ประวัติใช้งานเจ้าหน้าที่
+          </button>
+          <button class="admin-subnav-btn" id="btnSubnavPublishSync" onclick="switchAdminTab('publishsync')">
+            <i class="fas fa-cloud-arrow-up"></i> เผยแพร่ขึ้นเว็บ / ซิงค์ทุกคน
           </button>
         </div>
 
@@ -2455,6 +2496,70 @@
             </div>
           </div>
         </div>
+
+        <!-- TAB 8: เผยแพร่ขึ้นเว็บ & เชื่อมต่อ Firebase Real-time ให้ทุกคนเห็นตรงกัน -->
+        <div id="adminTabPublishSync" style="display: none;">
+          <div class="customizer-box" id="publishSyncStatusBox" style="border-left: 5px solid #f59e0b; background: #fffdf7;">
+            <h4 style="margin-bottom:6px;"><i class="fas fa-satellite-dish"></i> สถานะการซิงค์ข้อมูลข้ามเครื่อง (ทุกคนที่เข้าเว็บ)</h4>
+            <p id="publishSyncStatusDesc" style="font-size:0.92rem; margin:0; color:#554;">
+              กำลังตรวจสอบสถานะการเชื่อมต่อ...
+            </p>
+          </div>
+
+          <div class="customizer-box">
+            <h4><i class="fas fa-fire"></i> วิธีที่ 1 (แนะนำที่สุด): เชื่อมต่อ Firebase Realtime Database (ฟรี — แก้ปุ๊บทุกคนเห็นทันที)</h4>
+            <p style="font-size:0.88rem; color:#554; margin-bottom:8px;">
+              เมื่อเชื่อมต่อ Firebase แล้ว ทั้งข้อมูลเว็บ ประกาศ รหัสผ่านที่สร้าง และคดีที่มีคนยื่นแจ้งความเข้ามาจากเครื่องอื่น จะถูกเก็บไว้บน Cloud เดียวกันและอัปเดตให้ทุกคนเห็นตรงกันอัตโนมัติ:
+            </p>
+            <ol class="sync-step-list">
+              <li>เข้าไปที่ <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer" style="color:var(--primary-crimson); font-weight:700;">Firebase Console</a> → สร้างโปรเจกต์ใหม่</li>
+              <li>เมนูซ้ายเลือก <strong>Build &gt; Realtime Database</strong> → กด Create Database → เลือก <strong>Start in test mode</strong> (เพื่อให้หน้าเว็บอ่าน/เขียนได้)</li>
+              <li>เข้าที่รูปเฟือง <strong>Project Settings</strong> → เลื่อนลงด้านล่างเพิ่ม Web App (ไอคอน <code>&lt;/&gt;</code>) → คัดลอกโค้ด <code>firebaseConfig</code> มาวางในช่องด้านล่างนี้</li>
+              <li>กด <strong>"เชื่อมต่อ &amp; ส่งข้อมูลขึ้น Firebase"</strong> แล้วกดปุ่ม <strong>"ดาวน์โหลด index.html ที่มี Firebase พร้อมอัปโหลด"</strong> นำไปวางบนโฮสต์แทนไฟล์เดิม (ทำครั้งเดียว ต่อไปแก้ในเว็บได้ทันที)</li>
+            </ol>
+
+            <div style="margin-top:1rem;">
+              <label style="font-weight:700; display:block; margin-bottom:6px; color:var(--deep-red);">วางโค้ด firebaseConfig (JSON หรือ JS จาก Firebase Console):</label>
+              <textarea id="firebaseConfigPasteInput" rows="7" style="width:100%; font-family:monospace; font-size:0.84rem; padding:10px; border:1px solid #d4b98c; border-radius:8px; box-sizing:border-box;" placeholder='{
+  "apiKey": "AIzaSy...",
+  "authDomain": "your-project.firebaseapp.com",
+  "databaseURL": "https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app",
+  "projectId": "your-project",
+  "storageBucket": "your-project.appspot.com",
+  "messagingSenderId": "123456789",
+  "appId": "1:123456789:web:abcdef"
+}'></textarea>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              <button type="button" class="btn-gold" onclick="applyFirebaseConfigFromInput()">
+                <i class="fas fa-plug-circle-check"></i> เชื่อมต่อ &amp; ทดสอบ Firebase ทันที
+              </button>
+              <button type="button" class="action-btn-sm" onclick="pushLocalDataToFirebase()" style="background:#f0fdf4; border-color:#86efac; color:#166534;">
+                <i class="fas fa-cloud-arrow-up"></i> ส่งข้อมูลบนเครื่องนี้ขึ้น Firebase ทันที
+              </button>
+              <button type="button" class="action-btn-sm" onclick="clearFirebaseConfigOverride()" style="color:#991b1b; border-color:#fca5a5;">
+                <i class="fas fa-unlink"></i> ล้างค่า Firebase บนเครื่องนี้
+              </button>
+            </div>
+          </div>
+
+          <div class="customizer-box">
+            <h4><i class="fas fa-file-export"></i> วิธีที่ 2 (ไม่ต้องใช้ Firebase): ส่งออกไฟล์ index.html ที่รวมข้อมูลล่าสุดทั้งหมดแล้ว</h4>
+            <p style="font-size:0.88rem; color:#554; margin-bottom:1rem;">
+              หากไม่สะดวกตั้งค่า Firebase ท่านสามารถแก้ไขข้อความ รูปภาพ ประกาศ กองงาน บุคลากร รหัสผ่าน หรือคดีให้เสร็จในเบราว์เซอร์นี้ แล้วกดปุ่มด้านล่างเพื่อดาวน์โหลดไฟล์ <strong>index.html ฉบับใหม่</strong> ที่มีข้อมูลทั้งหมดฝังอยู่ในไฟล์ จากนั้นนำไปอัปโหลดทับไฟล์เดิมบนเว็บโฮสต์เพื่อให้ทุกคนเห็นข้อมูลล่าสุดตรงกันทันที
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn-gold" onclick="exportBakedPortalHtml()">
+                <i class="fas fa-download"></i> ดาวน์โหลด index.html ฉบับอัปเดตล่าสุด (พร้อมอัปขึ้นเว็บ)
+              </button>
+              <label class="action-btn-sm" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:8px 14px;" title="ใช้กรณีเปิดจากไฟล์ในเครื่อง (file://) แล้วเบราว์เซอร์บล็อกการอ่านไฟล์ต้นฉบับอัตโนมัติ">
+                <i class="fas fa-file-code"></i> เลือกไฟล์ index.html ต้นฉบับเพื่อฝังข้อมูล (กรณีเปิดแบบ file://)
+                <input type="file" id="exportFallbackFileInput" accept=".html,.htm" style="display:none;" onchange="exportBakedPortalHtmlFromFile(this)">
+              </label>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2512,34 +2617,179 @@
     </div>
   </footer>
 
+  <!-- Baked Portal Data (Populated automatically when exported for static hosting) -->
+  <script id="portalBakedData">
+/* __BAKED_PORTAL_DATA_START__ */
+window.__BAKED_VERSION__ = "";
+window.__BAKED_SITE_CONFIG__ = null;
+window.__BAKED_INITIAL_CASES__ = null;
+/* __BAKED_PORTAL_DATA_END__ */
+  </script>
+
   <!-- Application Logic & Customization Engine -->
   <script>
     /* ========================================================
-       1. FIREBASE REALTIME SYNC
+       1. FIREBASE REALTIME SYNC & BAKED DATA HYDRATION
        ======================================================== */
+/* __FIREBASE_CONFIG_START__ */
     const firebaseConfig = {
-      apiKey: "",
-      authDomain: "",
-      databaseURL: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
+      apiKey: "AIzaSyC5MME2_urpE3eGnmg1uSbG0JH5HivCtBE",
+      authDomain: "tailacriminall.firebaseapp.com",
+      databaseURL: "https://tailacriminall-default-rtdb.firebaseio.com",
+      projectId: "tailacriminall",
+      storageBucket: "tailacriminall.firebasestorage.app",
+      messagingSenderId: "7767333555",
+      appId: "1:7767333555:web:00ea8b507e2b65580ceec6",
+      measurementId: "G-075MRDJ65K"
     };
+/* __FIREBASE_CONFIG_END__ */
+
+    const FIREBASE_OVERRIDE_KEY = 'dalisi_firebase_override';
+    const BAKED_VERSION_KEY = 'dalisi_baked_version';
+
+    function getActiveFirebaseConfig() {
+      if (firebaseConfig && firebaseConfig.apiKey && firebaseConfig.databaseURL) {
+        return { ...firebaseConfig, _source: 'embedded' };
+      }
+      try {
+        const raw = localStorage.getItem(FIREBASE_OVERRIDE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.apiKey && parsed.databaseURL) {
+            return { ...parsed, _source: 'override' };
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
 
     let fbDatabase = null;
     let isFirebaseReady = false;
+    let isFirebaseConnected = false;
 
-    if (firebaseConfig.apiKey && firebaseConfig.databaseURL) {
-      try {
-        firebase.initializeApp(firebaseConfig);
-        fbDatabase = firebase.database();
-        isFirebaseReady = true;
-        document.getElementById('syncText').innerText = "ระบบเชื่อมต่อ Firebase Cloud Real-time สำเร็จ";
-      } catch (err) {
-        console.warn("Firebase Init Error:", err);
+    function updateSyncStatusIndicator(state, customMsg) {
+      const dot = document.getElementById('syncDot');
+      const txt = document.getElementById('syncText');
+      if (dot) {
+        dot.classList.remove('connected', 'offline');
+        dot.classList.add(state === 'connected' ? 'connected' : 'offline');
+      }
+      if (txt) {
+        if (customMsg) {
+          txt.innerText = customMsg;
+        } else if (state === 'connected') {
+          txt.innerText = 'เชื่อมต่อ Firebase Cloud Real-time แล้ว (ซิงค์ทุกคนอัตโนมัติ)';
+        } else {
+          txt.innerText = 'โหมดบันทึกเฉพาะเครื่องนี้ (Local) — ยังไม่ได้เชื่อมต่อ Cloud ซิงค์ทุกคน';
+        }
+      }
+      renderPublishSyncStatusBox();
+    }
+
+    function normalizeFirebaseArray(val, fallback) {
+      if (Array.isArray(val)) return val;
+      if (val && typeof val === 'object') {
+        const keys = Object.keys(val).sort((a, b) => Number(a) - Number(b));
+        return keys.map(k => val[k]);
+      }
+      return Array.isArray(fallback) ? fallback : [];
+    }
+
+    function normalizeSiteConfigFromRemote(raw) {
+      const merged = { ...defaultSiteConfig, ...(raw || {}) };
+      merged.accessCodes = normalizeFirebaseArray(raw && raw.accessCodes, []);
+      merged.announcements = normalizeFirebaseArray(raw && raw.announcements, defaultSiteConfig.announcements);
+      merged.divisions = normalizeFirebaseArray(raw && raw.divisions, defaultSiteConfig.divisions);
+      merged.personnel = normalizeFirebaseArray(raw && raw.personnel, defaultSiteConfig.personnel);
+      merged.categories = normalizeFirebaseArray(raw && raw.categories, defaultSiteConfig.categories);
+      merged.formFields = normalizeFirebaseArray(raw && raw.formFields, defaultSiteConfig.formFields);
+      merged.aboutMedia = normalizeFirebaseArray(raw && raw.aboutMedia, defaultSiteConfig.aboutMedia);
+      return merged;
+    }
+
+    function normalizeCasesFromRemote(raw) {
+      const arr = normalizeFirebaseArray(raw, []);
+      return arr.map(c => ({
+        ...c,
+        history: normalizeFirebaseArray(c && c.history, []),
+        images: normalizeFirebaseArray(c && c.images, [])
+      }));
+    }
+
+    function reportFirebaseWriteError(err) {
+      console.warn('Firebase write error:', err);
+      const code = err && (err.code || err.message || '');
+      if (String(code).toUpperCase().includes('PERMISSION_DENIED')) {
+        alert('⚠️ Firebase ปฏิเสธการบันทึกข้อมูล (PERMISSION_DENIED)\nกรุณาตรวจสอบแท็บ Rules ของ Realtime Database ใน Firebase Console ให้เปิดสิทธิ์อ่าน/เขียนที่ถูกต้อง');
       }
     }
+
+    function initFirebaseSync(cfgObj) {
+      const activeCfg = cfgObj || getActiveFirebaseConfig();
+      if (!activeCfg || typeof firebase === 'undefined' || !firebase.initializeApp) {
+        isFirebaseReady = false;
+        isFirebaseConnected = false;
+        updateSyncStatusIndicator('offline');
+        return false;
+      }
+      try {
+        const { _source, ...cleanCfg } = activeCfg;
+        let app;
+        if (firebase.apps && firebase.apps.length > 0) {
+          app = firebase.app();
+          const curOpts = app.options || {};
+          if (curOpts.databaseURL !== cleanCfg.databaseURL || curOpts.apiKey !== cleanCfg.apiKey) {
+            app = firebase.initializeApp(cleanCfg, 'dalisi_' + Date.now());
+          }
+        } else {
+          app = firebase.initializeApp(cleanCfg);
+        }
+        fbDatabase = app.database();
+        isFirebaseReady = true;
+        updateSyncStatusIndicator('connected', 'กำลังเชื่อมต่อ Firebase Cloud Real-time...');
+
+        fbDatabase.ref('.info/connected').on('value', (snap) => {
+          isFirebaseConnected = !!snap.val();
+          updateSyncStatusIndicator(
+            isFirebaseConnected ? 'connected' : 'offline',
+            isFirebaseConnected
+              ? 'เชื่อมต่อ Firebase Cloud Real-time แล้ว (ซิงค์ทุกคนอัตโนมัติ)'
+              : 'ขาดการเชื่อมต่อ Firebase ชั่วคราว (กำลังลองเชื่อมต่อใหม่...)'
+          );
+        });
+
+        attachFirebaseListeners();
+        return true;
+      } catch (err) {
+        console.warn('Firebase Init Error:', err);
+        isFirebaseReady = false;
+        isFirebaseConnected = false;
+        updateSyncStatusIndicator('offline', 'เชื่อมต่อ Firebase ไม่สำเร็จ — กรุณาตรวจสอบ firebaseConfig');
+        return false;
+      }
+    }
+
+    function hydrateBakedDefaultsIfNeeded() {
+      const bakedVer = typeof window.__BAKED_VERSION__ === 'string' ? window.__BAKED_VERSION__.trim() : '';
+      if (!bakedVer) return;
+      if (isFirebaseReady) return; // Cloud takes precedence when configured
+      try {
+        const prevVer = localStorage.getItem(BAKED_VERSION_KEY) || '';
+        if (prevVer !== bakedVer) {
+          if (window.__BAKED_SITE_CONFIG__ && typeof window.__BAKED_SITE_CONFIG__ === 'object') {
+            localStorage.setItem('dalisi_site_config', JSON.stringify(window.__BAKED_SITE_CONFIG__));
+          }
+          if (Array.isArray(window.__BAKED_INITIAL_CASES__)) {
+            localStorage.setItem('dalisi_crime_cases', JSON.stringify(window.__BAKED_INITIAL_CASES__));
+          }
+          localStorage.setItem(BAKED_VERSION_KEY, bakedVer);
+        }
+      } catch (e) {
+        console.warn('Hydrate baked data warning:', e);
+      }
+    }
+
+    hydrateBakedDefaultsIfNeeded();
 
     /* ========================================================
        2. DEFAULT CONFIGURATION (รหัสผ่าน: Gomahya & สถานที่ทำการ)
@@ -2763,7 +3013,7 @@
       }
       applySiteConfig(cfg);
       if (isFirebaseReady && fbDatabase) {
-        fbDatabase.ref('siteConfig').set(cfg);
+        fbDatabase.ref('siteConfig').set(cfg).catch(reportFirebaseWriteError);
       }
       window.dispatchEvent(new Event('storage'));
       return true;
@@ -3165,7 +3415,7 @@
         localStorage.setItem(AUDIT_LOGS_KEY, JSON.stringify(trimmed));
       } catch(e) {}
       if (isFirebaseReady && fbDatabase) {
-        fbDatabase.ref('auditLogs').set(trimmed);
+        fbDatabase.ref('auditLogs').set(trimmed).catch(reportFirebaseWriteError);
       }
       renderAdminAuditLogs();
     }
@@ -3394,7 +3644,7 @@
       updateStats();
       window.dispatchEvent(new Event('storage'));
       if (isFirebaseReady && fbDatabase) {
-        fbDatabase.ref('cases').set(data);
+        fbDatabase.ref('cases').set(data).catch(reportFirebaseWriteError);
       }
       return true;
     }
@@ -3409,18 +3659,25 @@
       showToast("⚡ ข้อมูลได้รับการอัปเดตแบบ Real-time");
     });
 
-    if (isFirebaseReady && fbDatabase) {
+    let firebaseListenersAttachedForDb = null;
+    function attachFirebaseListeners() {
+      if (!isFirebaseReady || !fbDatabase) return;
+      if (firebaseListenersAttachedForDb === fbDatabase) return;
+      firebaseListenersAttachedForDb = fbDatabase;
+
       fbDatabase.ref('auditLogs').on('value', (snapshot) => {
         const val = snapshot.val();
         if (val) {
-          localStorage.setItem(AUDIT_LOGS_KEY, JSON.stringify(val));
+          const normalized = normalizeFirebaseArray(val, []);
+          try { localStorage.setItem(AUDIT_LOGS_KEY, JSON.stringify(normalized)); } catch(e) {}
           renderAdminAuditLogs();
         }
       });
       fbDatabase.ref('cases').on('value', (snapshot) => {
         const val = snapshot.val();
         if (val) {
-          localStorage.setItem("dalisi_crime_cases", JSON.stringify(val));
+          const normalized = normalizeCasesFromRemote(val);
+          try { localStorage.setItem("dalisi_crime_cases", JSON.stringify(normalized)); } catch(e) {}
           renderRegistryTable();
           renderOfficerTable();
           renderMySubmittedCases();
@@ -3430,10 +3687,240 @@
       fbDatabase.ref('siteConfig').on('value', (snapshot) => {
         const val = snapshot.val();
         if (val) {
-          localStorage.setItem("dalisi_site_config", JSON.stringify(val));
-          applySiteConfig(val);
+          const normalized = normalizeSiteConfigFromRemote(val);
+          try { localStorage.setItem("dalisi_site_config", JSON.stringify(normalized)); } catch(e) {}
+          applySiteConfig(normalized);
+          if (isAdminLoggedIn) {
+            renderAdminAccessCodesList();
+            renderAdminAnnouncementsList();
+          }
         }
       });
+    }
+
+    initFirebaseSync();
+
+    function parseFirebaseConfigInput(rawText) {
+      const text = String(rawText || '').trim();
+      if (!text) return null;
+      // Try pure JSON first
+      try {
+        const parsed = JSON.parse(text);
+        if (parsed && typeof parsed === 'object' && parsed.apiKey && parsed.databaseURL) return parsed;
+      } catch (e) {}
+
+      // Extract object fields from pasted JS snippet: apiKey: "...", databaseURL: "..."
+      const keys = ['apiKey', 'authDomain', 'databaseURL', 'projectId', 'storageBucket', 'messagingSenderId', 'appId'];
+      const extracted = {};
+      keys.forEach(k => {
+        const re = new RegExp('["\\x27]?' + k + '["\\x27]?\\s*:\\s*["\\x27]([^"\\x27]+)["\\x27]');
+        const m = text.match(re);
+        if (m) extracted[k] = m[1].trim();
+      });
+      if (extracted.apiKey && extracted.databaseURL) {
+        return {
+          apiKey: extracted.apiKey || '',
+          authDomain: extracted.authDomain || '',
+          databaseURL: extracted.databaseURL || '',
+          projectId: extracted.projectId || '',
+          storageBucket: extracted.storageBucket || '',
+          messagingSenderId: extracted.messagingSenderId || '',
+          appId: extracted.appId || ''
+        };
+      }
+      return null;
+    }
+
+    function renderPublishSyncStatusBox() {
+      const box = document.getElementById('publishSyncStatusBox');
+      const desc = document.getElementById('publishSyncStatusDesc');
+      const adminNotice = document.getElementById('adminLocalOnlyNotice');
+      const pasteInp = document.getElementById('firebaseConfigPasteInput');
+      const activeCfg = getActiveFirebaseConfig();
+
+      if (adminNotice) {
+        adminNotice.style.display = (isAdminLoggedIn && currentUserRole === 'admin' && !isFirebaseReady) ? 'flex' : 'none';
+      }
+
+      if (pasteInp && !pasteInp.value.trim() && activeCfg) {
+        const { _source, ...displayCfg } = activeCfg;
+        pasteInp.value = JSON.stringify(displayCfg, null, 2);
+      }
+
+      if (!box || !desc) return;
+
+      if (isFirebaseReady && activeCfg) {
+        const isEmbedded = activeCfg._source === 'embedded';
+        box.style.borderLeftColor = '#16a34a';
+        box.style.background = '#f0fdf4';
+        desc.innerHTML = isEmbedded
+          ? '✅ <strong>เชื่อมต่อ Firebase Cloud Real-time แล้ว (ฝังในไฟล์เว็บเรียบร้อย)</strong> — ทุกคนที่เข้าเว็บจะเห็นการแก้ไขและคดีใหม่ตรงกันทันที'
+          : '⚠️ <strong>เชื่อมต่อ Firebase บนเบราว์เซอร์เครื่องนี้แล้ว (โหมดทดสอบ)</strong> — กดปุ่ม <strong>"ส่งข้อมูลบนเครื่องนี้ขึ้น Firebase"</strong> แล้วกด <strong>"ดาวน์โหลด index.html"</strong> นำไปอัปโหลดทับบนโฮสต์ เพื่อให้เครื่องของคนอื่นเชื่อมต่อ Firebase เดียวกันโดยอัตโนมัติ';
+      } else {
+        box.style.borderLeftColor = '#f59e0b';
+        box.style.background = '#fffdf7';
+        desc.innerHTML = '⚠️ <strong>ยังไม่ได้เชื่อมต่อ Cloud Sync (ตอนนี้ทำงานเฉพาะในเบราว์เซอร์เครื่องนี้)</strong> — คนอื่นที่เข้าเว็บไซต์จะยังไม่เห็นข้อมูลที่ท่านแก้ไขใน Admin จนกว่าจะตั้งค่า <strong>วิธีที่ 1 (Firebase)</strong> หรือส่งออกไฟล์ใหม่ด้วย <strong>วิธีที่ 2</strong>';
+      }
+    }
+
+    function applyFirebaseConfigFromInput() {
+      if (currentUserRole !== 'admin') {
+        alert('⚠️ เฉพาะผู้ดูแลระบบสูงสุด (Admin) เท่านั้น');
+        return;
+      }
+      const inp = document.getElementById('firebaseConfigPasteInput');
+      const parsed = parseFirebaseConfigInput(inp ? inp.value : '');
+      if (!parsed) {
+        alert('ไม่สามารถอ่านค่า firebaseConfig ได้ กรุณาตรวจสอบว่ามี "apiKey" และ "databaseURL" ครบถ้วน');
+        return;
+      }
+      try {
+        localStorage.setItem(FIREBASE_OVERRIDE_KEY, JSON.stringify(parsed));
+      } catch (e) {}
+
+      const ok = initFirebaseSync({ ...parsed, _source: 'override' });
+      if (ok) {
+        renderPublishSyncStatusBox();
+        showToast('✓ เชื่อมต่อ Firebase บนเครื่องนี้สำเร็จ! อย่าลืมกดส่งข้อมูลขึ้น Cloud และดาวน์โหลด index.html ไปอัปทับ');
+      } else {
+        alert('เชื่อมต่อ Firebase ไม่สำเร็จ กรุณาตรวจสอบค่า firebaseConfig อีกครั้ง');
+      }
+    }
+
+    function pushLocalDataToFirebase() {
+      if (currentUserRole !== 'admin') {
+        alert('⚠️ เฉพาะผู้ดูแลระบบสูงสุด (Admin) เท่านั้น');
+        return;
+      }
+      if (!isFirebaseReady || !fbDatabase) {
+        alert('⚠️ กรุณาเชื่อมต่อ Firebase ก่อนกดส่งข้อมูลขึ้น Cloud');
+        return;
+      }
+      const cfg = getSiteConfig();
+      const cases = getCases();
+      const logs = getAuditLogs();
+      Promise.all([
+        fbDatabase.ref('siteConfig').set(cfg),
+        fbDatabase.ref('cases').set(cases),
+        fbDatabase.ref('auditLogs').set(logs)
+      ]).then(() => {
+        showToast('☁️ ส่งข้อมูลหน้าเว็บ ประกาศ และคดีทั้งหมดขึ้น Firebase Cloud เรียบร้อยแล้ว!');
+      }).catch(reportFirebaseWriteError);
+    }
+
+    function clearFirebaseConfigOverride() {
+      if (currentUserRole !== 'admin') return;
+      localStorage.removeItem(FIREBASE_OVERRIDE_KEY);
+      if (firebaseConfig && firebaseConfig.apiKey && firebaseConfig.databaseURL) {
+        initFirebaseSync();
+      } else {
+        fbDatabase = null;
+        isFirebaseReady = false;
+        isFirebaseConnected = false;
+        updateSyncStatusIndicator('offline');
+      }
+      const pasteInp = document.getElementById('firebaseConfigPasteInput');
+      if (pasteInp && !(firebaseConfig && firebaseConfig.apiKey)) pasteInp.value = '';
+      showToast('ล้างค่า Firebase ทดสอบบนเครื่องนี้แล้ว');
+    }
+
+    function replaceMarkedSection(rawHtml, startMarker, endMarker, innerCode) {
+      const startIdx = rawHtml.indexOf(startMarker);
+      const endIdx = rawHtml.indexOf(endMarker);
+      if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) {
+        throw new Error('ไม่พบตำแหน่งมาร์กเกอร์ในไฟล์ต้นฉบับ (' + startMarker + ')');
+      }
+      return rawHtml.slice(0, startIdx + startMarker.length) + '\n' + innerCode + '\n' + rawHtml.slice(endIdx);
+    }
+
+    function safeJsonForInlineScript(obj) {
+      return JSON.stringify(obj)
+        .replace(/</g, '\\u003c')
+        .replace(/>/g, '\\u003e')
+        .replace(/&/g, '\\u0026')
+        .replace(/\u2028/g, '\\u2028')
+        .replace(/\u2029/g, '\\u2029');
+    }
+
+    function buildBakedPortalHtml(rawSourceHtml) {
+      const versionStamp = 'v_' + new Date().toISOString();
+      const cfg = getSiteConfig();
+      const cases = getCases();
+
+      const bakedPayload = [
+        'window.__BAKED_VERSION__ = ' + safeJsonForInlineScript(versionStamp) + ';',
+        'window.__BAKED_SITE_CONFIG__ = ' + safeJsonForInlineScript(cfg) + ';',
+        'window.__BAKED_INITIAL_CASES__ = ' + safeJsonForInlineScript(cases) + ';'
+      ].join('\n');
+
+      let outHtml = replaceMarkedSection(
+        rawSourceHtml,
+        '/* __BAKED_PORTAL_DATA_START__ */',
+        '/* __BAKED_PORTAL_DATA_END__ */',
+        bakedPayload
+      );
+
+      const activeFb = getActiveFirebaseConfig();
+      if (activeFb) {
+        const { _source, ...cleanFb } = activeFb;
+        const fbCode = '    const firebaseConfig = ' + JSON.stringify(cleanFb, null, 6).replace(/\n\}$/, '\n    }') + ';';
+        outHtml = replaceMarkedSection(
+          outHtml,
+          '/* __FIREBASE_CONFIG_START__ */',
+          '/* __FIREBASE_CONFIG_END__ */',
+          fbCode
+        );
+      }
+      return outHtml;
+    }
+
+    function triggerHtmlFileDownload(content, filename) {
+      const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename || 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    async function exportBakedPortalHtml() {
+      if (currentUserRole !== 'admin') {
+        alert('⚠️ เฉพาะผู้ดูแลระบบสูงสุด (Admin) เท่านั้น');
+        return;
+      }
+      try {
+        const cleanUrl = window.location.href.split('#')[0].split('?')[0];
+        const resp = await fetch(cleanUrl, { cache: 'no-store' });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const rawHtml = await resp.text();
+        const finalHtml = buildBakedPortalHtml(rawHtml);
+        triggerHtmlFileDownload(finalHtml, 'index.html');
+        showToast('✓ ดาวน์โหลดไฟล์ index.html ฉบับอัปเดตล่าสุดเรียบร้อย! นำไปอัปทับบนเว็บโฮสต์ได้เลย');
+      } catch (err) {
+        alert('ไม่สามารถอ่านไฟล์ต้นฉบับอัตโนมัติได้ (มักเกิดเมื่อเปิดไฟล์แบบ file:// ในเครื่อง)\nกรุณากดปุ่ม "เลือกไฟล์ index.html ต้นฉบับเพื่อฝังข้อมูล" ข้างๆ แทนครับ');
+      }
+    }
+
+    function exportBakedPortalHtmlFromFile(fileInput) {
+      if (currentUserRole !== 'admin') return;
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const rawHtml = ev.target && ev.target.result;
+          const finalHtml = buildBakedPortalHtml(rawHtml);
+          triggerHtmlFileDownload(finalHtml, 'index.html');
+          showToast('✓ ฝังข้อมูลล่าสุดลงใน index.html และดาวน์โหลดเรียบร้อยแล้ว!');
+        } catch (err) {
+          alert('ไฟล์ที่เลือกไม่ใช่ไฟล์ index.html ของระบบนี้ หรือขาดมาร์กเกอร์: ' + err.message);
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+      if (fileInput) fileInput.value = '';
     }
 
     /* ========================================================
@@ -3489,6 +3976,7 @@
       const btnAnn = document.getElementById('btnSubnavAnnouncements');
       const btnCodes = document.getElementById('btnSubnavAccessCodes');
       const btnAudit = document.getElementById('btnSubnavAuditLogs');
+      const btnPublish = document.getElementById('btnSubnavPublishSync');
 
       const tabCases = document.getElementById('adminTabCases');
       const tabCust = document.getElementById('adminTabCustomizer');
@@ -3497,6 +3985,7 @@
       const tabAnn = document.getElementById('adminTabAnnouncements');
       const tabCodes = document.getElementById('adminTabAccessCodes');
       const tabAudit = document.getElementById('adminTabAuditLogs');
+      const tabPublish = document.getElementById('adminTabPublishSync');
 
       // Enforce permission per tab
       if (tabKey === 'cases' && !canAccessCasesTab()) return;
@@ -3506,9 +3995,10 @@
       if (tabKey === 'announcements' && !hasPermission('editAnnouncements')) return;
       if (tabKey === 'accesscodes' && !hasPermission('manageCodes')) return;
       if (tabKey === 'auditlogs' && !hasPermission('viewAuditLogs')) return;
+      if (tabKey === 'publishsync' && currentUserRole !== 'admin') return;
 
-      [btnCases, btnCust, btnDiv, btnForm, btnAnn, btnCodes, btnAudit].forEach(b => { if (b) b.classList.remove('active'); });
-      [tabCases, tabCust, tabDiv, tabForm, tabAnn, tabCodes, tabAudit].forEach(t => { if (t) t.style.display = 'none'; });
+      [btnCases, btnCust, btnDiv, btnForm, btnAnn, btnCodes, btnAudit, btnPublish].forEach(b => { if (b) b.classList.remove('active'); });
+      [tabCases, tabCust, tabDiv, tabForm, tabAnn, tabCodes, tabAudit, tabPublish].forEach(t => { if (t) t.style.display = 'none'; });
 
       if (tabKey === 'cases') {
         if (btnCases) btnCases.classList.add('active');
@@ -3539,6 +4029,10 @@
         if (tabAudit) tabAudit.style.display = 'block';
         populateAuditActorFilter();
         renderAdminAuditLogs();
+      } else if (tabKey === 'publishsync') {
+        if (btnPublish) btnPublish.classList.add('active');
+        if (tabPublish) tabPublish.style.display = 'block';
+        renderPublishSyncStatusBox();
       }
     }
 
@@ -3558,6 +4052,7 @@
       const subnavAnn = document.getElementById('btnSubnavAnnouncements');
       const subnavCodes = document.getElementById('btnSubnavAccessCodes');
       const subnavAudit = document.getElementById('btnSubnavAuditLogs');
+      const subnavPublish = document.getElementById('btnSubnavPublishSync');
       const clearAuditBtn = document.getElementById('btnClearAuditLogs');
       const aboutEditBtn = document.getElementById('aboutInlineEditBtn');
       const annInlineBtn = document.getElementById('announcementsInlineManageBtn');
@@ -3591,7 +4086,9 @@
         if (subnavAnn) subnavAnn.style.display = allowAnn ? 'inline-flex' : 'none';
         if (subnavCodes) subnavCodes.style.display = allowCodes ? 'inline-flex' : 'none';
         if (subnavAudit) subnavAudit.style.display = allowAudit ? 'inline-flex' : 'none';
+        if (subnavPublish) subnavPublish.style.display = currentUserRole === 'admin' ? 'inline-flex' : 'none';
         if (clearAuditBtn) clearAuditBtn.style.display = currentUserRole === 'admin' ? 'inline-flex' : 'none';
+        renderPublishSyncStatusBox();
         if (aboutEditBtn) aboutEditBtn.style.display = allowCust ? 'inline-flex' : 'none';
         if (annInlineBtn) annInlineBtn.style.display = allowAnn ? 'inline-flex' : 'none';
         if (homeAnnBtn) homeAnnBtn.style.display = allowAnn ? 'inline-flex' : 'none';
@@ -3627,7 +4124,7 @@
         else if (allowCodes) switchAdminTab('accesscodes');
         else if (allowAudit) switchAdminTab('auditlogs');
         else {
-          [document.getElementById('adminTabCases'), document.getElementById('adminTabCustomizer'), document.getElementById('adminTabDivisions'), document.getElementById('adminTabFormConfig'), document.getElementById('adminTabAnnouncements'), document.getElementById('adminTabAccessCodes'), document.getElementById('adminTabAuditLogs')].forEach(t => { if (t) t.style.display = 'none'; });
+          [document.getElementById('adminTabCases'), document.getElementById('adminTabCustomizer'), document.getElementById('adminTabDivisions'), document.getElementById('adminTabFormConfig'), document.getElementById('adminTabAnnouncements'), document.getElementById('adminTabAccessCodes'), document.getElementById('adminTabAuditLogs'), document.getElementById('adminTabPublishSync')].forEach(t => { if (t) t.style.display = 'none'; });
         }
 
         renderRegistryTable();
@@ -3644,6 +4141,7 @@
         if (homeOrderBtn) homeOrderBtn.style.display = 'none';
         if (shortcutCodeBtn) shortcutCodeBtn.style.display = 'none';
         renderAllAnnouncements();
+        renderPublishSyncStatusBox();
       }
     }
 
