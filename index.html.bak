@@ -1,0 +1,3195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>กรมอาญาแห่งพระราชอาณาจักร (ต้าหลี่ซื่อ 大理寺)</title>
+  <!-- Google Fonts: Sarabun, Maitree, Noto Serif SC, Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Maitree:wght@400;600;700&family=Noto+Serif+SC:wght@600;900&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Firebase App & Database SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  
+  <style>
+    :root {
+      --primary-crimson: #8B0000;
+      --deep-red: #580808;
+      --imperial-gold: #D4AF37;
+      --gold-light: #F7E7A9;
+      --gold-dark: #a17807;
+      --ink-black: #121010;
+      --ink-charcoal: #1e1919;
+      --parchment: #fcf9f2;
+      --parchment-card: #f6efe0;
+      --parchment-border: #dcc7a8;
+      --text-main: #271c19;
+      --text-muted: #695850;
+      --jade-green: #1d7446;
+      --status-pending: #b45309;
+      --status-accepted: #15803d;
+      --status-investigating: #7e22ce;
+      --status-warrant: #c2410c;
+      --status-trial: #0284c7;
+      --status-verdict: #047857;
+      --shadow-chinese: 0 8px 24px rgba(88, 8, 8, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Sarabun', 'Maitree', sans-serif;
+      background-color: var(--parchment);
+      color: var(--text-main);
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 10% 15%, rgba(212, 175, 55, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 90% 85%, rgba(139, 0, 0, 0.05) 0%, transparent 45%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chinese-border-top {
+      height: 7px;
+      background: linear-gradient(90deg, #4a0303, #D4AF37, #8B0000, #F7E7A9, #8B0000, #D4AF37, #4a0303);
+    }
+
+    .db-sync-bar {
+      background: #251212;
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      padding: 6px 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .db-status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      margin-right: 6px;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(180deg, #161111 0%, #2a1111 100%);
+      color: var(--gold-light);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      border-bottom: 2px solid var(--imperial-gold);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1.5rem;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .emblem-icon {
+      width: 52px;
+      height: 52px;
+      border: 2px solid var(--imperial-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #9b0505 30%, #3e0404 100%);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.5);
+      position: relative;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .emblem-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .emblem-icon span.chinese-char {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+    }
+
+    .brand-text h1 {
+      font-family: 'Maitree', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #fff8e7;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--imperial-gold);
+      letter-spacing: 1.2px;
+      font-family: 'Cinzel', serif;
+    }
+
+    nav.nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #ede2d3;
+      padding: 8px 14px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      color: var(--imperial-gold);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .nav-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 15%;
+      width: 70%;
+      height: 3px;
+      background: var(--imperial-gold);
+      border-radius: 2px;
+      box-shadow: 0 0 8px var(--imperial-gold);
+    }
+
+    .nav-btn.officer-btn {
+      border: 1px solid var(--imperial-gold);
+      background: rgba(139, 0, 0, 0.55);
+      color: #ffe08a;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 20px;
+    }
+
+    .nav-btn.officer-btn:hover {
+      background: var(--primary-crimson);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--imperial-gold);
+      color: var(--imperial-gold);
+      font-size: 1.3rem;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Hero Section (หน้าแรก) */
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(135deg, rgba(18, 8, 8, 0.92) 0%, rgba(92, 6, 6, 0.88) 55%, rgba(28, 6, 6, 0.95) 100%),
+                  url('https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #fff;
+      padding: 5rem 1.5rem 4.5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--imperial-gold);
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .hero-banner::before {
+      content: "大理寺";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Noto Serif SC', serif;
+      font-size: 18vw;
+      color: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 1;
+      font-weight: 900;
+    }
+
+    .hero-content {
+      max-width: 950px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .chinese-tagline {
+      display: inline-block;
+      border: 1px solid var(--imperial-gold);
+      padding: 4px 20px;
+      border-radius: 30px;
+      font-size: 0.92rem;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      background: rgba(0, 0, 0, 0.45);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title {
+      font-family: 'Maitree', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #fff9e6;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+      margin-bottom: 1.1rem;
+      line-height: 1.25;
+    }
+
+    .hero-title span {
+      color: var(--imperial-gold);
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: #ebdcd0;
+      margin-bottom: 2.4rem;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #a67c05 100%);
+      color: #260a08;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 4px;
+      text-decoration: none;
+      border: 1px solid #ffe28a;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.45);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #f7e7a9 0%, #d4af37 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.65);
+    }
+
+    .btn-crimson {
+      background: rgba(139, 0, 0, 0.85);
+      color: #fff;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 4px;
+      border: 1px solid var(--imperial-gold);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-crimson:hover {
+      background: #8b0000;
+      color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    /* Container & Section Switching */
+    main.main-container {
+      max-width: 1280px;
+      margin: 2.5rem auto;
+      padding: 0 1.2rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease-in-out;
+    }
+
+    .page-section.active-page {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Traditional Section Headers */
+    .traditional-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .traditional-header h2 {
+      font-family: 'Maitree', serif;
+      font-size: 2.1rem;
+      color: var(--deep-red);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .traditional-header .chinese-seal {
+      display: inline-block;
+      font-family: 'Noto Serif SC', serif;
+      background: var(--primary-crimson);
+      color: var(--gold-light);
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      border: 1px solid var(--imperial-gold);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .traditional-header .ornament-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .ornament-line .line {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--imperial-gold), transparent);
+    }
+
+    .ornament-line i {
+      color: var(--imperial-gold);
+      font-size: 0.9rem;
+    }
+
+    .traditional-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-top: 6px;
+    }
+
+    /* Cards & Oriental Box Styles */
+    .oriental-card {
+      background: var(--parchment-card);
+      border: 1px solid var(--parchment-border);
+      border-radius: 8px;
+      padding: 1.8rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .oriental-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--primary-crimson);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid #ebd8bd;
+      border-radius: 8px;
+      padding: 1.4rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(139, 0, 0, 0.05);
+      border-top: 4px solid var(--primary-crimson);
+      transition: transform 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .stat-icon {
+      font-size: 1.8rem;
+      color: var(--primary-crimson);
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--deep-red);
+      font-family: 'Cinzel', serif;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Personnel Grid */
+    .personnel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .person-card {
+      background: #fff;
+      border: 1px solid #ebd9bf;
+      border-radius: 8px;
+      padding: 1.8rem 1.4rem;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .person-card:hover {
+      border-color: var(--imperial-gold);
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(139, 0, 0, 0.12);
+    }
+
+    .person-avatar {
+      width: 105px;
+      height: 105px;
+      border-radius: 50%;
+      margin: 0 auto 1.2rem;
+      border: 3px solid var(--imperial-gold);
+      padding: 3px;
+      background: #fbf5ea;
+      object-fit: cover;
+    }
+
+    .person-seal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      border: 1px solid #c28b8b;
+      color: var(--primary-crimson);
+      padding: 2px 8px;
+      font-size: 0.8rem;
+      border-radius: 3px;
+      font-family: 'Noto Serif SC', serif;
+      background: #fff6f6;
+    }
+
+    .person-name {
+      font-family: 'Maitree', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--deep-red);
+      margin-bottom: 4px;
+    }
+
+    .person-role {
+      color: var(--gold-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .person-dept {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      background: #fdf6ec;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    /* Divisions */
+    .division-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .division-card {
+      background: #fff;
+      border: 1px solid #ebd9bf;
+      border-radius: 8px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid var(--deep-red);
+      position: relative;
+    }
+
+    .div-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .div-icon {
+      width: 50px;
+      height: 50px;
+      background: #f9eedc;
+      color: var(--primary-crimson);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      border: 1px solid #e2cbab;
+    }
+
+    .division-card h3 {
+      font-family: 'Maitree', serif;
+      color: var(--deep-red);
+      font-size: 1.3rem;
+    }
+
+    .division-card ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 1rem;
+    }
+
+    .division-card li {
+      padding: 6px 0;
+      font-size: 0.95rem;
+      color: #4a3e3d;
+      border-bottom: 1px dashed #eee0cf;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .division-card li i {
+      color: var(--imperial-gold);
+      font-size: 0.85rem;
+    }
+
+    /* Forms */
+    .form-container {
+      background: #fff;
+      border: 1px solid #e3d2be;
+      border-radius: 10px;
+      padding: 2.2rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      max-width: 850px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .form-chinese-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--imperial-gold);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner-tl { top: 8px; left: 8px; border-width: 3px 0 0 3px; }
+    .corner-tr { top: 8px; right: 8px; border-width: 3px 3px 0 0; }
+    .corner-bl { bottom: 8px; left: 8px; border-width: 0 0 3px 3px; }
+    .corner-br { bottom: 8px; right: 8px; border-width: 0 3px 3px 0; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--deep-red);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    input[type="text"], input[type="tel"], input[type="date"], input[type="password"], select, textarea {
+      padding: 10px 14px;
+      border: 1px solid #d5c3aa;
+      border-radius: 5px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.95rem;
+      background: #faf6ef;
+      transition: all 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-crimson);
+      box-shadow: 0 0 6px rgba(139, 0, 0, 0.25);
+      background: #fff;
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-pending { background: #fef3c7; color: var(--status-pending); border: 1px solid #fde68a; }
+    .status-accepted { background: #dcfce7; color: var(--status-accepted); border: 1px solid #86efac; }
+    .status-investigating { background: #f3e8ff; color: var(--status-investigating); border: 1px solid #d8b4fe; }
+    .status-warrant { background: #ffedd5; color: var(--status-warrant); border: 1px solid #fed7aa; }
+    .status-trial { background: #e0f2fe; color: var(--status-trial); border: 1px solid #bae6fd; }
+    .status-verdict { background: #d1fae5; color: var(--status-verdict); border: 1px solid #a7f3d0; }
+
+    /* Search & Tables */
+    .search-bar-wrap {
+      display: flex;
+      gap: 10px;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+
+    .search-bar-wrap input {
+      flex: 1;
+      padding: 12px 18px;
+      font-size: 1rem;
+      border: 2px solid var(--imperial-gold);
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .case-table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #e3d3bd;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    table.case-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    table.case-table th {
+      background: #251010;
+      color: var(--gold-light);
+      padding: 14px 16px;
+      font-weight: 600;
+      white-space: nowrap;
+      border-bottom: 2px solid var(--imperial-gold);
+    }
+
+    table.case-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f0e2cf;
+      color: #332624;
+      vertical-align: middle;
+    }
+
+    table.case-table tr:hover {
+      background: #faf4e8;
+    }
+
+    .action-btn-sm {
+      background: #fff;
+      border: 1px solid var(--imperial-gold);
+      color: var(--deep-red);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .action-btn-sm:hover {
+      background: var(--deep-red);
+      color: #fff;
+    }
+
+    .officer-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: #fdf5e7;
+      padding: 1.2rem 1.5rem;
+      border-radius: 8px;
+      border: 1px solid #e8d7c0;
+    }
+
+    .tab-status-filter {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 6px 14px;
+      border: 1px solid #d4c1a7;
+      background: #fff;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .filter-btn.active {
+      background: var(--deep-red);
+      color: #fff;
+      border-color: var(--deep-red);
+    }
+
+    /* Status Tick Control Box (6 สถานะ) */
+    .status-tick-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      min-width: 280px;
+    }
+
+    .status-tick-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid #dcd1be;
+      background: #faf6f0;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .status-tick-label:hover {
+      background: #f1e6d4;
+    }
+
+    .status-tick-label.active-tick-accepted { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .status-tick-label.active-tick-pending { background: #fef3c7; color: #9a3412; border-color: #fde68a; }
+    .status-tick-label.active-tick-investigating { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+    .status-tick-label.active-tick-warrant { background: #ffedd5; color: #c2410c; border-color: #fed7aa; }
+    .status-tick-label.active-tick-trial { background: #e0f2fe; color: #0284c7; border-color: #bae6fd; }
+    .status-tick-label.active-tick-verdict { background: #d1fae5; color: #047857; border-color: #a7f3d0; }
+
+    .admin-auth-card {
+      background: #fff;
+      border: 2px solid var(--imperial-gold);
+      border-radius: 10px;
+      padding: 2.5rem 1.8rem;
+      max-width: 480px;
+      margin: 3rem auto;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .admin-subnav {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #e3d3bd;
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-subnav-btn {
+      background: #faf4e8;
+      border: 1px solid #dfcfb9;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--deep-red);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .admin-subnav-btn.active {
+      background: var(--deep-red);
+      color: #fff;
+      border-color: var(--deep-red);
+    }
+
+    .customizer-box {
+      background: #fff;
+      border: 1px solid #e3d2be;
+      border-radius: 8px;
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .customizer-box h4 {
+      color: var(--deep-red);
+      font-family: 'Maitree', serif;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #ebd9bf;
+      padding-bottom: 8px;
+    }
+
+    .customizer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .preview-thumbnail {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      margin-top: 6px;
+    }
+
+    /* Modal dialog */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      border-radius: 10px;
+      border: 2px solid var(--imperial-gold);
+      overflow: hidden;
+      box-shadow: 0 10px 32px rgba(0,0,0,0.45);
+      animation: modalZoom 0.25s ease-out;
+    }
+
+    @keyframes modalZoom {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-head {
+      background: #251010;
+      color: var(--gold-light);
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--imperial-gold);
+    }
+
+    .modal-head h3 {
+      font-family: 'Maitree', serif;
+      font-size: 1.35rem;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      color: var(--imperial-gold);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .history-timeline {
+      margin-top: 1.2rem;
+      border-left: 2px solid var(--imperial-gold);
+      padding-left: 1.4rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.2rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.78rem;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary-crimson);
+      border: 2px solid var(--imperial-gold);
+    }
+
+    .timeline-time {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-text {
+      font-size: 0.95rem;
+      color: #333;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #191212;
+      color: #ffe08a;
+      border: 1px solid var(--imperial-gold);
+      padding: 12px 22px;
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 3000;
+      animation: toastSlide 0.3s ease;
+    }
+
+    @keyframes toastSlide {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    footer {
+      background: #151010;
+      color: #b5a498;
+      border-top: 3px solid var(--imperial-gold);
+      padding: 2.5rem 1.5rem 1.5rem;
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-col h4 {
+      color: var(--gold-light);
+      font-family: 'Maitree', serif;
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-col p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #332626;
+      padding-top: 1.2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #8c7b70;
+    }
+
+    @media (max-width: 900px) {
+      .top-bar {
+        padding: 0.7rem 1rem;
+      }
+      .mobile-toggle {
+        display: block;
+      }
+      nav.nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #1c1010;
+        flex-direction: column;
+        padding: 1rem;
+        border-bottom: 2px solid var(--imperial-gold);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+      }
+      nav.nav-menu.show {
+        display: flex;
+      }
+      .nav-btn {
+        width: 100%;
+        padding: 10px 14px;
+        justify-content: flex-start;
+      }
+      .hero-title {
+        font-size: 2rem;
+      }
+      .hero-desc {
+        font-size: 1rem;
+      }
+      .traditional-header h2 {
+        font-size: 1.6rem;
+      }
+      .form-container {
+        padding: 1.4rem;
+      }
+      .search-bar-wrap {
+        flex-direction: column;
+      }
+      .status-tick-group {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chinese-border-top"></div>
+
+  <!-- Realtime Sync & Admin Bar -->
+  <div class="db-sync-bar">
+    <div style="display:flex; align-items:center;">
+      <span class="db-status-dot" id="syncDot"></span>
+      <span id="syncText">ระบบฐานข้อมูล Real-time: พร้อมทำงาน (ซิงค์อัตโนมัติ)</span>
+    </div>
+    <div style="font-size: 0.78rem; opacity: 0.9;">
+      <span id="adminStatusBadge"><i class="fas fa-lock"></i> สถานะ: ประชาชนทั่วไป</span>
+      <button id="adminQuickBtn" onclick="toggleAdminAuthModal()" style="margin-left: 8px; background: transparent; border: 1px solid var(--imperial-gold); color: var(--gold-light); border-radius: 3px; padding: 1px 8px; cursor: pointer; font-size: 0.75rem;">เข้าสู่ระบบเจ้าหน้าที่</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="top-bar">
+      <div class="brand-logo" onclick="switchPage('home')">
+        <div class="emblem-icon" id="siteLogoContainer">
+          <span class="chinese-char" id="siteLogoChar">刑</span>
+        </div>
+        <div class="brand-text">
+          <h1 id="siteNavTitle">กรมอาญาแห่งพระราชอาณาจักร</h1>
+          <p id="siteNavSubtitle">DALISI - IMPERIAL CRIMINAL COURT & TRIBUNAL</p>
+        </div>
+      </div>
+
+      <button class="mobile-toggle" onclick="toggleMobileNav()" aria-label="เปิดเมนู">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-btn active" onclick="switchPage('home')"><i class="fas fa-landmark"></i> หน้าแรก</button>
+        <button class="nav-btn" onclick="switchPage('about')"><i class="fas fa-scroll"></i> เกี่ยวกับกรม</button>
+        <button class="nav-btn" onclick="switchPage('personnel')"><i class="fas fa-user-shield"></i> บุคลากร</button>
+        <button class="nav-btn" onclick="switchPage('tasks')"><i class="fas fa-sitemap"></i> งานของกรม</button>
+        <button class="nav-btn" onclick="switchPage('report')"><i class="fas fa-feather-alt"></i> ยื่นเรื่องออนไลน์</button>
+        <button class="nav-btn" onclick="switchPage('registry')"><i class="fas fa-search"></i> ทะเบียนคดี</button>
+        <button class="nav-btn officer-btn" onclick="switchPage('officer')"><i class="fas fa-key"></i> ระบบเจ้าหน้าที่</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. Hero Banner (หน้าแรก) -->
+  <section class="hero-banner" id="heroBanner">
+    <div class="hero-content">
+      <span class="chinese-tagline" id="heroTagline">◆ ซื่อสัตย์ สุจริต ยุติธรรมดุจกระบี่คม ◆</span>
+      <h2 class="hero-title" id="heroTitle">กรมอาญาแห่งองค์จักรพรรดิ <span>(ศาลต้าหลี่ซื่อ)</span></h2>
+      <p class="hero-desc" id="heroDesc">
+        ปราบปรามการทุจริต พิทักษ์กฎหมายอาญา ชำระคดีความ บำบัดทุกข์บำรุงสุขแก่ราษฎรทุกหมู่เหล่าอย่างไร้อคติ รวดเร็ว เที่ยงตรง
+      </p>
+      <div class="hero-actions">
+        <button class="btn-gold" onclick="switchPage('report')"><i class="fas fa-file-signature"></i> ยื่นคำร้อง / แจ้งความออนไลน์</button>
+        <button class="btn-crimson" onclick="switchPage('registry')"><i class="fas fa-search"></i> ตรวจสอบทะเบียนคดีความ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="main-container">
+
+    <!-- 1. หน้าแรก (Home Overview) -->
+    <section id="page-home" class="page-section active-page">
+      <div class="traditional-header">
+        <h2><span class="chinese-seal">公正</span> ข้อมูลภาพรวมและภารกิจด่วน</h2>
+        <div class="ornament-line">
+          <div class="line"></div>
+          <i class="fas fa-shield-halved"></i>
+          <div class="line"></div>
+        </div>
+        <p>ศูนย์รวมข้อมูลและสถิติคดีความของกรมอาญา (อัปเดตแบบ Real-time)</p>
+      </div>
+
+      <!-- Quick stats (6 สถานะ) -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-scroll"></i></div>
+          <div class="stat-value" id="stat-total">3</div>
+          <div class="stat-label">คดีทั้งหมดในสารบบ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color: var(--status-accepted);"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-value" id="stat-accepted">1</div>
+          <div class="stat-label">รับเรื่องแล้ว</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color: var(--status-pending);"><i class="fas fa-hourglass-half"></i></div>
+          <div class="stat-value" id="stat-pending">1</div>
+          <div class="stat-label">รอดำเนินการ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color: var(--status-investigating);"><i class="fas fa-magnifying-glass"></i></div>
+          <div class="stat-value" id="stat-investigating">1</div>
+          <div class="stat-label">สืบสวน</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color: var(--status-warrant);"><i class="fas fa-stamp"></i></div>
+          <div class="stat-value" id="stat-warrant">0</div>
+          <div class="stat-label">รอออกหมาย</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color: var(--status-trial);"><i class="fas fa-gavel"></i></div>
+          <div class="stat-value" id="stat-trial">0</div>
+          <div class="stat-label">รอพิจารณาคดี</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color: var(--status-verdict);"><i class="fas fa-award"></i></div>
+          <div class="stat-value" id="stat-verdict">0</div>
+          <div class="stat-label">ตัดสินคดีแล้ว</div>
+        </div>
+      </div>
+
+      <!-- Announcements & Notices -->
+      <div class="oriental-card">
+        <h3 style="font-family: 'Maitree', serif; color: var(--deep-red); margin-bottom: 0.8rem; display:flex; align-items:center; gap: 8px;">
+          <i class="fas fa-bullhorn" style="color: var(--imperial-gold);"></i> <span id="announcementTitle">ประกาศคำสั่งการกรมอาญา</span>
+        </h3>
+        <p style="margin-bottom: 0.8rem;" id="announcementText">
+          เปิดระบบรับเรื่องร้องเรียนและแจ้งความคดีอาญาผ่านช่องทางเครือข่ายดิจิทัล เพื่อความรวดเร็วในการไต่สวนและคุ้มครองพยานหลักฐาน 
+          ราษฎรทุกคนสามารถยื่นแจ้งความและนำเลขคดีไปตรวจสอบสถานะได้ทันที
+        </p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <span style="background: #eedcca; padding: 4px 12px; border-radius: 4px; font-size: 0.85rem;"><i class="fas fa-shield-cat"></i> สัญลักษณ์ประจำกรม: ตราพยัคฆ์ไต่สวน (ปราศจากตราชั่ง)</span>
+          <span style="background: #eedcca; padding: 4px 12px; border-radius: 4px; font-size: 0.85rem;"><i class="fas fa-bolt"></i> ฐานข้อมูล Real-time Synchronized</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. เกี่ยวกับกรม — ประวัติ หน้าที่ และอำนาจ -->
+    <section id="page-about" class="page-section">
+      <div class="traditional-header">
+        <h2><span class="chinese-seal">大理寺</span> เกี่ยวกับกรมอาญา</h2>
+        <div class="ornament-line">
+          <div class="line"></div>
+          <i class="fas fa-landmark"></i>
+          <div class="line"></div>
+        </div>
+        <p>ประวัติ หน้าที่ และอำนาจตามราชประเพณีและกฎหมายอาญาแผ่นดิน</p>
+      </div>
+
+      <div class="oriental-card">
+        <h3 style="font-family: 'Maitree', serif; color: var(--deep-red); font-size: 1.4rem; margin-bottom: 0.8rem;">
+          <i class="fas fa-history" style="color: var(--imperial-gold);"></i> ประวัติความเป็นมา
+        </h3>
+        <div id="aboutHistoryText">
+          <p style="margin-bottom: 1rem;">
+            กรมอาญา หรือในอดีตเปรียบดั่ง <strong>"ศาลต้าหลี่ซื่อ (大理寺)"</strong> สถาบันตุลาการและพิจารณาคดีความระดับสูง ก่อตั้งขึ้นเพื่อเป็นหน่วยงานหลักในการพิทักษ์ความยุติธรรม ชำระคดีความอาญาแผ่นดิน ปราบปรามการใช้อำนาจมิชอบ และตรวจตราการปฏิบัติหน้าที่ของข้าราชบริพารให้เป็นไปด้วยความเที่ยงธรรมดุจผืนหินผา
+          </p>
+          <p>
+            ตราสัญลักษณ์ของกรมใช้องค์ประกอบ <strong>"ตราพยัคฆ์เหยียบเมฆาและกระบี่พิทักษ์ธรรม"</strong> (ไม่ใช้รูปตราชั่ง) เพื่อสะท้อนถึงความเด็ดขาด ว่องไว น่าเกรงขาม และการชำระสะสางความชั่วร้ายอย่างเฉียบพลัน
+          </p>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+        <div class="oriental-card">
+          <h3 style="font-family: 'Maitree', serif; color: var(--deep-red); font-size: 1.3rem; margin-bottom: 0.8rem;">
+            <i class="fas fa-award" style="color: var(--imperial-gold);"></i> หน้าที่และความรับผิดชอบ
+          </h3>
+          <ul id="aboutDutiesList" style="padding-left: 1.2rem; line-height: 1.8;">
+            <li>รับคำร้องทุกข์ แจ้งความ และสืบสวนข้อเท็จจริงในคดีอาญาทั่วราชอาณาจักร</li>
+            <li>ไต่สวนและดำเนินคดีความสำคัญ เช่น การฉ้อโกงหลวง การประทุษร้าย และภัยต่อความมั่นคง</li>
+            <li>คุ้มครองสิทธิผู้เสียหายและพยานในคดีอาญา</li>
+            <li>ตรวจสอบและคุมขังนักโทษตามมาตรฐานการลงทัณฑ์ที่ถูกต้องตามระเบียบ</li>
+          </ul>
+        </div>
+
+        <div class="oriental-card">
+          <h3 style="font-family: 'Maitree', serif; color: var(--deep-red); font-size: 1.3rem; margin-bottom: 0.8rem;">
+            <i class="fas fa-gavel" style="color: var(--imperial-gold);"></i> ขอบเขตอำนาจตามกฎหมาย
+          </h3>
+          <ul id="aboutPowersList" style="padding-left: 1.2rem; line-height: 1.8;">
+            <li>ออกหมายเรียกและหมายจับผู้ต้องสงสัยคดีอาญาทุกระดับชั้น</li>
+            <li>สั่งอายัดทรัพย์สินและพยานหลักฐานเพื่อการไต่สวนข้อเท็จจริง</li>
+            <li>ตรวจสอบทัณฑ์สถานและเรือนจำหลวง</li>
+            <li>เสนอสำนวนคดีต่อเสนาบดีและศาลฎีกาเพื่อพิพากษาโทษทัณฑ์</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. บุคลากร — รายชื่อเจ้าหน้าที่และตำแหน่ง -->
+    <section id="page-personnel" class="page-section">
+      <div class="traditional-header">
+        <h2><span class="chinese-seal">官員</span> ทำเนียบบุคลากรกรมอาญา</h2>
+        <div class="ornament-line">
+          <div class="line"></div>
+          <i class="fas fa-user-shield"></i>
+          <div class="line"></div>
+        </div>
+        <p>รายชื่อข้าราชการตุลาการและพนักงานสืบสวนคดีอาญา</p>
+      </div>
+
+      <div class="personnel-grid" id="personnelContainer">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 4. งานของกรม — แบ่งหน่วยงานและภารกิจ -->
+    <section id="page-tasks" class="page-section">
+      <div class="traditional-header">
+        <h2><span class="chinese-seal">司職</span> หน่วยงานและภารกิจภายใน</h2>
+        <div class="ornament-line">
+          <div class="line"></div>
+          <i class="fas fa-sitemap"></i>
+          <div class="line"></div>
+        </div>
+        <p>การแบ่งหน่วยงานและภารกิจเพื่อประสิทธิภาพสูงสุดในการพิทักษ์ความยุติธรรม</p>
+      </div>
+
+      <div class="division-list" id="divisionsContainer">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 5. ระบบรับเรื่อง — แบบยื่นเรื่องออนไลน์ -->
+    <section id="page-report" class="page-section">
+      <div class="traditional-header">
+        <h2><span class="chinese-seal">申訴</span> <span id="reportHeaderTitle">แบบยื่นเรื่องและแจ้งความออนไลน์</span></h2>
+        <div class="ornament-line">
+          <div class="line"></div>
+          <i class="fas fa-feather-alt"></i>
+          <div class="line"></div>
+        </div>
+        <p id="reportHeaderSubtitle">เปิดให้ประชาชนทุกคนสามารถกรอกแจ้งความ ข้อมูลจะบันทึกเข้าสารบบแบบ Real-time</p>
+      </div>
+
+      <div class="form-container">
+        <div class="form-chinese-corner corner-tl"></div>
+        <div class="form-chinese-corner corner-tr"></div>
+        <div class="form-chinese-corner corner-bl"></div>
+        <div class="form-chinese-corner corner-br"></div>
+
+        <form id="reportCrimeForm" onsubmit="handleCitizenSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="complainantName"><i class="fas fa-user"></i> <span id="labelComplainantName">ชื่อ-นามสกุล ผู้แจ้งความ</span> *</label>
+              <input type="text" id="complainantName" placeholder="เช่น นายสมชาย ใจเที่ยงธรรม" required>
+            </div>
+            <div class="form-group">
+              <label for="complainantIdCard"><i class="fas fa-id-card"></i> <span id="labelComplainantIdCard">เลขประจำตัวประชาชน (13 หลัก)</span> *</label>
+              <input type="text" id="complainantIdCard" maxlength="13" placeholder="1xxxxxxxxxxxx" required>
+            </div>
+            <div class="form-group">
+              <label for="complainantPhone"><i class="fas fa-phone"></i> <span id="labelComplainantPhone">เบอร์โทรศัพท์ติดต่อ</span> *</label>
+              <input type="tel" id="complainantPhone" placeholder="08x-xxx-xxxx" required>
+            </div>
+            <div class="form-group">
+              <label for="incidentDate"><i class="fas fa-calendar"></i> <span id="labelIncidentDate">วันที่เกิดเหตุ</span> *</label>
+              <input type="date" id="incidentDate" required>
+            </div>
+            <div class="form-group">
+              <label for="crimeCategory"><i class="fas fa-list"></i> <span id="labelCrimeCategory">หมวดหมู่ความผิดอาญา</span> *</label>
+              <select id="crimeCategory" required>
+                <!-- Populated dynamically from siteConfig -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="incidentLocation"><i class="fas fa-location-dot"></i> <span id="labelIncidentLocation">สถานที่เกิดเหตุ / อำเภอ-จังหวัด</span> *</label>
+              <input type="text" id="incidentLocation" placeholder="เช่น ตำบลในเมือง อำเภอเมือง นครราชสีมา" required>
+            </div>
+            <div class="form-group full-width">
+              <label for="caseSubject"><i class="fas fa-heading"></i> <span id="labelCaseSubject">หัวข้อเรื่องที่ต้องการแจ้งความ</span> *</label>
+              <input type="text" id="caseSubject" placeholder="สรุปใจความสั้นๆ เช่น แจ้งความโดนหลอกลวงโอนเงินลงทุน" required>
+            </div>
+            <div class="form-group full-width">
+              <label for="caseDetails"><i class="fas fa-align-left"></i> <span id="labelCaseDetails">รายละเอียดพฤติการณ์แห่งคดี</span> *</label>
+              <textarea id="caseDetails" rows="4" placeholder="ระบุเหตุการณ์ วันเวลา ผู้ต้องสงสัย (หากทราบ) และความเสียหายที่เกิดขึ้น..." required></textarea>
+            </div>
+          </div>
+
+          <div style="background: #faf4e8; border: 1px dashed var(--imperial-gold); padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; font-size: 0.88rem;" id="reportWarningBox">
+            <i class="fas fa-info-circle" style="color: var(--primary-crimson);"></i> <strong id="reportWarningTitle">คำเตือน:</strong> <span id="reportWarningText">การแจ้งความเท็จต่อเจ้าพนักงานมีความผิดตามประมวลกฎหมายอาญา ข้อมูลของท่านจะถูกส่งเข้าสารบบเพื่อไต่สวนเบื้องต้น</span>
+          </div>
+
+          <div style="text-align: center;">
+            <button type="submit" class="btn-gold" style="font-size: 1.1rem; padding: 12px 36px;" id="reportSubmitBtn">
+              <i class="fas fa-paper-plane"></i> ส่งแบบแจ้งความต่อกรมอาญา
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. ทะเบียนคดี — ค้นหาเลขคดีและดูข้อมูล -->
+    <section id="page-registry" class="page-section">
+      <div class="traditional-header">
+        <h2><span class="chinese-seal">案簿</span> ทะเบียนสารบบคดีอาญา</h2>
+        <div class="ornament-line">
+          <div class="line"></div>
+          <i class="fas fa-search"></i>
+          <div class="line"></div>
+        </div>
+        <p>ค้นหาเลขคดี ตรวจสอบสถานะการไต่สวน และข้อมูลความคืบหน้า (อัปเดตสถานะ Real-time)</p>
+      </div>
+
+      <div class="search-bar-wrap">
+        <input type="text" id="publicSearchInput" placeholder="พิมพ์ค้นหา: เช่น CRIM-2026-001 หรือชื่อเรื่อง/ผู้แจ้ง..." onkeyup="filterCasesTable()">
+        <button class="btn-gold" onclick="filterCasesTable()"><i class="fas fa-magnifying-glass"></i> ค้นหา</button>
+      </div>
+
+      <div class="case-table-wrap">
+        <table class="case-table" id="registryTable">
+          <thead>
+            <tr>
+              <th>เลขคดีอาญา</th>
+              <th>วันที่แจ้ง</th>
+              <th>เรื่อง / ข้อหา</th>
+              <th>ผู้แจ้งความ</th>
+              <th>สถานะปัจจุบัน</th>
+              <th>หน่วยงานผู้รับผิดชอบ</th>
+              <th>การกระทำ</th>
+            </tr>
+          </thead>
+          <tbody id="registryTableBody">
+            <!-- Dynamic rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. ระบบเจ้าหน้าที่ & ศูนย์ควบคุมการแก้ไขระบบทุกส่วน -->
+    <section id="page-officer" class="page-section">
+      <div class="traditional-header">
+        <h2><span class="chinese-seal">官衙</span> ศูนย์ควบคุมเจ้าหน้าที่และแก้ไขระบบ</h2>
+        <div class="ornament-line">
+          <div class="line"></div>
+          <i class="fas fa-stamp"></i>
+          <div class="line"></div>
+        </div>
+        <p>จัดการคดีความ ติ๊กสถานะคดี (6 สถานะ) และแก้ไขภาพ/ข้อความ/สถานที่ทำการ/แบบยื่นเรื่อง</p>
+      </div>
+
+      <!-- Admin Login Box (ไม่มีข้อความบอกรหัสผ่านแล้ว) -->
+      <div id="adminLoginBox" class="admin-auth-card">
+        <div style="font-size: 3rem; color: var(--primary-crimson); margin-bottom: 1rem;">
+          <i class="fas fa-key"></i>
+        </div>
+        <h3 style="font-family: 'Maitree', serif; color: var(--deep-red); font-size: 1.4rem; margin-bottom: 0.5rem;">
+          กรุณากรอกรหัสผ่านเจ้าหน้าที่
+        </h3>
+        <p style="color: #665; font-size: 0.9rem; margin-bottom: 1.5rem;">
+          เพื่อความปลอดภัยในการจัดการคดีและปรับปรุงข้อมูลระบบ
+        </p>
+        
+        <form onsubmit="handleAdminLogin(event)">
+          <div style="margin-bottom: 1.2rem;">
+            <input type="password" id="adminPasswordInput" placeholder="กรอกรหัสผ่าน..." style="width: 100%; text-align: center; font-size: 1.1rem; letter-spacing: 2px;" required>
+          </div>
+          <button type="submit" class="btn-gold" style="width: 100%; justify-content: center;">
+            <i class="fas fa-unlock"></i> ปลดล็อกเข้าระบบ
+          </button>
+        </form>
+      </div>
+
+      <!-- Admin Management Panel -->
+      <div id="adminPanelContent" style="display: none;">
+        
+        <!-- Admin Sub-navigation -->
+        <div class="admin-subnav">
+          <button class="admin-subnav-btn active" id="btnSubnavCases" onclick="switchAdminTab('cases')">
+            <i class="fas fa-gavel"></i> สารบบจัดการคดีความ (ติ๊กสถานะคดี)
+          </button>
+          <button class="admin-subnav-btn" id="btnSubnavCustomizer" onclick="switchAdminTab('customizer')">
+            <i class="fas fa-image"></i> แก้ไขรูปภาพ & ข้อความหน้าเว็บ & สถานที่ทำการ
+          </button>
+          <button class="admin-subnav-btn" id="btnSubnavDivisions" onclick="switchAdminTab('divisions')">
+            <i class="fas fa-sitemap"></i> แก้ไขกองงาน & ภารกิจกรม
+          </button>
+          <button class="admin-subnav-btn" id="btnSubnavFormConfig" onclick="switchAdminTab('formconfig')">
+            <i class="fas fa-file-pen"></i> แก้ไขแบบยื่นเรื่อง & หมวดหมู่คดี
+          </button>
+        </div>
+
+        <!-- TAB 1: สารบบคดีความ (ปุ่มติ๊ก 6 สถานะ) -->
+        <div id="adminTabCases">
+          <div class="officer-panel-header">
+            <div>
+              <strong style="color: var(--deep-red); font-size: 1.1rem;"><i class="fas fa-user-shield"></i> ผู้ปฏิบัติงาน:</strong> หลวงจง ป๋อเหวิน (นายทะเบียนคดี)
+              <span style="margin-left: 10px; font-size: 0.85rem; color: #15803d; font-weight: 600;"><i class="fas fa-circle"></i> สิทธิ์เจ้าหน้าที่ผู้ดูแลระบบ (Admin)</span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items:center; flex-wrap: wrap;">
+              <div class="tab-status-filter">
+                <button class="filter-btn active" onclick="setOfficerFilter('all', this)">ทั้งหมด</button>
+                <button class="filter-btn" onclick="setOfficerFilter('รับเรื่องแล้ว', this)">รับเรื่องแล้ว</button>
+                <button class="filter-btn" onclick="setOfficerFilter('รอดำเนินการ', this)">รอดำเนินการ</button>
+                <button class="filter-btn" onclick="setOfficerFilter('อยู่ระหว่างสืบสวน', this)">สืบสวน</button>
+                <button class="filter-btn" onclick="setOfficerFilter('รอออกหมาย', this)">รอออกหมาย</button>
+                <button class="filter-btn" onclick="setOfficerFilter('รอพิจารณาคดี', this)">รอพิจารณาคดี</button>
+                <button class="filter-btn" onclick="setOfficerFilter('ตัดสินคดีแล้ว', this)">ตัดสินคดีแล้ว</button>
+              </div>
+              <button onclick="logoutAdmin()" class="action-btn-sm" style="color: #b91c1c; border-color: #fca5a5;">
+                <i class="fas fa-right-from-bracket"></i> ออกจากระบบ
+              </button>
+            </div>
+          </div>
+
+          <div class="case-table-wrap">
+            <table class="case-table">
+              <thead>
+                <tr>
+                  <th>เลขคดี</th>
+                  <th>เรื่องที่แจ้ง</th>
+                  <th>ผู้แจ้งความ</th>
+                  <th>สถานะคดี (คลิกติ๊กเปลี่ยนได้ทันที)</th>
+                  <th>บันทึกล่าสุด</th>
+                  <th>จัดการ / บันทึกประวัติ</th>
+                </tr>
+              </thead>
+              <tbody id="officerTableBody">
+                <!-- Dynamic officer rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: เครื่องมือแก้ไขรูปภาพและข้อความทุกส่วนในเว็บ (Web Customizer) -->
+        <div id="adminTabCustomizer" style="display: none;">
+          <div style="background: #faf4e8; border: 1px solid var(--imperial-gold); padding: 1rem 1.4rem; border-radius: 8px; margin-bottom: 1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <strong style="color: var(--deep-red); font-size: 1.05rem;"><i class="fas fa-pen-ruler"></i> แก้ไขเนื้อหาและภาพถ่ายทุกส่วน:</strong>
+              <p style="font-size: 0.88rem; color: #665;">ปรับปรุงภาพปก โลโก้ คำขวัญ สถานที่ทำการ หรือรูปภาพบุคลากร แล้วกดบันทึก ข้อมูลจะอัปเดตแบบ Real-time ทันที</p>
+            </div>
+            <button class="action-btn-sm" onclick="resetDefaultSiteConfig()" style="color: #8B0000;">
+              <i class="fas fa-rotate-left"></i> รีเซ็ตกลับค่าเริ่มต้น
+            </button>
+          </div>
+
+          <!-- 1. ภาพปกและโลโก้ -->
+          <div class="customizer-box">
+            <h4><i class="fas fa-image"></i> 1. ภาพปก (Hero Banner) และตราสัญลักษณ์ (Logo)</h4>
+            <div class="customizer-grid">
+              <div>
+                <label>ลิงก์ URL ภาพพื้นหลังปก (Hero Background URL):</label>
+                <input type="text" id="custHeroBg" placeholder="https://..." oninput="previewHeroBg(this.value)">
+                <small style="color:#777;">(แนะนำใส่ลิงก์รูปแนวนอน)</small>
+                <img id="previewHeroBgImg" class="preview-thumbnail" src="" alt="พรีวิวภาพปก">
+              </div>
+
+              <div>
+                <label>ลิงก์ URL ตราสัญลักษณ์ (Logo Image URL):</label>
+                <input type="text" id="custLogoUrl" placeholder="ใส่ลิงก์รูป หรือ เว้นว่างเพื่อใช้อักษรจีน '刑'" oninput="previewLogo(this.value)">
+                <small style="color:#777;">(หากเว้นว่าง จะแสดงตราอักษรจีนสีทอง '刑' อัตโนมัติ)</small>
+                <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
+                  <span>พรีวิว:</span>
+                  <div class="emblem-icon" id="previewLogoContainer" style="width: 44px; height: 44px;">
+                    <span class="chinese-char">刑</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label>รหัสผ่านผู้ดูแลระบบ (Admin Password):</label>
+                <input type="text" id="custAdminPass" placeholder="เช่น Gomahya">
+                <small style="color:#777;">(ใช้รหัสนี้ในการเข้าหน้าจัดการเจ้าหน้าที่)</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. ข้อความหัวเรื่องและคำขวัญ -->
+          <div class="customizer-box">
+            <h4><i class="fas fa-font"></i> 2. ข้อความหัวเรื่องและคำขวัญหน้าแรก</h4>
+            <div class="customizer-grid">
+              <div>
+                <label>ชื่อหน่วยงาน (Navbar & Brand):</label>
+                <input type="text" id="custSiteTitle">
+              </div>
+              <div>
+                <label>ชื่อภาษาอังกฤษ / รอง:</label>
+                <input type="text" id="custSiteSubtitle">
+              </div>
+              <div>
+                <label>คำขวัญประจำกรม (Tagline):</label>
+                <input type="text" id="custHeroTagline">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label>หัวเรื่องใหญ่บนภาพปก (Hero Title):</label>
+                <input type="text" id="custHeroTitle">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label>คำบรรยายภารกิจบนภาพปก (Hero Description):</label>
+                <textarea id="custHeroDesc" rows="2"></textarea>
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label>หัวข้อประกาศข่าวสาร (หน้าแรก):</label>
+                <input type="text" id="custAnnouncementTitle">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label>เนื้อหาประกาศข่าวสาร:</label>
+                <textarea id="custAnnouncementText" rows="2"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. ส่วนท้ายเว็บ & สถานที่ทำการ (Footer & Address Customizer) -->
+          <div class="customizer-box">
+            <h4><i class="fas fa-compass"></i> 3. ข้อมูลส่วนท้ายเว็บ & สถานที่ทำการ (Footer)</h4>
+            <div class="customizer-grid">
+              <div style="grid-column: 1 / -1;">
+                <label>ข้อความสถานที่ทำการ / ที่อยู่ (Address):</label>
+                <input type="text" id="custFooterAddress" placeholder="เช่น วังตุลาการกลาง กรมอาญาหลวง ถนนราชดำเนินบารมี แขวงพระนครหลวง">
+              </div>
+              <div>
+                <label>เบอร์โทรศัพท์ / สายด่วน (Phone / Hotline):</label>
+                <input type="text" id="custFooterPhone" placeholder="เช่น 1199 (ตลอด 24 ชั่วโมง)">
+              </div>
+              <div>
+                <label>คำบรรยายสรุปใต้ชื่อกรมด้านล่าง:</label>
+                <input type="text" id="custFooterDesc" placeholder="คำบรรยายสั้นๆ...">
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. จัดการทำเนียบบุคลากร -->
+          <div class="customizer-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem; flex-wrap: wrap; gap: 8px;">
+              <h4 style="margin-bottom:0; border:none; padding:0;"><i class="fas fa-users-gear"></i> 4. จัดการรายชื่อและรูปภาพบุคลากร</h4>
+              <button class="action-btn-sm" onclick="addNewPersonnelModal()"><i class="fas fa-user-plus"></i> เพิ่มบุคลากรใหม่</button>
+            </div>
+            <div id="adminPersonnelList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;">
+              <!-- Personnel edit cards injected by JS -->
+            </div>
+          </div>
+
+          <div style="text-align: center; margin: 2rem 0;">
+            <button class="btn-gold" style="font-size: 1.15rem; padding: 14px 45px;" onclick="saveAllSiteSettings()">
+              <i class="fas fa-floppy-disk"></i> บันทึกการเปลี่ยนแปลงรูปและเนื้อหาหน้าเว็บ
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: จัดการกองงานและภารกิจ -->
+        <div id="adminTabDivisions" style="display: none;">
+          <div class="customizer-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem; flex-wrap: wrap; gap: 8px;">
+              <h4 style="margin-bottom:0; border:none; padding:0;"><i class="fas fa-sitemap"></i> จัดการหน่วยงาน (กองงาน) และภารกิจ</h4>
+              <button class="action-btn-sm" onclick="addNewDivisionModal()"><i class="fas fa-plus"></i> เพิ่มกองงานใหม่</button>
+            </div>
+            <p style="font-size: 0.9rem; color: #665; margin-bottom: 1.2rem;">
+              คุณสามารถแก้ไขชื่อกองงาน สังกัด ไอคอน และรายการภารกิจของแต่ละกองได้ตามต้องการ
+            </p>
+            <div id="adminDivisionsList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.2rem;">
+              <!-- Division edit cards injected by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: แก้ไขแบบยื่นเรื่อง & หมวดหมู่คดี -->
+        <div id="adminTabFormConfig" style="display: none;">
+          <div class="customizer-box">
+            <h4><i class="fas fa-file-pen"></i> ปรับแต่งแบบฟอร์มยื่นเรื่องออนไลน์</h4>
+            <div class="customizer-grid">
+              <div>
+                <label>หัวเรื่องของหน้ายื่นเรื่อง:</label>
+                <input type="text" id="custReportHeaderTitle">
+              </div>
+              <div>
+                <label>คำอธิบายย่อยของหน้ายื่นเรื่อง:</label>
+                <input type="text" id="custReportHeaderSubtitle">
+              </div>
+              <div>
+                <label>ข้อความบนปุ่มส่งแจ้งความ:</label>
+                <input type="text" id="custReportSubmitBtn">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label>ข้อความเตือน / หมายเหตุกฎหมายด้านล่างฟอร์ม:</label>
+                <textarea id="custReportWarningText" rows="2"></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; border-top: 1px solid #ebd9bf; padding-top: 1.2rem;">
+              <label style="font-size: 1.05rem; font-weight: 700; color: var(--deep-red); margin-bottom: 8px; display: block;">
+                <i class="fas fa-list-check"></i> รายการหมวดหมู่ความผิดอาญาในแบบฟอร์ม (แก้ไข/เพิ่ม/ลบได้):
+              </label>
+              <div id="adminCategoriesList" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 1rem;">
+                <!-- Category edit rows injected by JS -->
+              </div>
+              <button class="action-btn-sm" onclick="addNewCategoryRow()"><i class="fas fa-plus"></i> เพิ่มหมวดหมู่ความผิดใหม่</button>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+              <button class="btn-gold" style="font-size: 1.15rem; padding: 12px 40px;" onclick="saveFormSettings()">
+                <i class="fas fa-save"></i> บันทึกการตั้งค่าแบบยื่นเรื่อง
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal for Case Details, Editing & History Logging -->
+  <div class="modal-overlay" id="caseModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalCaseTitle">ข้อมูลรายละเอียดคดีความ</h3>
+        <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalCaseContent">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toast">
+    <i class="fas fa-check-circle" style="color: #4ade80;"></i>
+    <span id="toastText">บันทึกข้อมูลเรียบร้อย</span>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4><i class="fas fa-dragon"></i> <span id="footerBrandName">กรมอาญาแห่งพระราชอาณาจักร</span></h4>
+        <p id="footerDesc">
+          ศาลต้าหลี่ซื่อ ปฏิบัติหน้าที่พิทักษ์กฎหมายอาญา ปราบปรามทุจริต และผดุงความยุติธรรมตามพระราชประเพณีและระเบียบตุลาการแผ่นดิน
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4><i class="fas fa-compass"></i> สถานที่ทำการ</h4>
+        <p id="footerAddress">วังตุลาการกลาง กรมอาญาหลวง ถนนราชดำเนินบารมี แขวงพระนครหลวง</p>
+        <p style="margin-top: 6px;"><i class="fas fa-phone"></i> สายด่วนแจ้งความร้องทุกข์: <span id="footerPhoneText">1199 (ตลอด 24 ชั่วโมง)</span></p>
+      </div>
+      <div class="footer-col">
+        <h4><i class="fas fa-shield"></i> สัญลักษณ์และหลักการ</h4>
+        <p>ซื่อสัตย์ดุจขุนเขา เด็ดขาดดุจกระบี่คม ปราศจากอคติสี่ ไม่เลือกชั้นวรรณะ</p>
+        <p style="margin-top: 6px; color: var(--imperial-gold); font-size: 0.85rem;">* สัญลักษณ์ทางการใช้ตราพยัคฆ์ไต่สวนคดี ไม่ใช้รูปตราชั่ง</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 กรมอาญา (Imperial Criminal Justice Tribunal). พัฒนาระบบเพื่อรองรับทั้งโทรศัพท์มือถือและคอมพิวเตอร์อย่างสมบูรณ์.
+    </div>
+  </footer>
+
+  <!-- Application Logic & Customization Engine -->
+  <script>
+    /* ========================================================
+       1. FIREBASE REALTIME SYNC
+       ======================================================== */
+    const firebaseConfig = {
+      apiKey: "",
+      authDomain: "",
+      databaseURL: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    let fbDatabase = null;
+    let isFirebaseReady = false;
+
+    if (firebaseConfig.apiKey && firebaseConfig.databaseURL) {
+      try {
+        firebase.initializeApp(firebaseConfig);
+        fbDatabase = firebase.database();
+        isFirebaseReady = true;
+        document.getElementById('syncText').innerText = "ระบบเชื่อมต่อ Firebase Cloud Real-time สำเร็จ";
+      } catch (err) {
+        console.warn("Firebase Init Error:", err);
+      }
+    }
+
+    /* ========================================================
+       2. DEFAULT CONFIGURATION (รหัสผ่าน: Gomahya & สถานที่ทำการ)
+       ======================================================== */
+    const defaultSiteConfig = {
+      adminPass: "Gomahya",
+      heroBg: "https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?auto=format&fit=crop&w=1600&q=80",
+      logoUrl: "",
+      siteTitle: "กรมอาญาแห่งพระราชอาณาจักร",
+      siteSubtitle: "DALISI - IMPERIAL CRIMINAL COURT & TRIBUNAL",
+      heroTagline: "◆ ซื่อสัตย์ สุจริต ยุติธรรมดุจกระบี่คม ◆",
+      heroTitle: "กรมอาญาแห่งองค์จักรพรรดิ (ศาลต้าหลี่ซื่อ)",
+      heroDesc: "ปราบปรามการทุจริต พิทักษ์กฎหมายอาญา ชำระคดีความ บำบัดทุกข์บำรุงสุขแก่ราษฎรทุกหมู่เหล่าอย่างไร้อคติ รวดเร็ว เที่ยงตรง",
+      announcementTitle: "ประกาศคำสั่งการกรมอาญา",
+      announcementText: "เปิดระบบรับเรื่องร้องเรียนและแจ้งความคดีอาญาผ่านช่องทางเครือข่ายดิจิทัล เพื่อความรวดเร็วในการไต่สวนและคุ้มครองพยานหลักฐาน ราษฎรทุกคนสามารถยื่นแจ้งความและนำเลขคดีไปตรวจสอบสถานะได้ทันที",
+      footerAddress: "วังตุลาการกลาง กรมอาญาหลวง ถนนราชดำเนินบารมี แขวงพระนครหลวง",
+      footerPhone: "1199 (ตลอด 24 ชั่วโมง)",
+      footerDesc: "ศาลต้าหลี่ซื่อ ปฏิบัติหน้าที่พิทักษ์กฎหมายอาญา ปราบปรามทุจริต และผดุงความยุติธรรมตามพระราชประเพณีและระเบียบตุลาการแผ่นดิน",
+      reportHeaderTitle: "แบบยื่นเรื่องและแจ้งความออนไลน์",
+      reportHeaderSubtitle: "เปิดให้ประชาชนทุกคนสามารถกรอกแจ้งความ ข้อมูลจะบันทึกเข้าสารบบแบบ Real-time",
+      reportSubmitBtn: "ส่งแบบแจ้งความต่อกรมอาญา",
+      reportWarningText: "การแจ้งความเท็จต่อเจ้าพนักงานมีความผิดตามประมวลกฎหมายอาญา ข้อมูลของท่านจะถูกส่งเข้าสารบบเพื่อไต่สวนเบื้องต้น",
+      categories: [
+        "ทรัพย์สิน (ฉ้อโกง/ลักทรัพย์/ยักยอก)",
+        "ชีวิตและร่างกาย (ทำร้าย/คุกคาม)",
+        "อาชญากรรมทางเทคโนโลยีและไซเบอร์",
+        "การทุจริตต่อหน้าที่และใช้อำนาจมิชอบ",
+        "ความผิดอาญาอื่นๆ"
+      ],
+      personnel: [
+        {
+          id: "p1",
+          name: "ท่านเจ้าพระยาเวิน เจิ้งหยวน",
+          role: "อธิบดีกรมอาญา (ต้าหลี่ซื่อชิง)",
+          dept: "สำนักบริหารสูงสุดและคณะมนตรีตุลาการ",
+          seal: "卿",
+          desc: "กำกับดูแลนโยบายการสืบสวนและชำระคดีความสำคัญระดับอาณาจักร",
+          avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80"
+        },
+        {
+          id: "p2",
+          name: "พระยาหลี่ เหวินชาง",
+          role: "รองอธิบดีฝ่ายปราบปราม",
+          dept: "กองปราบปรามและสืบสวนพิเศษ",
+          seal: "少卿",
+          desc: "หัวหน้าผู้บัญชาการหน่วยเคลื่อนที่เร็วและจับกุมผู้กระทำผิด",
+          avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80"
+        },
+        {
+          id: "p3",
+          name: "คุณหญิงมู่ หลานซิน",
+          role: "หัวหน้าตุลาการไต่สวนคำร้อง",
+          dept: "กองรับเรื่องราวร้องทุกข์",
+          seal: "正",
+          desc: "รับคำร้อง ตรวจตราพยานหลักฐานเบื้องต้นก่อนส่งดำเนินคดี",
+          avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
+        },
+        {
+          id: "p4",
+          name: "หลวงจง ป๋อเหวิน",
+          role: "นายทะเบียนสารบบคดีหลวง",
+          dept: "กองทะเบียนคดีและคลังเอกสารพยาน",
+          seal: "司",
+          desc: "บันทึกเลขคดี ควบคุมการจัดเก็บเอกสารลับและระบบสารสนเทศ",
+          avatar: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=300&q=80"
+        }
+      ],
+      divisions: [
+        {
+          id: "div_1",
+          icon: "fas fa-inbox",
+          name: "กองรับเรื่องราวและแจ้งความ",
+          en: "RECEIVING & PETITIONS",
+          desc: "ศูนย์รับคำร้องทุกข์ คัดกรองข้อเท็จจริง และประสานงานคุ้มครองประชาชนตลอด 24 ชั่วโมง",
+          items: [
+            "รับแจ้งความคดีอาญาทั้งช่องทางออนไลน์และหน้ากองการ",
+            "คัดกรองและออกรหัสรับเรื่องเบื้องต้น",
+            "ประเมินระดับความเร่งด่วนของคดี"
+          ]
+        },
+        {
+          id: "div_2",
+          icon: "fas fa-user-ninja",
+          name: "กองปราบปรามและสืบสวน",
+          en: "INVESTIGATION & PURSUIT",
+          desc: "กำลังพลเจ้าหน้าที่ปราบปราม เข้าตรวจค้น จับกุม และสะกดรอยผู้ต้องสงสัย",
+          items: [
+            "ลงพื้นที่เก็บพยานวัตถุและรวบรวมเบาะแส",
+            "ดำเนินการตามหมายจับและหมายค้นทั่วราชอาณาจักร",
+            "จัดชุดคุ้มกันพยานปากเอกในคดีอุกฉกรรจ์"
+          ]
+        },
+        {
+          id: "div_3",
+          icon: "fas fa-book-bookmark",
+          name: "กองทะเบียนและสารบบคดี",
+          en: "CASE REGISTRY & ARCHIVE",
+          desc: "ดูแลคลังคดีความ บันทึกประวัติอาชญากรรม และจัดระบบค้นหาข้อมูลแก่สาธารณะ",
+          items: [
+            "ออกเลขที่คดีอาญาทางการ (เช่น CRIM-2026-xxx)",
+            "อัปเดตสถานะ 'รับเรื่อง' / 'รอดำเนินการ' / 'สั่งฟ้อง'",
+            "ตรวจสอบประวัติอาชญากรและคุมบันทึกสำนวน"
+          ]
+        },
+        {
+          id: "div_4",
+          icon: "fas fa-shield-cat",
+          name: "กองนิติวิทยาและการพิสูจน์หลักฐาน",
+          en: "FORENSIC TRIBUNAL",
+          desc: "ตรวจพิสูจน์ลายมือ ลายพิมพ์นิ้วมือ อักษรลับ และชันสูตรเพื่อความเที่ยงธรรม",
+          items: [
+            "ตรวจสอบความถูกต้องของตรายางและลายลักษณ์อักษร",
+            "วิเคราะห์สารพิษและวัตถุพยานในสถานที่เกิดเหตุ",
+            "รายงานผลทางวิทยาศาสตร์ต่อคณะตุลาการ"
+          ]
+        }
+      ]
+    };
+
+    function getSiteConfig() {
+      const stored = localStorage.getItem("dalisi_site_config");
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (parsed.adminPass === 'dalisi888') {
+            parsed.adminPass = 'Gomahya';
+          }
+          return { ...defaultSiteConfig, ...parsed };
+        } catch(e) {
+          return defaultSiteConfig;
+        }
+      }
+      return defaultSiteConfig;
+    }
+
+    function saveSiteConfig(cfg) {
+      localStorage.setItem("dalisi_site_config", JSON.stringify(cfg));
+      applySiteConfig(cfg);
+      if (isFirebaseReady && fbDatabase) {
+        fbDatabase.ref('siteConfig').set(cfg);
+      }
+      window.dispatchEvent(new Event('storage'));
+    }
+
+    function applySiteConfig(cfg) {
+      const hero = document.getElementById('heroBanner');
+      if (hero && cfg.heroBg) {
+        hero.style.background = `linear-gradient(135deg, rgba(18, 8, 8, 0.92) 0%, rgba(92, 6, 6, 0.88) 55%, rgba(28, 6, 6, 0.95) 100%), url('${cfg.heroBg}') center/cover no-repeat`;
+      }
+      const previewBg = document.getElementById('previewHeroBgImg');
+      if (previewBg) previewBg.src = cfg.heroBg || '';
+
+      const logoBox = document.getElementById('siteLogoContainer');
+      if (logoBox) {
+        if (cfg.logoUrl && cfg.logoUrl.trim() !== '') {
+          logoBox.innerHTML = `<img src="${cfg.logoUrl}" alt="โลโก้">`;
+        } else {
+          logoBox.innerHTML = `<span class="chinese-char">刑</span>`;
+        }
+      }
+
+      if(document.getElementById('siteNavTitle')) document.getElementById('siteNavTitle').innerText = cfg.siteTitle;
+      if(document.getElementById('siteNavSubtitle')) document.getElementById('siteNavSubtitle').innerText = cfg.siteSubtitle;
+      if(document.getElementById('heroTagline')) document.getElementById('heroTagline').innerText = cfg.heroTagline;
+      if(document.getElementById('heroTitle')) document.getElementById('heroTitle').innerText = cfg.heroTitle;
+      if(document.getElementById('heroDesc')) document.getElementById('heroDesc').innerText = cfg.heroDesc;
+      if(document.getElementById('announcementTitle')) document.getElementById('announcementTitle').innerText = cfg.announcementTitle;
+      if(document.getElementById('announcementText')) document.getElementById('announcementText').innerText = cfg.announcementText;
+      if(document.getElementById('footerBrandName')) document.getElementById('footerBrandName').innerText = cfg.siteTitle;
+
+      // สถานที่ทำการ & ข้อมูลส่วนท้าย
+      if(document.getElementById('footerAddress')) document.getElementById('footerAddress').innerText = cfg.footerAddress || defaultSiteConfig.footerAddress;
+      if(document.getElementById('footerPhoneText')) document.getElementById('footerPhoneText').innerText = cfg.footerPhone || defaultSiteConfig.footerPhone;
+      if(document.getElementById('footerDesc')) document.getElementById('footerDesc').innerText = cfg.footerDesc || defaultSiteConfig.footerDesc;
+
+      if(document.getElementById('reportHeaderTitle')) document.getElementById('reportHeaderTitle').innerText = cfg.reportHeaderTitle || defaultSiteConfig.reportHeaderTitle;
+      if(document.getElementById('reportHeaderSubtitle')) document.getElementById('reportHeaderSubtitle').innerText = cfg.reportHeaderSubtitle || defaultSiteConfig.reportHeaderSubtitle;
+      if(document.getElementById('reportSubmitBtn')) document.getElementById('reportSubmitBtn').innerHTML = `<i class="fas fa-paper-plane"></i> ${cfg.reportSubmitBtn || defaultSiteConfig.reportSubmitBtn}`;
+      if(document.getElementById('reportWarningText')) document.getElementById('reportWarningText').innerText = cfg.reportWarningText || defaultSiteConfig.reportWarningText;
+
+      populateCrimeCategories(cfg.categories || defaultSiteConfig.categories);
+      renderPersonnel(cfg.personnel);
+      renderDivisions(cfg.divisions);
+    }
+
+    function populateCrimeCategories(catList) {
+      const select = document.getElementById('crimeCategory');
+      if (!select) return;
+      select.innerHTML = '<option value="">-- โปรดเลือกหมวดหมู่ความผิด --</option>';
+      (catList || []).forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderPersonnel(list) {
+      const container = document.getElementById('personnelContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      (list || []).forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'person-card';
+        div.innerHTML = `
+          <span class="person-seal">${p.seal || '官'}</span>
+          <img class="person-avatar" src="${p.avatar || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80'}" alt="${p.name}">
+          <div class="person-name">${p.name}</div>
+          <div class="person-role">${p.role}</div>
+          <div class="person-dept">${p.dept}</div>
+          <p style="font-size: 0.88rem; color: #665;">${p.desc}</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderDivisions(list) {
+      const container = document.getElementById('divisionsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      (list || []).forEach(d => {
+        const itemsHtml = (d.items || []).map(it => `<li><i class="fas fa-circle-check"></i> ${it}</li>`).join('');
+        const div = document.createElement('div');
+        div.className = 'division-card';
+        div.innerHTML = `
+          <div class="div-header">
+            <div class="div-icon"><i class="${d.icon || 'fas fa-shield'}"></i></div>
+            <div>
+              <h3>${d.name}</h3>
+              <small style="color: var(--imperial-gold); font-weight:600;">${d.en || ''}</small>
+            </div>
+          </div>
+          <p style="font-size: 0.95rem; color: #554;">${d.desc}</p>
+          <ul>${itemsHtml}</ul>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    /* ========================================================
+       3. CASE DATABASE & REAL-TIME
+       ======================================================== */
+    const initialCases = [
+      {
+        id: "CRIM-2026-001",
+        date: "2026-11-28",
+        complainant: "นายเมธาสิทธิ์ วงศ์มณี",
+        phone: "081-456-7890",
+        idCard: "1100200345678",
+        category: "ทรัพย์สิน (ฉ้อโกง/ลักทรัพย์/ยักยอก)",
+        subject: "ฉ้อโกงสัญญาซื้อขายผ้าไหมหลวงมูลค่ากว่า 500,000 บาท",
+        location: "ตลาดท่าเรือหลวง เขตพระนคร",
+        details: "คู่กรณีปลอมแปลงใบกำกับตราประทับกรมและไม่ส่งมอบสินค้าตามนัดหมาย มีพยานบุคคลยืนยัน 3 ปาก",
+        status: "รับเรื่องแล้ว",
+        dept: "กองปราบปรามและสืบสวน",
+        history: [
+          { time: "2026-11-28 09:30", note: "ราษฎรยื่นเรื่องผ่านระบบออนไลน์" },
+          { time: "2026-11-28 11:00", note: "เจ้าหน้าที่ตรวจสอบเอกสารสัญญาและกด 'รับเรื่องแล้ว'" },
+          { time: "2026-11-29 14:15", note: "ส่งมอบสำนวนให้พนักงานสอบสวนกองปราบปราม" }
+        ]
+      },
+      {
+        id: "CRIM-2026-002",
+        date: "2026-11-29",
+        complainant: "นางสาวพิมลดา รัตนโชติ",
+        phone: "089-998-1234",
+        idCard: "3100500123456",
+        category: "อาชญากรรมทางเทคโนโลยีและไซเบอร์",
+        subject: "ถูกมิจฉาชีพสร้างเพจปลอมหลอกประมูลเครื่องประดับหยก",
+        location: "อำเภอเมือง เชียงใหม่",
+        details: "ผู้เสียหายโอนเงินเข้าบัญชีม้า 85,000 บาท แล้วโดนบล็อกการติดต่อ มีหลักฐานสลิปการโอนและแชทครบถ้วน",
+        status: "รอดำเนินการ",
+        dept: "กองรับเรื่องราวและแจ้งความ",
+        history: [
+          { time: "2026-11-29 16:40", note: "ลงทะเบียนแจ้งความออนไลน์ กำลังรอเจ้าพนักงานตรวจรับสำนวน" }
+        ]
+      },
+      {
+        id: "CRIM-2026-003",
+        date: "2026-11-30",
+        complainant: "นายกิตติศักดิ์ เจริญเดช",
+        phone: "084-332-9011",
+        idCard: "1509900456123",
+        category: "ชีวิตและร่างกาย (ทำร้าย/คุกคาม)",
+        subject: "ถูกกลุ่มอันธพาลข่มขู่กรรโชกทรัพย์และทำร้ายร่างกาย",
+        location: "ซอยมังกรทอง ตลาดน้อย",
+        details: "กลุ่มคนร้าย 4 คนบุกข่มขู่เรียกเก็บส่วยและทุบทำลายร้านค้า มีกล้องวงจรปิดบันทึกรูปพรรณคนร้ายได้ชัดเจน",
+        status: "อยู่ระหว่างสืบสวน",
+        dept: "กองปราบปรามและสืบสวน",
+        history: [
+          { time: "2026-11-30 08:20", note: "แจ้งความด่วนต่อกองการ" },
+          { time: "2026-11-30 09:00", note: "เจ้าหน้าที่กด 'รับเรื่องแล้ว' และสั่งการลงพื้นที่" },
+          { time: "2026-11-30 11:30", note: "ชุดสืบสวนระบุตัวคนร้ายได้ 2 ราย กำลังขออนุมัติหมายจับ" }
+        ]
+      }
+    ];
+
+    let isAdminLoggedIn = false;
+
+    function getCases() {
+      const stored = localStorage.getItem("dalisi_crime_cases");
+      if (stored) {
+        try {
+          return JSON.parse(stored);
+        } catch(e) {
+          return initialCases;
+        }
+      }
+      localStorage.setItem("dalisi_crime_cases", JSON.stringify(initialCases));
+      return initialCases;
+    }
+
+    function saveCases(data) {
+      localStorage.setItem("dalisi_crime_cases", JSON.stringify(data));
+      renderRegistryTable();
+      renderOfficerTable();
+      updateStats();
+      window.dispatchEvent(new Event('storage'));
+      if (isFirebaseReady && fbDatabase) {
+        fbDatabase.ref('cases').set(data);
+      }
+    }
+
+    window.addEventListener('storage', () => {
+      renderRegistryTable();
+      renderOfficerTable();
+      updateStats();
+      applySiteConfig(getSiteConfig());
+      showToast("⚡ ข้อมูลได้รับการอัปเดตแบบ Real-time");
+    });
+
+    if (isFirebaseReady && fbDatabase) {
+      fbDatabase.ref('cases').on('value', (snapshot) => {
+        const val = snapshot.val();
+        if (val) {
+          localStorage.setItem("dalisi_crime_cases", JSON.stringify(val));
+          renderRegistryTable();
+          renderOfficerTable();
+          updateStats();
+        }
+      });
+      fbDatabase.ref('siteConfig').on('value', (snapshot) => {
+        const val = snapshot.val();
+        if (val) {
+          localStorage.setItem("dalisi_site_config", JSON.stringify(val));
+          applySiteConfig(val);
+        }
+      });
+    }
+
+    /* ========================================================
+       4. NAVIGATION & ADMIN TABS
+       ======================================================== */
+    function switchPage(pageKey) {
+      document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active-page'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      const target = document.getElementById(`page-${pageKey}`);
+      if (target) {
+        target.classList.add('active-page');
+      }
+
+      const navButtons = document.querySelectorAll('.nav-btn');
+      navButtons.forEach(btn => {
+        if (btn.getAttribute('onclick')?.includes(pageKey)) {
+          btn.classList.add('active');
+        }
+      });
+
+      const hero = document.getElementById('heroBanner');
+      if (pageKey === 'home') {
+        hero.style.display = 'block';
+      } else {
+        hero.style.display = 'none';
+      }
+
+      const navMenu = document.getElementById('navMenu');
+      navMenu.classList.remove('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (pageKey === 'registry') renderRegistryTable();
+      if (pageKey === 'officer') checkAdminLoginState();
+    }
+
+    function toggleMobileNav() {
+      const menu = document.getElementById('navMenu');
+      menu.classList.toggle('show');
+    }
+
+    function switchAdminTab(tabKey) {
+      const btnCases = document.getElementById('btnSubnavCases');
+      const btnCust = document.getElementById('btnSubnavCustomizer');
+      const btnDiv = document.getElementById('btnSubnavDivisions');
+      const btnForm = document.getElementById('btnSubnavFormConfig');
+
+      const tabCases = document.getElementById('adminTabCases');
+      const tabCust = document.getElementById('adminTabCustomizer');
+      const tabDiv = document.getElementById('adminTabDivisions');
+      const tabForm = document.getElementById('adminTabFormConfig');
+
+      [btnCases, btnCust, btnDiv, btnForm].forEach(b => b.classList.remove('active'));
+      [tabCases, tabCust, tabDiv, tabForm].forEach(t => t.style.display = 'none');
+
+      if (tabKey === 'cases') {
+        btnCases.classList.add('active');
+        tabCases.style.display = 'block';
+        renderOfficerTable();
+      } else if (tabKey === 'customizer') {
+        btnCust.classList.add('active');
+        tabCust.style.display = 'block';
+        loadCustomizerFormValues();
+      } else if (tabKey === 'divisions') {
+        btnDiv.classList.add('active');
+        tabDiv.style.display = 'block';
+        renderAdminDivisionsEditList();
+      } else if (tabKey === 'formconfig') {
+        btnForm.classList.add('active');
+        tabForm.style.display = 'block';
+        loadFormConfigValues();
+      }
+    }
+
+    /* ========================================================
+       5. ADMIN AUTHENTICATION (รหัสผ่าน: Gomahya)
+       ======================================================== */
+    function checkAdminLoginState() {
+      const loginBox = document.getElementById('adminLoginBox');
+      const panel = document.getElementById('adminPanelContent');
+      const badge = document.getElementById('adminStatusBadge');
+      const quickBtn = document.getElementById('adminQuickBtn');
+
+      if (isAdminLoggedIn) {
+        loginBox.style.display = 'none';
+        panel.style.display = 'block';
+        badge.innerHTML = `<i class="fas fa-user-check" style="color:#4ade80;"></i> สิทธิ์: เจ้าหน้าที่ (Admin)`;
+        quickBtn.innerText = "ออกจากระบบ";
+        quickBtn.setAttribute('onclick', 'logoutAdmin()');
+        renderOfficerTable();
+        loadCustomizerFormValues();
+      } else {
+        loginBox.style.display = 'block';
+        panel.style.display = 'none';
+        badge.innerHTML = `<i class="fas fa-lock"></i> สถานะ: ประชาชนทั่วไป`;
+        quickBtn.innerText = "เข้าสู่ระบบเจ้าหน้าที่";
+        quickBtn.setAttribute('onclick', 'toggleAdminAuthModal()');
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('adminPasswordInput').value.trim();
+      const cfg = getSiteConfig();
+      const correctPass = cfg.adminPass || "Gomahya";
+
+      if (input === correctPass) {
+        isAdminLoggedIn = true;
+        showToast("✓ ปลดล็อกเข้าสู่ระบบเจ้าหน้าที่สำเร็จ");
+        document.getElementById('adminPasswordInput').value = '';
+        checkAdminLoginState();
+      } else {
+        alert("❌ รหัสผ่านไม่ถูกต้อง! กรุณาตรวจสอบอีกครั้ง");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      showToast("ออกจากระบบเจ้าหน้าที่แล้ว");
+      checkAdminLoginState();
+      if (document.getElementById('page-officer').classList.contains('active-page')) {
+        switchPage('home');
+      }
+    }
+
+    function toggleAdminAuthModal() {
+      switchPage('officer');
+    }
+
+    /* ========================================================
+       6. WEB CUSTOMIZER LOGIC
+       ======================================================== */
+    function loadCustomizerFormValues() {
+      const cfg = getSiteConfig();
+      document.getElementById('custHeroBg').value = cfg.heroBg || '';
+      document.getElementById('custLogoUrl').value = cfg.logoUrl || '';
+      document.getElementById('custAdminPass').value = cfg.adminPass || 'Gomahya';
+      document.getElementById('custSiteTitle').value = cfg.siteTitle || '';
+      document.getElementById('custSiteSubtitle').value = cfg.siteSubtitle || '';
+      document.getElementById('custHeroTagline').value = cfg.heroTagline || '';
+      document.getElementById('custHeroTitle').value = cfg.heroTitle || '';
+      document.getElementById('custHeroDesc').value = cfg.heroDesc || '';
+      document.getElementById('custAnnouncementTitle').value = cfg.announcementTitle || '';
+      document.getElementById('custAnnouncementText').value = cfg.announcementText || '';
+      
+      // สถานที่ทำการ
+      document.getElementById('custFooterAddress').value = cfg.footerAddress || defaultSiteConfig.footerAddress;
+      document.getElementById('custFooterPhone').value = cfg.footerPhone || defaultSiteConfig.footerPhone;
+      document.getElementById('custFooterDesc').value = cfg.footerDesc || defaultSiteConfig.footerDesc;
+
+      previewHeroBg(cfg.heroBg);
+      previewLogo(cfg.logoUrl);
+      renderAdminPersonnelEditList(cfg.personnel || []);
+    }
+
+    function previewHeroBg(val) {
+      const preview = document.getElementById('previewHeroBgImg');
+      if (preview && val) preview.src = val;
+    }
+
+    function previewLogo(val) {
+      const previewBox = document.getElementById('previewLogoContainer');
+      if (!previewBox) return;
+      if (val && val.trim() !== '') {
+        previewBox.innerHTML = `<img src="${val}" alt="โลโก้" style="width:100%;height:100%;object-fit:cover;">`;
+      } else {
+        previewBox.innerHTML = `<span class="chinese-char">刑</span>`;
+      }
+    }
+
+    function renderAdminPersonnelEditList(list) {
+      const box = document.getElementById('adminPersonnelList');
+      if (!box) return;
+      box.innerHTML = '';
+
+      list.forEach((p) => {
+        const card = document.createElement('div');
+        card.style.background = '#faf6ef';
+        card.style.border = '1px solid #dcc7a8';
+        card.style.borderRadius = '6px';
+        card.style.padding = '12px';
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
+            <strong style="color:var(--deep-red);">${p.name}</strong>
+            <button onclick="deletePersonnel('${p.id}')" style="background:none; border:none; color:#b91c1c; cursor:pointer;" title="ลบ"><i class="fas fa-trash"></i></button>
+          </div>
+          <div style="display:flex; gap:10px; margin-bottom:6px;">
+            <img src="${p.avatar}" style="width:50px; height:50px; border-radius:50%; object-fit:cover; border:2px solid var(--imperial-gold);">
+            <div style="font-size:0.85rem;">
+              <div><strong>ตำแหน่ง:</strong> ${p.role}</div>
+              <div><strong>สังกัด:</strong> ${p.dept}</div>
+            </div>
+          </div>
+          <button class="action-btn-sm" style="width:100%;" onclick="openEditPersonnelModal('${p.id}')"><i class="fas fa-edit"></i> แก้รูปและข้อมูลคนนี้</button>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function saveAllSiteSettings() {
+      const cfg = getSiteConfig();
+      cfg.heroBg = document.getElementById('custHeroBg').value.trim() || defaultSiteConfig.heroBg;
+      cfg.logoUrl = document.getElementById('custLogoUrl').value.trim();
+      cfg.adminPass = document.getElementById('custAdminPass').value.trim() || 'Gomahya';
+      cfg.siteTitle = document.getElementById('custSiteTitle').value.trim() || defaultSiteConfig.siteTitle;
+      cfg.siteSubtitle = document.getElementById('custSiteSubtitle').value.trim() || defaultSiteConfig.siteSubtitle;
+      cfg.heroTagline = document.getElementById('custHeroTagline').value.trim() || defaultSiteConfig.heroTagline;
+      cfg.heroTitle = document.getElementById('custHeroTitle').value.trim() || defaultSiteConfig.heroTitle;
+      cfg.heroDesc = document.getElementById('custHeroDesc').value.trim() || defaultSiteConfig.heroDesc;
+      cfg.announcementTitle = document.getElementById('custAnnouncementTitle').value.trim() || defaultSiteConfig.announcementTitle;
+      cfg.announcementText = document.getElementById('custAnnouncementText').value.trim() || defaultSiteConfig.announcementText;
+      
+      // บันทึกสถานที่ทำการ
+      cfg.footerAddress = document.getElementById('custFooterAddress').value.trim() || defaultSiteConfig.footerAddress;
+      cfg.footerPhone = document.getElementById('custFooterPhone').value.trim() || defaultSiteConfig.footerPhone;
+      cfg.footerDesc = document.getElementById('custFooterDesc').value.trim() || defaultSiteConfig.footerDesc;
+
+      saveSiteConfig(cfg);
+      showToast("✓ บันทึกภาพปก โลโก้ สถานที่ทำการ และเนื้อหาเว็บเรียบร้อย (Real-time)");
+    }
+
+    function resetDefaultSiteConfig() {
+      if (confirm("ต้องการรีเซ็ตภาพปก ข้อความ บุคลากร และแบบยื่นเรื่องกลับเป็นค่าเริ่มต้นทั้งหมดหรือไม่?")) {
+        saveSiteConfig(defaultSiteConfig);
+        loadCustomizerFormValues();
+        showToast("รีเซ็ตการตั้งค่ากลับค่าเริ่มต้นแล้ว");
+      }
+    }
+
+    /* ========================================================
+       7. PERSONNEL EDIT / ADD / DELETE
+       ======================================================== */
+    function openEditPersonnelModal(personId) {
+      const cfg = getSiteConfig();
+      const p = cfg.personnel.find(item => item.id === personId);
+      if (!p) return;
+
+      document.getElementById('modalCaseTitle').innerHTML = `<i class="fas fa-user-pen"></i> แก้ไขข้อมูลบุคลากร (${p.name})`;
+      
+      const html = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label>ชื่อ-นามสกุล:</label>
+            <input type="text" id="editPName" value="${p.name}" style="width:100%;">
+          </div>
+          <div>
+            <label>ตำแหน่งหน้าที่:</label>
+            <input type="text" id="editPRole" value="${p.role}" style="width:100%;">
+          </div>
+          <div>
+            <label>กอง / สังกัด:</label>
+            <input type="text" id="editPDept" value="${p.dept}" style="width:100%;">
+          </div>
+          <div>
+            <label>ตราประทับอักษรจีน (Seal Char เช่น 卿, 司, 正):</label>
+            <input type="text" id="editPSeal" value="${p.seal || '官'}" maxlength="2" style="width:100%;">
+          </div>
+          <div>
+            <label>ลิงก์ URL รูปภาพประจำตัว (Avatar Image URL):</label>
+            <input type="text" id="editPAvatar" value="${p.avatar}" style="width:100%;" oninput="document.getElementById('pAvatarPrev').src=this.value">
+            <div style="text-align:center; margin-top:8px;">
+              <img id="pAvatarPrev" src="${p.avatar}" style="width:80px; height:80px; border-radius:50%; object-fit:cover; border:2px solid var(--imperial-gold);">
+            </div>
+          </div>
+          <div>
+            <label>คำอธิบายภารกิจย่อ:</label>
+            <textarea id="editPDesc" rows="2" style="width:100%;">${p.desc}</textarea>
+          </div>
+          <div style="text-align:right; margin-top:10px;">
+            <button class="btn-gold" onclick="submitEditPersonnel('${p.id}')"><i class="fas fa-save"></i> บันทึกข้อมูลบุคลากร</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modalCaseContent').innerHTML = html;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function submitEditPersonnel(personId) {
+      const cfg = getSiteConfig();
+      const p = cfg.personnel.find(item => item.id === personId);
+      if (!p) return;
+
+      p.name = document.getElementById('editPName').value.trim();
+      p.role = document.getElementById('editPRole').value.trim();
+      p.dept = document.getElementById('editPDept').value.trim();
+      p.seal = document.getElementById('editPSeal').value.trim() || '官';
+      p.avatar = document.getElementById('editPAvatar').value.trim();
+      p.desc = document.getElementById('editPDesc').value.trim();
+
+      saveSiteConfig(cfg);
+      closeModal();
+      loadCustomizerFormValues();
+      showToast("อัปเดตข้อมูลบุคลากรเรียบร้อย");
+    }
+
+    function addNewPersonnelModal() {
+      document.getElementById('modalCaseTitle').innerHTML = `<i class="fas fa-user-plus"></i> เพิ่มบุคลากรใหม่`;
+      const html = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label>ชื่อ-นามสกุล:</label>
+            <input type="text" id="newPName" placeholder="เช่น ท่านขุน..." style="width:100%;">
+          </div>
+          <div>
+            <label>ตำแหน่งหน้าที่:</label>
+            <input type="text" id="newPRole" placeholder="เช่น สารวัตรไต่สวน..." style="width:100%;">
+          </div>
+          <div>
+            <label>กอง / สังกัด:</label>
+            <input type="text" id="newPDept" placeholder="เช่น กองปราบปราม..." style="width:100%;">
+          </div>
+          <div>
+            <label>ตราประทับอักษรจีน (เช่น 刑, 司):</label>
+            <input type="text" id="newPSeal" value="官" maxlength="2" style="width:100%;">
+          </div>
+          <div>
+            <label>ลิงก์ URL รูปภาพประจำตัว:</label>
+            <input type="text" id="newPAvatar" value="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=300&q=80" style="width:100%;">
+          </div>
+          <div>
+            <label>คำอธิบายภารกิจย่อ:</label>
+            <textarea id="newPDesc" rows="2" style="width:100%;" placeholder="รับผิดชอบงาน..."></textarea>
+          </div>
+          <div style="text-align:right; margin-top:10px;">
+            <button class="btn-gold" onclick="submitAddNewPersonnel()"><i class="fas fa-plus"></i> เพิ่มเข้าทำเนียบ</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('modalCaseContent').innerHTML = html;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function submitAddNewPersonnel() {
+      const cfg = getSiteConfig();
+      const newP = {
+        id: "p_" + Date.now(),
+        name: document.getElementById('newPName').value.trim() || 'เจ้าหน้าที่ใหม่',
+        role: document.getElementById('newPRole').value.trim() || 'พนักงานสอบสวน',
+        dept: document.getElementById('newPDept').value.trim() || 'กรมอาญา',
+        seal: document.getElementById('newPSeal').value.trim() || '官',
+        avatar: document.getElementById('newPAvatar').value.trim() || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=300&q=80',
+        desc: document.getElementById('newPDesc').value.trim() || 'ปฏิบัติราชการตามที่ได้รับมอบหมาย'
+      };
+      cfg.personnel.push(newP);
+      saveSiteConfig(cfg);
+      closeModal();
+      loadCustomizerFormValues();
+      showToast("เพิ่มบุคลากรใหม่เรียบร้อย");
+    }
+
+    function deletePersonnel(personId) {
+      if (confirm("ต้องการลบรายชื่อบุคลากรนี้ใช่หรือไม่?")) {
+        const cfg = getSiteConfig();
+        cfg.personnel = cfg.personnel.filter(p => p.id !== personId);
+        saveSiteConfig(cfg);
+        loadCustomizerFormValues();
+        showToast("ลบบุคลากรเรียบร้อยแล้ว");
+      }
+    }
+
+    /* ========================================================
+       8. DIVISIONS EDIT / ADD / DELETE
+       ======================================================== */
+    function renderAdminDivisionsEditList() {
+      const box = document.getElementById('adminDivisionsList');
+      if (!box) return;
+      const cfg = getSiteConfig();
+      box.innerHTML = '';
+
+      (cfg.divisions || []).forEach(d => {
+        const card = document.createElement('div');
+        card.style.background = '#faf6ef';
+        card.style.border = '1px solid #dcc7a8';
+        card.style.borderRadius = '8px';
+        card.style.padding = '14px';
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+            <strong style="color:var(--deep-red); font-size:1.1rem;"><i class="${d.icon || 'fas fa-shield'}"></i> ${d.name}</strong>
+            <button onclick="deleteDivision('${d.id}')" style="background:none; border:none; color:#b91c1c; cursor:pointer;" title="ลบกองนี้"><i class="fas fa-trash"></i></button>
+          </div>
+          <div style="font-size:0.85rem; color:#665; margin-bottom:8px;">${d.en || ''}</div>
+          <p style="font-size:0.9rem; margin-bottom:10px;">${d.desc}</p>
+          <div style="font-size:0.85rem; color:#443; margin-bottom:10px;"><strong>ภารกิจ (${(d.items || []).length} ข้อ):</strong> ${(d.items || []).join(', ')}</div>
+          <button class="action-btn-sm" style="width:100%;" onclick="openEditDivisionModal('${d.id}')"><i class="fas fa-edit"></i> แก้ไขกองงานนี้</button>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function openEditDivisionModal(divId) {
+      const cfg = getSiteConfig();
+      const d = cfg.divisions.find(item => item.id === divId);
+      if (!d) return;
+
+      document.getElementById('modalCaseTitle').innerHTML = `<i class="fas fa-edit"></i> แก้ไขกองงาน (${d.name})`;
+      
+      const html = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label>ชื่อหน่วยงาน / กองงาน:</label>
+            <input type="text" id="editDivName" value="${d.name}" style="width:100%;">
+          </div>
+          <div>
+            <label>ชื่อภาษาอังกฤษ / ตัวย่อ:</label>
+            <input type="text" id="editDivEn" value="${d.en || ''}" style="width:100%;">
+          </div>
+          <div>
+            <label>ไอคอน FontAwesome (เช่น fas fa-inbox, fas fa-gavel, fas fa-user-ninja):</label>
+            <input type="text" id="editDivIcon" value="${d.icon || 'fas fa-shield'}" style="width:100%;">
+          </div>
+          <div>
+            <label>คำอธิบายบทบาทและหน้าที่ของกอง:</label>
+            <textarea id="editDivDesc" rows="2" style="width:100%;">${d.desc}</textarea>
+          </div>
+          <div>
+            <label>รายการภารกิจ (คั่นแต่ละข้อด้วยเครื่องหมายจุลภาค , หรือขึ้นบรรทัดใหม่):</label>
+            <textarea id="editDivItems" rows="4" style="width:100%;">${(d.items || []).join('\n')}</textarea>
+          </div>
+          <div style="text-align:right; margin-top:10px;">
+            <button class="btn-gold" onclick="submitEditDivision('${d.id}')"><i class="fas fa-save"></i> บันทึกข้อมูลกองงาน</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modalCaseContent').innerHTML = html;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function submitEditDivision(divId) {
+      const cfg = getSiteConfig();
+      const d = cfg.divisions.find(item => item.id === divId);
+      if (!d) return;
+
+      d.name = document.getElementById('editDivName').value.trim();
+      d.en = document.getElementById('editDivEn').value.trim();
+      d.icon = document.getElementById('editDivIcon').value.trim() || 'fas fa-shield';
+      d.desc = document.getElementById('editDivDesc').value.trim();
+      
+      const itemsRaw = document.getElementById('editDivItems').value;
+      d.items = itemsRaw.split(/[\n,]/).map(x => x.trim()).filter(x => x.length > 0);
+
+      saveSiteConfig(cfg);
+      closeModal();
+      renderAdminDivisionsEditList();
+      showToast("อัปเดตข้อมูลกองงานเรียบร้อย");
+    }
+
+    function addNewDivisionModal() {
+      document.getElementById('modalCaseTitle').innerHTML = `<i class="fas fa-plus"></i> เพิ่มกองงานใหม่`;
+      const html = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label>ชื่อหน่วยงาน / กองงาน:</label>
+            <input type="text" id="newDivName" placeholder="เช่น กองตรวจสอบวินัย..." style="width:100%;">
+          </div>
+          <div>
+            <label>ชื่อภาษาอังกฤษ / ตัวย่อ:</label>
+            <input type="text" id="newDivEn" placeholder="เช่น DISCIPLINARY DIVISION" style="width:100%;">
+          </div>
+          <div>
+            <label>ไอคอน FontAwesome:</label>
+            <input type="text" id="newDivIcon" value="fas fa-shield-halved" style="width:100%;">
+          </div>
+          <div>
+            <label>คำอธิบายบทบาทและหน้าที่:</label>
+            <textarea id="newDivDesc" rows="2" style="width:100%;" placeholder="หน้าที่ตรวจตรา..."></textarea>
+          </div>
+          <div>
+            <label>รายการภารกิจ (ขึ้นบรรทัดใหม่ละ 1 ข้อ):</label>
+            <textarea id="newDivItems" rows="3" style="width:100%;" placeholder="ตรวจตราความประพฤติ&#10;รายงานข้อเท็จจริง"></textarea>
+          </div>
+          <div style="text-align:right; margin-top:10px;">
+            <button class="btn-gold" onclick="submitAddNewDivision()"><i class="fas fa-plus"></i> เพิ่มเข้าสู่ระบบ</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('modalCaseContent').innerHTML = html;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function submitAddNewDivision() {
+      const cfg = getSiteConfig();
+      const itemsRaw = document.getElementById('newDivItems').value;
+      const newD = {
+        id: "div_" + Date.now(),
+        name: document.getElementById('newDivName').value.trim() || 'กองงานใหม่',
+        en: document.getElementById('newDivEn').value.trim() || 'NEW DIVISION',
+        icon: document.getElementById('newDivIcon').value.trim() || 'fas fa-shield',
+        desc: document.getElementById('newDivDesc').value.trim() || 'ปฏิบัติหน้าที่ตามที่ได้รับมอบหมาย',
+        items: itemsRaw.split(/[\n,]/).map(x => x.trim()).filter(x => x.length > 0)
+      };
+
+      cfg.divisions.push(newD);
+      saveSiteConfig(cfg);
+      closeModal();
+      renderAdminDivisionsEditList();
+      showToast("เพิ่มกองงานใหม่เรียบร้อย");
+    }
+
+    function deleteDivision(divId) {
+      if (confirm("ต้องการลบกองงานนี้ใช่หรือไม่?")) {
+        const cfg = getSiteConfig();
+        cfg.divisions = cfg.divisions.filter(d => d.id !== divId);
+        saveSiteConfig(cfg);
+        renderAdminDivisionsEditList();
+        showToast("ลบกองงานเรียบร้อยแล้ว");
+      }
+    }
+
+    /* ========================================================
+       9. FORM CUSTOMIZER LOGIC
+       ======================================================== */
+    function loadFormConfigValues() {
+      const cfg = getSiteConfig();
+      document.getElementById('custReportHeaderTitle').value = cfg.reportHeaderTitle || defaultSiteConfig.reportHeaderTitle;
+      document.getElementById('custReportHeaderSubtitle').value = cfg.reportHeaderSubtitle || defaultSiteConfig.reportHeaderSubtitle;
+      document.getElementById('custReportSubmitBtn').value = cfg.reportSubmitBtn || defaultSiteConfig.reportSubmitBtn;
+      document.getElementById('custReportWarningText').value = cfg.reportWarningText || defaultSiteConfig.reportWarningText;
+
+      renderAdminCategoriesList(cfg.categories || defaultSiteConfig.categories);
+    }
+
+    function renderAdminCategoriesList(catList) {
+      const box = document.getElementById('adminCategoriesList');
+      if (!box) return;
+      box.innerHTML = '';
+
+      (catList || []).forEach((cat) => {
+        const row = document.createElement('div');
+        row.style.display = 'flex';
+        row.style.gap = '8px';
+        row.style.alignItems = 'center';
+
+        row.innerHTML = `
+          <input type="text" class="category-edit-input" value="${cat}" style="flex:1;">
+          <button type="button" onclick="removeCategoryRow(this)" style="background:none; border:1px solid #fca5a5; color:#b91c1c; padding:6px 12px; border-radius:4px; cursor:pointer;"><i class="fas fa-trash"></i></button>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function addNewCategoryRow() {
+      const box = document.getElementById('adminCategoriesList');
+      if (!box) return;
+      const row = document.createElement('div');
+      row.style.display = 'flex';
+      row.style.gap = '8px';
+      row.style.alignItems = 'center';
+
+      row.innerHTML = `
+        <input type="text" class="category-edit-input" placeholder="พิมพ์ชื่อหมวดหมู่ความผิดใหม่..." style="flex:1;">
+        <button type="button" onclick="removeCategoryRow(this)" style="background:none; border:1px solid #fca5a5; color:#b91c1c; padding:6px 12px; border-radius:4px; cursor:pointer;"><i class="fas fa-trash"></i></button>
+      `;
+      box.appendChild(row);
+    }
+
+    function removeCategoryRow(btn) {
+      btn.parentElement.remove();
+    }
+
+    function saveFormSettings() {
+      const cfg = getSiteConfig();
+      cfg.reportHeaderTitle = document.getElementById('custReportHeaderTitle').value.trim() || defaultSiteConfig.reportHeaderTitle;
+      cfg.reportHeaderSubtitle = document.getElementById('custReportHeaderSubtitle').value.trim() || defaultSiteConfig.reportHeaderSubtitle;
+      cfg.reportSubmitBtn = document.getElementById('custReportSubmitBtn').value.trim() || defaultSiteConfig.reportSubmitBtn;
+      cfg.reportWarningText = document.getElementById('custReportWarningText').value.trim() || defaultSiteConfig.reportWarningText;
+
+      const inputs = document.querySelectorAll('.category-edit-input');
+      const newCategories = [];
+      inputs.forEach(inp => {
+        const val = inp.value.trim();
+        if (val) newCategories.push(val);
+      });
+
+      if (newCategories.length > 0) {
+        cfg.categories = newCategories;
+      }
+
+      saveSiteConfig(cfg);
+      showToast("✓ บันทึกการตั้งค่าแบบยื่นเรื่องและหมวดหมู่คดีเรียบร้อย");
+    }
+
+    /* ========================================================
+       10. CITIZEN REPORTING & OFFICER TABLES (6 สถานะ)
+       ======================================================== */
+    function renderRegistryTable(filteredList = null) {
+      const list = filteredList || getCases();
+      const tbody = document.getElementById('registryTableBody');
+      if (!tbody) return;
+
+      tbody.innerHTML = '';
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #888; padding: 2.5rem;">ไม่พบข้อมูลคดีตามเงื่อนไขที่ค้นหา</td></tr>`;
+        return;
+      }
+
+      list.forEach(c => {
+        let badgeClass = 'status-pending';
+        if (c.status === 'รับเรื่องแล้ว') badgeClass = 'status-accepted';
+        else if (c.status === 'อยู่ระหว่างสืบสวน') badgeClass = 'status-investigating';
+        else if (c.status === 'รอออกหมาย') badgeClass = 'status-warrant';
+        else if (c.status === 'รอพิจารณาคดี') badgeClass = 'status-trial';
+        else if (c.status === 'ตัดสินคดีแล้ว') badgeClass = 'status-verdict';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${c.id}</strong></td>
+          <td>${c.date}</td>
+          <td>
+            <strong>${c.subject}</strong><br>
+            <span style="font-size:0.8rem; color:#888;">${c.category}</span>
+          </td>
+          <td>${maskName(c.complainant)}</td>
+          <td><span class="status-badge ${badgeClass}"><i class="fas fa-circle-dot"></i> ${c.status}</span></td>
+          <td>${c.dept}</td>
+          <td>
+            <button class="action-btn-sm" onclick="viewCaseDetail('${c.id}')">
+              <i class="fas fa-eye"></i> ดูข้อมูล
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterCasesTable() {
+      const term = document.getElementById('publicSearchInput').value.trim().toLowerCase();
+      const all = getCases();
+      if (!term) {
+        renderRegistryTable(all);
+        return;
+      }
+      const filtered = all.filter(c => 
+        c.id.toLowerCase().includes(term) ||
+        c.subject.toLowerCase().includes(term) ||
+        c.complainant.toLowerCase().includes(term) ||
+        c.category.toLowerCase().includes(term) ||
+        c.status.toLowerCase().includes(term)
+      );
+      renderRegistryTable(filtered);
+    }
+
+    function maskName(name) {
+      if (!name || name.length <= 4) return name;
+      return name.substring(0, 4) + '***';
+    }
+
+    let currentOfficerFilter = 'all';
+
+    function setOfficerFilter(status, btnElement) {
+      currentOfficerFilter = status;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+      renderOfficerTable();
+    }
+
+    function renderOfficerTable() {
+      const tbody = document.getElementById('officerTableBody');
+      if (!tbody || !isAdminLoggedIn) return;
+
+      const cases = getCases();
+      let displayCases = cases;
+      if (currentOfficerFilter !== 'all') {
+        displayCases = cases.filter(c => c.status === currentOfficerFilter);
+      }
+
+      tbody.innerHTML = '';
+      if (displayCases.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #888; padding: 2.5rem;">ไม่มีรายการคดีในหมวดหมู่นี้</td></tr>`;
+        return;
+      }
+
+      displayCases.forEach(c => {
+        const lastHist = c.history && c.history.length > 0 ? c.history[c.history.length - 1].note : '-';
+
+        const isAccepted = c.status === 'รับเรื่องแล้ว';
+        const isPending = c.status === 'รอดำเนินการ';
+        const isInvestigating = c.status === 'อยู่ระหว่างสืบสวน';
+        const isWarrant = c.status === 'รอออกหมาย';
+        const isTrial = c.status === 'รอพิจารณาคดี';
+        const isVerdict = c.status === 'ตัดสินคดีแล้ว';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${c.id}</strong><br><small style="color:#777;">${c.date}</small></td>
+          <td>
+            <strong>${c.subject}</strong><br>
+            <span style="font-size: 0.82rem; color: #666;"><i class="fas fa-map-marker-alt"></i> ${c.location}</span>
+          </td>
+          <td>
+            <strong>${c.complainant}</strong><br>
+            <small style="color: #666;"><i class="fas fa-phone"></i> ${c.phone}</small>
+          </td>
+          <td>
+            <!-- ติ๊กเปลี่ยนสถานะคดี (6 สถานะ) -->
+            <div class="status-tick-group">
+              <label class="status-tick-label ${isAccepted ? 'active-tick-accepted' : ''}">
+                <input type="radio" name="status_tick_${c.id}" value="รับเรื่องแล้ว" ${isAccepted ? 'checked' : ''} onchange="updateCaseStatus('${c.id}', 'รับเรื่องแล้ว')">
+                <span><i class="fas fa-check-circle"></i> รับเรื่องแล้ว</span>
+              </label>
+
+              <label class="status-tick-label ${isPending ? 'active-tick-pending' : ''}">
+                <input type="radio" name="status_tick_${c.id}" value="รอดำเนินการ" ${isPending ? 'checked' : ''} onchange="updateCaseStatus('${c.id}', 'รอดำเนินการ')">
+                <span><i class="fas fa-hourglass-half"></i> รอดำเนินการ</span>
+              </label>
+
+              <label class="status-tick-label ${isInvestigating ? 'active-tick-investigating' : ''}">
+                <input type="radio" name="status_tick_${c.id}" value="อยู่ระหว่างสืบสวน" ${isInvestigating ? 'checked' : ''} onchange="updateCaseStatus('${c.id}', 'อยู่ระหว่างสืบสวน')">
+                <span><i class="fas fa-magnifying-glass"></i> สืบสวน</span>
+              </label>
+
+              <label class="status-tick-label ${isWarrant ? 'active-tick-warrant' : ''}">
+                <input type="radio" name="status_tick_${c.id}" value="รอออกหมาย" ${isWarrant ? 'checked' : ''} onchange="updateCaseStatus('${c.id}', 'รอออกหมาย')">
+                <span><i class="fas fa-stamp"></i> รอออกหมาย</span>
+              </label>
+
+              <label class="status-tick-label ${isTrial ? 'active-tick-trial' : ''}">
+                <input type="radio" name="status_tick_${c.id}" value="รอพิจารณาคดี" ${isTrial ? 'checked' : ''} onchange="updateCaseStatus('${c.id}', 'รอพิจารณาคดี')">
+                <span><i class="fas fa-gavel"></i> รอพิจารณาคดี</span>
+              </label>
+
+              <label class="status-tick-label ${isVerdict ? 'active-tick-verdict' : ''}">
+                <input type="radio" name="status_tick_${c.id}" value="ตัดสินคดีแล้ว" ${isVerdict ? 'checked' : ''} onchange="updateCaseStatus('${c.id}', 'ตัดสินคดีแล้ว')">
+                <span><i class="fas fa-award"></i> ตัดสินคดีแล้ว</span>
+              </label>
+            </div>
+          </td>
+          <td style="font-size: 0.85rem; max-width: 180px; color: #555;">${lastHist}</td>
+          <td>
+            <div style="display: flex; gap: 6px;">
+              <button class="action-btn-sm" onclick="openOfficerEditModal('${c.id}')" title="แก้ไขข้อมูล/บันทึกประวัติ">
+                <i class="fas fa-edit"></i> บันทึกประวัติ
+              </button>
+              <button class="action-btn-sm" onclick="deleteCase('${c.id}')" style="color: #991b1b; border-color: #fca5a5;" title="ลบข้อมูล">
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateCaseStatus(caseId, newStatus) {
+      if (!isAdminLoggedIn) return;
+      const cases = getCases();
+      const target = cases.find(c => c.id === caseId);
+      if (target) {
+        target.status = newStatus;
+        const now = new Date();
+        const timeStr = now.toISOString().slice(0,10) + ' ' + now.toTimeString().slice(0,5);
+        target.history.push({
+          time: timeStr,
+          note: `เจ้าหน้าที่ปรับสถานะคดีเป็น: "${newStatus}"`
+        });
+        saveCases(cases);
+        showToast(`⚡ ปรับสถานะ ${caseId} เป็น "${newStatus}" เรียบร้อย (Real-time Synced)`);
+      }
+    }
+
+    function deleteCase(caseId) {
+      if (!isAdminLoggedIn) return;
+      if (confirm(`ท่านแน่ใจหรือไม่ว่าต้องการลบรายการคดี [ ${caseId} ] ออกจากสารบบ?`)) {
+        let cases = getCases();
+        cases = cases.filter(c => c.id !== caseId);
+        saveCases(cases);
+        showToast(`ลบรายการคดี ${caseId} เรียบร้อยแล้ว`);
+      }
+    }
+
+    function viewCaseDetail(caseId) {
+      const cases = getCases();
+      const c = cases.find(item => item.id === caseId);
+      if (!c) return;
+
+      document.getElementById('modalCaseTitle').innerHTML = `<i class="fas fa-scroll" style="color:var(--imperial-gold);"></i> รายละเอียดคดี ${c.id}`;
+      
+      let historyHtml = c.history.map(h => `
+        <div class="timeline-item">
+          <div class="timeline-time">${h.time}</div>
+          <div class="timeline-text">${h.note}</div>
+        </div>
+      `).join('');
+
+      const html = `
+        <div style="background: #faf4e8; padding: 1.2rem; border-radius: 8px; margin-bottom: 1.2rem; border: 1px solid #e2cbab;">
+          <h4 style="color: var(--deep-red); font-size: 1.25rem; margin-bottom: 8px;">${c.subject}</h4>
+          <p><strong>หมวดหมู่:</strong> ${c.category}</p>
+          <p><strong>วันที่เกิดเหตุ:</strong> ${c.date}</p>
+          <p><strong>สถานที่:</strong> ${c.location}</p>
+          <p><strong>ผู้ยื่นคำร้อง:</strong> ${maskName(c.complainant)}</p>
+          <p><strong>สถานะปัจจุบัน:</strong> <span class="status-badge status-accepted">${c.status}</span></p>
+          <p><strong>หน่วยงานผู้รับผิดชอบ:</strong> ${c.dept}</p>
+        </div>
+        <div>
+          <h5 style="color: var(--deep-red); font-weight:700; margin-bottom: 6px;"><i class="fas fa-align-left"></i> พฤติการณ์แห่งคดี:</h5>
+          <p style="background: #fff; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.95rem; line-height: 1.6;">${c.details}</p>
+        </div>
+        <div style="margin-top: 1.5rem;">
+          <h5 style="color: var(--deep-red); font-weight:700;"><i class="fas fa-clock-rotate-left"></i> ประวัติการดำเนินการไต่สวน:</h5>
+          <div class="history-timeline">
+            ${historyHtml}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modalCaseContent').innerHTML = html;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function openOfficerEditModal(caseId) {
+      if (!isAdminLoggedIn) return;
+      const cases = getCases();
+      const c = cases.find(item => item.id === caseId);
+      if (!c) return;
+
+      const cfg = getSiteConfig();
+      const deptOptions = (cfg.divisions || []).map(d => `<option value="${d.name}" ${c.dept === d.name ? 'selected' : ''}>${d.name}</option>join('');
+
+      document.getElementById('modalCaseTitle').innerHTML = `<i class="fas fa-dragon" style="color:var(--imperial-gold);"></i> จัดการ แก้ไขข้อมูล และบันทึกประวัติ (${c.id})`;
+
+      let historyHtml = c.history.map(h => `
+        <div class="timeline-item">
+          <div class="timeline-time">${h.time}</div>
+          <div class="timeline-text">${h.note}</div>
+        </div>
+      `).join('');
+
+      const html = `
+        <div style="background: #fff8f0; padding: 1.2rem; border-radius: 8px; border: 1px solid #e5d4bd; margin-bottom: 1.4rem;">
+          <div style="font-weight: 700; color: var(--deep-red); margin-bottom: 8px;"><i class="fas fa-pen-to-square"></i> แก้ไขข้อมูลคดีความ:</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+            <div>
+              <label style="font-size: 0.85rem;">หัวข้อเรื่อง:</label>
+              <input type="text" id="editCaseSubject" value="${c.subject}" style="width: 100%;">
+            </div>
+            <div>
+              <label style="font-size: 0.85rem;">หน่วยงานรับผิดชอบ (กองงาน):</label>
+              <select id="editCaseDept" style="width: 100%;">
+                ${deptOptions}
+              </select>
+            </div>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <label style="font-size: 0.85rem;">รายละเอียดพฤติการณ์:</label>
+            <textarea id="editCaseDetails" rows="2" style="width: 100%;">${c.details}</textarea>
+          </div>
+          <button class="action-btn-sm" onclick="saveCaseBasicEdit('${c.id}')"><i class="fas fa-save"></i> บันทึกการแก้ไขข้อมูล</button>
+        </div>
+
+        <div style="background: #fdf7ec; padding: 1.2rem; border-radius: 8px; border: 1px solid #e0cda7; margin-bottom: 1.4rem;">
+          <label style="font-weight: 700; margin-bottom: 6px; display: block; color: var(--deep-red);">
+            <i class="fas fa-stamp"></i> บันทึกความคืบหน้า / สั่งการใหม่:
+          </label>
+          <textarea id="officerNoteInput" rows="3" style="width: 100%; box-sizing: border-box; margin-bottom: 10px;" placeholder="พิมพ์ผลการสอบสวน เช่น ออกหมายเรียกพยาน, ตรวจค้นพบของกลาง, สรุปสำนวนส่งฟ้อง..."></textarea>
+          
+          <div style="display:flex; justify-content: space-between; align-items:center; flex-wrap: wrap; gap: 10px;">
+            <div style="display:flex; gap: 8px; align-items:center;">
+              <span><strong>สถานะ:</strong></span>
+              <select id="modalStatusSelect" style="padding: 6px 10px;">
+                <option value="รับเรื่องแล้ว" ${c.status === 'รับเรื่องแล้ว' ? 'selected' : ''}>รับเรื่องแล้ว</option>
+                <option value="รอดำเนินการ" ${c.status === 'รอดำเนินการ' ? 'selected' : ''}>รอดำเนินการ</option>
+                <option value="อยู่ระหว่างสืบสวน" ${c.status === 'อยู่ระหว่างสืบสวน' ? 'selected' : ''}>อยู่ระหว่างสืบสวน</option>
+                <option value="รอออกหมาย" ${c.status === 'รอออกหมาย' ? 'selected' : ''}>รอออกหมาย</option>
+                <option value="รอพิจารณาคดี" ${c.status === 'รอพิจารณาคดี' ? 'selected' : ''}>รอพิจารณาคดี</option>
+                <option value="ตัดสินคดีแล้ว" ${c.status === 'ตัดสินคดีแล้ว' ? 'selected' : ''}>ตัดสินคดีแล้ว</option>
+              </select>
+            </div>
+            <button class="btn-gold" style="padding: 8px 18px; font-size: 0.95rem;" onclick="submitOfficerNote('${c.id}')">
+              <i class="fas fa-plus"></i> บันทึกประวัติความคืบหน้า
+            </button>
+          </div>
+        </div>
+
+        <h5 style="color: var(--deep-red); font-weight:700;"><i class="fas fa-list-check"></i> บันทึกประวัติที่ผ่านมา:</h5>
+        <div class="history-timeline">
+          ${historyHtml}
+        </div>
+      `;
+
+      document.getElementById('modalCaseContent').innerHTML = html;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function saveCaseBasicEdit(caseId) {
+      if (!isAdminLoggedIn) return;
+      const cases = getCases();
+      const target = cases.find(c => c.id === caseId);
+      if (!target) return;
+
+      const newSubject = document.getElementById('editCaseSubject').value.trim();
+      const newDept = document.getElementById('editCaseDept').value;
+      const newDetails = document.getElementById('editCaseDetails').value.trim();
+
+      if (newSubject) target.subject = newSubject;
+      if (newDept) target.dept = newDept;
+      if (newDetails) target.details = newDetails;
+
+      const now = new Date();
+      const timeStr = now.toISOString().slice(0,10) + ' ' + now.toTimeString().slice(0,5);
+      target.history.push({
+        time: timeStr,
+        note: `เจ้าหน้าที่ปรับปรุงข้อมูลสารบบคดีและหน่วยงานรับผิดชอบ`
+      });
+
+      saveCases(cases);
+      showToast("แก้ไขข้อมูลคดีความเรียบร้อย (Real-time)");
+      openOfficerEditModal(caseId);
+    }
+
+    function submitOfficerNote(caseId) {
+      if (!isAdminLoggedIn) return;
+      const noteInput = document.getElementById('officerNoteInput');
+      const statusSelect = document.getElementById('modalStatusSelect');
+      const noteText = noteInput.value.trim();
+
+      const cases = getCases();
+      const target = cases.find(c => c.id === caseId);
+      if (!target) return;
+
+      const now = new Date();
+      const timeStr = now.toISOString().slice(0,10) + ' ' + now.toTimeString().slice(0,5);
+
+      if (statusSelect && statusSelect.value !== target.status) {
+        target.status = statusSelect.value;
+      }
+
+      if (noteText) {
+        target.history.push({
+          time: timeStr,
+          note: noteText
+        });
+      } else {
+        target.history.push({
+          time: timeStr,
+          note: `ปรับปรุงสถานะเป็น "${target.status}"`
+        });
+      }
+
+      saveCases(cases);
+      showToast("บันทึกประวัติความคืบหน้าสำเร็จ");
+      openOfficerEditModal(caseId);
+    }
+
+    function closeModal() {
+      document.getElementById('caseModal').classList.remove('open');
+    }
+
+    function handleCitizenSubmit(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('complainantName').value.trim();
+      const idCard = document.getElementById('complainantIdCard').value.trim();
+      const phone = document.getElementById('complainantPhone').value.trim();
+      const date = document.getElementById('incidentDate').value;
+      const category = document.getElementById('crimeCategory').value;
+      const location = document.getElementById('incidentLocation').value.trim();
+      const subject = document.getElementById('caseSubject').value.trim();
+      const details = document.getElementById('caseDetails').value.trim();
+
+      const cases = getCases();
+      const count = cases.length + 1;
+      const newId = `CRIM-2026-${String(count).padStart(3, '0')}`;
+
+      const now = new Date();
+      const timeStr = now.toISOString().slice(0,10) + ' ' + now.toTimeString().slice(0,5);
+
+      const newCase = {
+        id: newId,
+        date: date || now.toISOString().slice(0,10),
+        complainant: name,
+        idCard: idCard,
+        phone: phone,
+        category: category,
+        subject: subject,
+        location: location,
+        details: details,
+        status: "รอดำเนินการ",
+        dept: "กองรับเรื่องราวและแจ้งความ",
+        history: [
+          { time: timeStr, note: "ราษฎรยื่นคำร้องแจ้งความออนไลน์ผ่านระบบกรมอาญา" }
+        ]
+      };
+
+      cases.unshift(newCase);
+      saveCases(cases);
+
+      document.getElementById('reportCrimeForm').reset();
+
+      alert(`✦ ยื่นคำร้องแจ้งความต่อกรมอาญาสำเร็จ ✦\n\nเลขที่คดีของท่านคือ: [ ${newId} ]\nสถานะเริ่มต้น: "รอดำเนินการ"\n\nท่านสามารถนำเลขคดีนี้ไปตรวจสอบความคืบหน้าได้ที่แถบเมนู "ทะเบียนคดี"`);
+
+      switchPage('registry');
+      document.getElementById('publicSearchInput').value = newId;
+      filterCasesTable();
+    }
+
+    function updateStats() {
+      const cases = getCases();
+      const total = cases.length;
+      const accepted = cases.filter(c => c.status === 'รับเรื่องแล้ว').length;
+      const pending = cases.filter(c => c.status === 'รอดำเนินการ').length;
+      const investigating = cases.filter(c => c.status === 'อยู่ระหว่างสืบสวน').length;
+      const warrant = cases.filter(c => c.status === 'รอออกหมาย').length;
+      const trial = cases.filter(c => c.status === 'รอพิจารณาคดี').length;
+      const verdict = cases.filter(c => c.status === 'ตัดสินคดีแล้ว').length;
+
+      if(document.getElementById('stat-total')) document.getElementById('stat-total').innerText = total.toLocaleString();
+      if(document.getElementById('stat-accepted')) document.getElementById('stat-accepted').innerText = accepted.toLocaleString();
+      if(document.getElementById('stat-pending')) document.getElementById('stat-pending').innerText = pending.toLocaleString();
+      if(document.getElementById('stat-investigating')) document.getElementById('stat-investigating').innerText = investigating.toLocaleString();
+      if(document.getElementById('stat-warrant')) document.getElementById('stat-warrant').innerText = warrant.toLocaleString();
+      if(document.getElementById('stat-trial')) document.getElementById('stat-trial').innerText = trial.toLocaleString();
+      if(document.getElementById('stat-verdict')) document.getElementById('stat-verdict').innerText = verdict.toLocaleString();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      if (!toast || !text) return;
+      text.innerText = msg;
+      toast.style.display = 'flex';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('incidentDate');
+      if (dateInput) {
+        dateInput.value = new Date().toISOString().slice(0, 10);
+      }
+      applySiteConfig(getSiteConfig());
+      renderRegistryTable();
+      renderOfficerTable();
+      updateStats();
+    });
+  </script>
+</body>
+</html>
