@@ -10,9 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Maitree:wght@400;600;700&family=Noto+Serif+SC:wght@600;900&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Firebase App & Database SDKs -->
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <!-- Supabase Client SDK (Real-time & Database Sync) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   
   <style>
     :root {
@@ -2049,7 +2048,7 @@
         <div id="adminLocalOnlyNotice" class="sync-warning-banner" style="display: none;">
           <div>
             <strong><i class="fas fa-triangle-exclamation" style="color:#d97706;"></i> แจ้งเตือนสำคัญสำหรับผู้ดูแลเว็บ:</strong>
-            ขณะนี้ระบบยังทำงานใน <strong>โหมดเฉพาะเบราว์เซอร์เครื่องนี้ (Local Mode)</strong> — การแก้ไขข้อความ ประกาศ หรือคดี จะยังไม่ไปแสดงบนเครื่องของคนอื่นจนกว่าจะเชื่อมต่อ Firebase หรือส่งออกไฟล์อัปโหลดใหม่
+            <span id="adminLocalOnlyNoticeText">ขณะนี้ระบบยังไม่สามารถซิงค์ฐานข้อมูล Supabase ได้ (กำลังทำงานแบบเฉพาะเครื่องนี้) — กรุณาตรวจสอบการสร้างตาราง SQL ในแท็บเผยแพร่ขึ้นเว็บ</span>
           </div>
           <button type="button" class="btn-gold" style="padding: 7px 14px; font-size: 0.86rem; white-space:nowrap;" onclick="switchAdminTab('publishsync')">
             <i class="fas fa-cloud-arrow-up"></i> ตั้งค่าซิงค์ทุกคน / ส่งออกเว็บ
@@ -2497,57 +2496,82 @@
           </div>
         </div>
 
-        <!-- TAB 8: เผยแพร่ขึ้นเว็บ & เชื่อมต่อ Firebase Real-time ให้ทุกคนเห็นตรงกัน -->
+        <!-- TAB 8: เผยแพร่ขึ้นเว็บ & เชื่อมต่อ Supabase Real-time ให้ทุกคนเห็นตรงกัน -->
         <div id="adminTabPublishSync" style="display: none;">
           <div class="customizer-box" id="publishSyncStatusBox" style="border-left: 5px solid #f59e0b; background: #fffdf7;">
-            <h4 style="margin-bottom:6px;"><i class="fas fa-satellite-dish"></i> สถานะการซิงค์ข้อมูลข้ามเครื่อง (ทุกคนที่เข้าเว็บ)</h4>
+            <h4 style="margin-bottom:6px;"><i class="fas fa-satellite-dish"></i> สถานะการซิงค์ข้อมูลข้ามเครื่องผ่าน Supabase (ทุกคนที่เข้าเว็บ)</h4>
             <p id="publishSyncStatusDesc" style="font-size:0.92rem; margin:0; color:#554;">
-              กำลังตรวจสอบสถานะการเชื่อมต่อ...
+              กำลังตรวจสอบสถานะการเชื่อมต่อ Supabase...
             </p>
           </div>
 
           <div class="customizer-box">
-            <h4><i class="fas fa-fire"></i> วิธีที่ 1 (แนะนำที่สุด): เชื่อมต่อ Firebase Realtime Database (ฟรี — แก้ปุ๊บทุกคนเห็นทันที)</h4>
+            <h4><i class="fas fa-database"></i> วิธีที่ 1 (แนะนำที่สุด): ซิงค์ข้อมูลทุกคนผ่าน Supabase Cloud</h4>
             <p style="font-size:0.88rem; color:#554; margin-bottom:8px;">
-              เมื่อเชื่อมต่อ Firebase แล้ว ทั้งข้อมูลเว็บ ประกาศ รหัสผ่านที่สร้าง และคดีที่มีคนยื่นแจ้งความเข้ามาจากเครื่องอื่น จะถูกเก็บไว้บน Cloud เดียวกันและอัปเดตให้ทุกคนเห็นตรงกันอัตโนมัติ:
+              ไฟล์นี้ใส่ <code>SUPABASE_URL</code> และ <code>SUPABASE_ANON_KEY</code> ของโปรเจกต์ท่านไว้แล้ว (ปลอดภัยสำหรับหน้าเว็บ — ห้ามใส่ Service Role Key หรือรหัส Postgres ลงในไฟล์ HTML เด็ดขาด)<br>
+              หากเพิ่งเชื่อมต่อครั้งแรก ให้รันคำสั่ง SQL ด้านล่างใน <strong>Supabase &gt; SQL Editor</strong> เพียงครั้งเดียว แล้วกดปุ่ม <strong>"ส่งข้อมูลบนเครื่องนี้ขึ้น Supabase ทันที"</strong>:
             </p>
-            <ol class="sync-step-list">
-              <li>เข้าไปที่ <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer" style="color:var(--primary-crimson); font-weight:700;">Firebase Console</a> → สร้างโปรเจกต์ใหม่</li>
-              <li>เมนูซ้ายเลือก <strong>Build &gt; Realtime Database</strong> → กด Create Database → เลือก <strong>Start in test mode</strong> (เพื่อให้หน้าเว็บอ่าน/เขียนได้)</li>
-              <li>เข้าที่รูปเฟือง <strong>Project Settings</strong> → เลื่อนลงด้านล่างเพิ่ม Web App (ไอคอน <code>&lt;/&gt;</code>) → คัดลอกโค้ด <code>firebaseConfig</code> มาวางในช่องด้านล่างนี้</li>
-              <li>กด <strong>"เชื่อมต่อ &amp; ส่งข้อมูลขึ้น Firebase"</strong> แล้วกดปุ่ม <strong>"ดาวน์โหลด index.html ที่มี Firebase พร้อมอัปโหลด"</strong> นำไปวางบนโฮสต์แทนไฟล์เดิม (ทำครั้งเดียว ต่อไปแก้ในเว็บได้ทันที)</li>
-            </ol>
 
-            <div style="margin-top:1rem;">
-              <label style="font-weight:700; display:block; margin-bottom:6px; color:var(--deep-red);">วางโค้ด firebaseConfig (JSON หรือ JS จาก Firebase Console):</label>
-              <textarea id="firebaseConfigPasteInput" rows="7" style="width:100%; font-family:monospace; font-size:0.84rem; padding:10px; border:1px solid #d4b98c; border-radius:8px; box-sizing:border-box;" placeholder='{
-  "apiKey": "AIzaSy...",
-  "authDomain": "your-project.firebaseapp.com",
-  "databaseURL": "https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app",
-  "projectId": "your-project",
-  "storageBucket": "your-project.appspot.com",
-  "messagingSenderId": "123456789",
-  "appId": "1:123456789:web:abcdef"
-}'></textarea>
+            <div style="background:#1e1919; color:#f7e7a9; border-radius:8px; padding:12px; margin-bottom:12px; position:relative;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
+                <span style="font-size:0.8rem; color:#d4af37; font-weight:700;"><i class="fas fa-terminal"></i> SQL สำหรับสร้างตารางใน Supabase SQL Editor (รันครั้งเดียว)</span>
+                <button type="button" class="action-btn-sm" onclick="copySupabaseSetupSql()" style="background:#2d1f1f; color:#f7e7a9; border-color:#d4af37; padding:3px 10px; font-size:0.78rem;">
+                  <i class="fas fa-copy"></i> คัดลอก SQL
+                </button>
+              </div>
+              <pre id="supabaseSetupSqlPre" style="margin:0; font-family:monospace; font-size:0.78rem; white-space:pre-wrap; line-height:1.45;">CREATE TABLE IF NOT EXISTS public.dalisi_portal_state (
+  key TEXT PRIMARY KEY,
+  data JSONB NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.dalisi_portal_state ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Allow public read dalisi" ON public.dalisi_portal_state;
+CREATE POLICY "Allow public read dalisi"
+  ON public.dalisi_portal_state FOR SELECT
+  USING (true);
+
+DROP POLICY IF EXISTS "Allow public write dalisi" ON public.dalisi_portal_state;
+CREATE POLICY "Allow public write dalisi"
+  ON public.dalisi_portal_state FOR ALL
+  USING (true) WITH CHECK (true);
+
+ALTER PUBLICATION supabase_realtime ADD TABLE public.dalisi_portal_state;</pre>
             </div>
 
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-              <button type="button" class="btn-gold" onclick="applyFirebaseConfigFromInput()">
-                <i class="fas fa-plug-circle-check"></i> เชื่อมต่อ &amp; ทดสอบ Firebase ทันที
+            <div class="customizer-grid" style="margin-bottom:10px;">
+              <div>
+                <label>SUPABASE_URL (ใช้ได้เฉพาะ URL สาธารณะ):</label>
+                <input type="url" id="supabaseUrlInput" placeholder="https://xxxxx.supabase.co" style="font-family:monospace; font-size:0.84rem;">
+              </div>
+              <div>
+                <label>ชื่อตาราง (Table Name):</label>
+                <input type="text" id="supabaseTableInput" value="dalisi_portal_state" placeholder="dalisi_portal_state" style="font-family:monospace; font-size:0.84rem;">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label>SUPABASE_ANON_KEY / Publishable Key (คีย์สาธารณะเท่านั้น):</label>
+                <textarea id="supabaseAnonKeyInput" rows="3" style="width:100%; font-family:monospace; font-size:0.82rem; padding:8px; border:1px solid #d4b98c; border-radius:6px; box-sizing:border-box;" placeholder="eyJhbGciOi..."></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-gold" onclick="applySupabaseConfigFromInput()">
+                <i class="fas fa-plug-circle-check"></i> ทดสอบเชื่อมต่อ &amp; ดึงข้อมูลจาก Supabase
               </button>
-              <button type="button" class="action-btn-sm" onclick="pushLocalDataToFirebase()" style="background:#f0fdf4; border-color:#86efac; color:#166534;">
-                <i class="fas fa-cloud-arrow-up"></i> ส่งข้อมูลบนเครื่องนี้ขึ้น Firebase ทันที
+              <button type="button" class="action-btn-sm" onclick="pushLocalDataToSupabase()" style="background:#f0fdf4; border-color:#86efac; color:#166534;">
+                <i class="fas fa-cloud-arrow-up"></i> ส่งข้อมูลบนเครื่องนี้ขึ้น Supabase ทันที
               </button>
-              <button type="button" class="action-btn-sm" onclick="clearFirebaseConfigOverride()" style="color:#991b1b; border-color:#fca5a5;">
-                <i class="fas fa-unlink"></i> ล้างค่า Firebase บนเครื่องนี้
+              <button type="button" class="action-btn-sm" onclick="clearSupabaseConfigOverride()" style="color:#991b1b; border-color:#fca5a5;">
+                <i class="fas fa-unlink"></i> คืนค่าจากโค้ดในไฟล์
               </button>
             </div>
           </div>
 
           <div class="customizer-box">
-            <h4><i class="fas fa-file-export"></i> วิธีที่ 2 (ไม่ต้องใช้ Firebase): ส่งออกไฟล์ index.html ที่รวมข้อมูลล่าสุดทั้งหมดแล้ว</h4>
+            <h4><i class="fas fa-file-export"></i> วิธีที่ 2: ส่งออกไฟล์ index.html ที่รวมข้อมูลล่าสุดทั้งหมดแล้ว</h4>
             <p style="font-size:0.88rem; color:#554; margin-bottom:1rem;">
-              หากไม่สะดวกตั้งค่า Firebase ท่านสามารถแก้ไขข้อความ รูปภาพ ประกาศ กองงาน บุคลากร รหัสผ่าน หรือคดีให้เสร็จในเบราว์เซอร์นี้ แล้วกดปุ่มด้านล่างเพื่อดาวน์โหลดไฟล์ <strong>index.html ฉบับใหม่</strong> ที่มีข้อมูลทั้งหมดฝังอยู่ในไฟล์ จากนั้นนำไปอัปโหลดทับไฟล์เดิมบนเว็บโฮสต์เพื่อให้ทุกคนเห็นข้อมูลล่าสุดตรงกันทันที
+              ท่านสามารถกดปุ่มด้านล่างเพื่อดาวน์โหลดไฟล์ <strong>index.html ฉบับอัปเดต</strong> ที่มีข้อมูลหน้าเว็บ ประกาศ กองงาน บุคลากร รหัสผ่าน คดีล่าสุด และค่า Supabase Config ฝังอยู่ภายใน แล้วนำไปอัปโหลดขึ้นโฮสต์ให้ทุกคนเห็นตรงกันทันที
             </p>
             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="btn-gold" onclick="exportBakedPortalHtml()">
@@ -2629,43 +2653,50 @@ window.__BAKED_INITIAL_CASES__ = null;
   <!-- Application Logic & Customization Engine -->
   <script>
     /* ========================================================
-       1. FIREBASE REALTIME SYNC & BAKED DATA HYDRATION
+       1. SUPABASE REALTIME & DATABASE SYNC + BAKED HYDRATION
        ======================================================== */
-/* __FIREBASE_CONFIG_START__ */
-    const firebaseConfig = {
-      apiKey: "AIzaSyC5MME2_urpE3eGnmg1uSbG0JH5HivCtBE",
-      authDomain: "tailacriminall.firebaseapp.com",
-      databaseURL: "https://tailacriminall-default-rtdb.firebaseio.com",
-      projectId: "tailacriminall",
-      storageBucket: "tailacriminall.firebasestorage.app",
-      messagingSenderId: "7767333555",
-      appId: "1:7767333555:web:00ea8b507e2b65580ceec6",
-      measurementId: "G-075MRDJ65K"
+/* __SUPABASE_CONFIG_START__ */
+    const supabaseConfig = {
+      url: "https://ufvoptbbijccklbxsyvp.supabase.co",
+      anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVmdm9wdGJiaWpjY2tsYnhzeXZwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjYyMjUsImV4cCI6MjExMTcwMjIyNX0.PiKtpCFgd11cBItbxwF1ePGEoEjgMauAQSuJQKp7sRw",
+      table: "dalisi_portal_state"
     };
-/* __FIREBASE_CONFIG_END__ */
+/* __SUPABASE_CONFIG_END__ */
 
-    const FIREBASE_OVERRIDE_KEY = 'dalisi_firebase_override';
+    const SUPABASE_OVERRIDE_KEY = 'dalisi_supabase_override';
     const BAKED_VERSION_KEY = 'dalisi_baked_version';
 
-    function getActiveFirebaseConfig() {
-      if (firebaseConfig && firebaseConfig.apiKey && firebaseConfig.databaseURL) {
-        return { ...firebaseConfig, _source: 'embedded' };
-      }
+    function getActiveSupabaseConfig() {
       try {
-        const raw = localStorage.getItem(FIREBASE_OVERRIDE_KEY);
+        const raw = localStorage.getItem(SUPABASE_OVERRIDE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && parsed.apiKey && parsed.databaseURL) {
-            return { ...parsed, _source: 'override' };
+          if (parsed && parsed.url && parsed.anonKey) {
+            return {
+              url: String(parsed.url).replace(/\/+$/, ''),
+              anonKey: String(parsed.anonKey).trim(),
+              table: String(parsed.table || 'dalisi_portal_state').trim() || 'dalisi_portal_state',
+              _source: 'override'
+            };
           }
         }
       } catch (e) {}
+      if (supabaseConfig && supabaseConfig.url && supabaseConfig.anonKey) {
+        return {
+          url: String(supabaseConfig.url).replace(/\/+$/, ''),
+          anonKey: String(supabaseConfig.anonKey).trim(),
+          table: String(supabaseConfig.table || 'dalisi_portal_state').trim() || 'dalisi_portal_state',
+          _source: 'embedded'
+        };
+      }
       return null;
     }
 
-    let fbDatabase = null;
-    let isFirebaseReady = false;
-    let isFirebaseConnected = false;
+    let sbClient = null;
+    let sbRealtimeChannel = null;
+    let isSupabaseReady = false;
+    let isSupabaseVerified = false;
+    let supabaseErrorNotice = '';
 
     function updateSyncStatusIndicator(state, customMsg) {
       const dot = document.getElementById('syncDot');
@@ -2678,7 +2709,7 @@ window.__BAKED_INITIAL_CASES__ = null;
         if (customMsg) {
           txt.innerText = customMsg;
         } else if (state === 'connected') {
-          txt.innerText = 'เชื่อมต่อ Firebase Cloud Real-time แล้ว (ซิงค์ทุกคนอัตโนมัติ)';
+          txt.innerText = 'เชื่อมต่อ Supabase Cloud Real-time แล้ว (ซิงค์ทุกคนอัตโนมัติ)';
         } else {
           txt.innerText = 'โหมดบันทึกเฉพาะเครื่องนี้ (Local) — ยังไม่ได้เชื่อมต่อ Cloud ซิงค์ทุกคน';
         }
@@ -2686,7 +2717,7 @@ window.__BAKED_INITIAL_CASES__ = null;
       renderPublishSyncStatusBox();
     }
 
-    function normalizeFirebaseArray(val, fallback) {
+    function normalizeRemoteArray(val, fallback) {
       if (Array.isArray(val)) return val;
       if (val && typeof val === 'object') {
         const keys = Object.keys(val).sort((a, b) => Number(a) - Number(b));
@@ -2697,82 +2728,187 @@ window.__BAKED_INITIAL_CASES__ = null;
 
     function normalizeSiteConfigFromRemote(raw) {
       const merged = { ...defaultSiteConfig, ...(raw || {}) };
-      merged.accessCodes = normalizeFirebaseArray(raw && raw.accessCodes, []);
-      merged.announcements = normalizeFirebaseArray(raw && raw.announcements, defaultSiteConfig.announcements);
-      merged.divisions = normalizeFirebaseArray(raw && raw.divisions, defaultSiteConfig.divisions);
-      merged.personnel = normalizeFirebaseArray(raw && raw.personnel, defaultSiteConfig.personnel);
-      merged.categories = normalizeFirebaseArray(raw && raw.categories, defaultSiteConfig.categories);
-      merged.formFields = normalizeFirebaseArray(raw && raw.formFields, defaultSiteConfig.formFields);
-      merged.aboutMedia = normalizeFirebaseArray(raw && raw.aboutMedia, defaultSiteConfig.aboutMedia);
+      merged.accessCodes = normalizeRemoteArray(raw && raw.accessCodes, []);
+      merged.announcements = normalizeRemoteArray(raw && raw.announcements, defaultSiteConfig.announcements);
+      merged.divisions = normalizeRemoteArray(raw && raw.divisions, defaultSiteConfig.divisions);
+      merged.personnel = normalizeRemoteArray(raw && raw.personnel, defaultSiteConfig.personnel);
+      merged.categories = normalizeRemoteArray(raw && raw.categories, defaultSiteConfig.categories);
+      merged.formFields = normalizeRemoteArray(raw && raw.formFields, defaultSiteConfig.formFields);
+      merged.aboutMedia = normalizeRemoteArray(raw && raw.aboutMedia, defaultSiteConfig.aboutMedia);
       return merged;
     }
 
     function normalizeCasesFromRemote(raw) {
-      const arr = normalizeFirebaseArray(raw, []);
+      const arr = normalizeRemoteArray(raw, []);
       return arr.map(c => ({
         ...c,
-        history: normalizeFirebaseArray(c && c.history, []),
-        images: normalizeFirebaseArray(c && c.images, [])
+        history: normalizeRemoteArray(c && c.history, []),
+        images: normalizeRemoteArray(c && c.images, [])
       }));
     }
 
-    function reportFirebaseWriteError(err) {
-      console.warn('Firebase write error:', err);
-      const code = err && (err.code || err.message || '');
-      if (String(code).toUpperCase().includes('PERMISSION_DENIED')) {
-        alert('⚠️ Firebase ปฏิเสธการบันทึกข้อมูล (PERMISSION_DENIED)\nกรุณาตรวจสอบแท็บ Rules ของ Realtime Database ใน Firebase Console ให้เปิดสิทธิ์อ่าน/เขียนที่ถูกต้อง');
+    function handleSupabaseRemoteRow(key, data) {
+      if (!data) return;
+      if (key === 'siteConfig') {
+        const normalized = normalizeSiteConfigFromRemote(data);
+        try { localStorage.setItem('dalisi_site_config', JSON.stringify(normalized)); } catch (e) {}
+        applySiteConfig(normalized);
+        if (typeof isAdminLoggedIn !== 'undefined' && isAdminLoggedIn) {
+          if (typeof renderAdminAccessCodesList === 'function') renderAdminAccessCodesList();
+          if (typeof renderAdminAnnouncementsList === 'function') renderAdminAnnouncementsList();
+        }
+      } else if (key === 'cases') {
+        const normalized = normalizeCasesFromRemote(data);
+        try { localStorage.setItem('dalisi_crime_cases', JSON.stringify(normalized)); } catch (e) {}
+        if (typeof renderRegistryTable === 'function') renderRegistryTable();
+        if (typeof renderOfficerTable === 'function') renderOfficerTable();
+        if (typeof renderMySubmittedCases === 'function') renderMySubmittedCases();
+        if (typeof updateStats === 'function') updateStats();
+      } else if (key === 'auditLogs') {
+        const normalized = normalizeRemoteArray(data, []);
+        try { localStorage.setItem(AUDIT_LOGS_KEY, JSON.stringify(normalized)); } catch (e) {}
+        if (typeof renderAdminAuditLogs === 'function') renderAdminAuditLogs();
       }
     }
 
-    function initFirebaseSync(cfgObj) {
-      const activeCfg = cfgObj || getActiveFirebaseConfig();
-      if (!activeCfg || typeof firebase === 'undefined' || !firebase.initializeApp) {
-        isFirebaseReady = false;
-        isFirebaseConnected = false;
+    function formatSupabaseErrorMessage(status, bodyText) {
+      const msg = String(bodyText || '');
+      if (status === 404 || msg.includes('PGRST205') || msg.includes('does not exist') || msg.includes('42P01')) {
+        return 'ยังไม่ได้สร้างตาราง "dalisi_portal_state" ใน Supabase (กรุณารัน SQL ในแท็บเผยแพร่ขึ้นเว็บ)';
+      }
+      if (status === 401 || status === 403 || msg.includes('42501') || msg.toLowerCase().includes('row-level security')) {
+        return 'Supabase ปฏิเสธสิทธิ์เข้าถึง (RLS / Key) กรุณารัน SQL ตั้ง Policy ในแท็บเผยแพร่ขึ้นเว็บ';
+      }
+      return 'เชื่อมต่อ Supabase ไม่สำเร็จ (' + (status || 'Network Error') + ')';
+    }
+
+    async function pullAllFromSupabase(showNotify) {
+      const cfg = getActiveSupabaseConfig();
+      if (!cfg || typeof fetch !== 'function') return false;
+      try {
+        const endpoint = cfg.url + '/rest/v1/' + encodeURIComponent(cfg.table) + '?select=key,data,updated_at';
+        const resp = await fetch(endpoint, {
+          method: 'GET',
+          headers: {
+            'apikey': cfg.anonKey,
+            'Authorization': 'Bearer ' + cfg.anonKey
+          },
+          cache: 'no-store'
+        });
+        const text = await resp.text();
+        if (!resp.ok) {
+          isSupabaseVerified = false;
+          supabaseErrorNotice = formatSupabaseErrorMessage(resp.status, text);
+          updateSyncStatusIndicator('offline', supabaseErrorNotice);
+          return false;
+        }
+        const rows = JSON.parse(text || '[]');
+        isSupabaseVerified = true;
+        supabaseErrorNotice = '';
+        if (Array.isArray(rows)) {
+          rows.forEach(r => {
+            if (r && r.key && r.data !== undefined) {
+              handleSupabaseRemoteRow(r.key, r.data);
+            }
+          });
+        }
+        updateSyncStatusIndicator('connected', 'เชื่อมต่อ Supabase Cloud Real-time แล้ว (ซิงค์ทุกคนอัตโนมัติ)');
+        if (showNotify) {
+          showToast('✓ ดึงข้อมูลล่าสุดจาก Supabase เรียบร้อยแล้ว');
+        }
+        return true;
+      } catch (err) {
+        isSupabaseVerified = false;
+        supabaseErrorNotice = 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ Supabase ได้ในขณะนี้';
+        updateSyncStatusIndicator('offline', supabaseErrorNotice);
+        return false;
+      }
+    }
+
+    async function upsertSupabaseKey(key, data, showErrorAlert) {
+      const cfg = getActiveSupabaseConfig();
+      if (!cfg || !isSupabaseReady || typeof fetch !== 'function') return false;
+      try {
+        const endpoint = cfg.url + '/rest/v1/' + encodeURIComponent(cfg.table) + '?on_conflict=key';
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'apikey': cfg.anonKey,
+            'Authorization': 'Bearer ' + cfg.anonKey,
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify([{ key: key, data: data, updated_at: new Date().toISOString() }])
+        });
+        if (!resp.ok) {
+          const errText = await resp.text();
+          const formatted = formatSupabaseErrorMessage(resp.status, errText);
+          supabaseErrorNotice = formatted;
+          isSupabaseVerified = false;
+          updateSyncStatusIndicator('offline', formatted);
+          if (showErrorAlert) {
+            alert('⚠️ ' + formatted);
+          }
+          return false;
+        }
+        isSupabaseVerified = true;
+        supabaseErrorNotice = '';
+        updateSyncStatusIndicator('connected', 'เชื่อมต่อ Supabase Cloud Real-time แล้ว (ซิงค์ทุกคนอัตโนมัติ)');
+        return true;
+      } catch (err) {
+        console.warn('Supabase upsert error:', err);
+        return false;
+      }
+    }
+
+    function initSupabaseSync(cfgObj) {
+      const activeCfg = cfgObj || getActiveSupabaseConfig();
+      if (!activeCfg || !activeCfg.url || !activeCfg.anonKey) {
+        isSupabaseReady = false;
+        isSupabaseVerified = false;
+        sbClient = null;
         updateSyncStatusIndicator('offline');
         return false;
       }
+
+      isSupabaseReady = true;
+      updateSyncStatusIndicator('offline', 'กำลังตรวจสอบการเชื่อมต่อ Supabase Cloud...');
+
       try {
-        const { _source, ...cleanCfg } = activeCfg;
-        let app;
-        if (firebase.apps && firebase.apps.length > 0) {
-          app = firebase.app();
-          const curOpts = app.options || {};
-          if (curOpts.databaseURL !== cleanCfg.databaseURL || curOpts.apiKey !== cleanCfg.apiKey) {
-            app = firebase.initializeApp(cleanCfg, 'dalisi_' + Date.now());
-          }
-        } else {
-          app = firebase.initializeApp(cleanCfg);
+        if (sbRealtimeChannel && sbClient && typeof sbClient.removeChannel === 'function') {
+          sbClient.removeChannel(sbRealtimeChannel);
+          sbRealtimeChannel = null;
         }
-        fbDatabase = app.database();
-        isFirebaseReady = true;
-        updateSyncStatusIndicator('connected', 'กำลังเชื่อมต่อ Firebase Cloud Real-time...');
-
-        fbDatabase.ref('.info/connected').on('value', (snap) => {
-          isFirebaseConnected = !!snap.val();
-          updateSyncStatusIndicator(
-            isFirebaseConnected ? 'connected' : 'offline',
-            isFirebaseConnected
-              ? 'เชื่อมต่อ Firebase Cloud Real-time แล้ว (ซิงค์ทุกคนอัตโนมัติ)'
-              : 'ขาดการเชื่อมต่อ Firebase ชั่วคราว (กำลังลองเชื่อมต่อใหม่...)'
-          );
-        });
-
-        attachFirebaseListeners();
-        return true;
+        if (typeof window !== 'undefined' && window.supabase && typeof window.supabase.createClient === 'function') {
+          sbClient = window.supabase.createClient(activeCfg.url, activeCfg.anonKey);
+          sbRealtimeChannel = sbClient
+            .channel('dalisi-portal-sync-' + activeCfg.table)
+            .on(
+              'postgres_changes',
+              { event: '*', schema: 'public', table: activeCfg.table },
+              (payload) => {
+                const row = payload && payload.new;
+                if (row && row.key && row.data !== undefined) {
+                  handleSupabaseRemoteRow(row.key, row.data);
+                }
+              }
+            )
+            .subscribe();
+        }
       } catch (err) {
-        console.warn('Firebase Init Error:', err);
-        isFirebaseReady = false;
-        isFirebaseConnected = false;
-        updateSyncStatusIndicator('offline', 'เชื่อมต่อ Firebase ไม่สำเร็จ — กรุณาตรวจสอบ firebaseConfig');
-        return false;
+        console.warn('Supabase Realtime init warning:', err);
       }
+
+      if (typeof fetch === 'function') {
+        pullAllFromSupabase(false);
+      }
+      return true;
     }
 
     function hydrateBakedDefaultsIfNeeded() {
       const bakedVer = typeof window.__BAKED_VERSION__ === 'string' ? window.__BAKED_VERSION__.trim() : '';
       if (!bakedVer) return;
-      if (isFirebaseReady) return; // Cloud takes precedence when configured
+      if (isSupabaseReady && isSupabaseVerified) return;
       try {
         const prevVer = localStorage.getItem(BAKED_VERSION_KEY) || '';
         if (prevVer !== bakedVer) {
@@ -3012,8 +3148,8 @@ window.__BAKED_INITIAL_CASES__ = null;
         return false;
       }
       applySiteConfig(cfg);
-      if (isFirebaseReady && fbDatabase) {
-        fbDatabase.ref('siteConfig').set(cfg).catch(reportFirebaseWriteError);
+      if (isSupabaseReady) {
+        upsertSupabaseKey('siteConfig', cfg, isAdminLoggedIn && currentUserRole === 'admin');
       }
       window.dispatchEvent(new Event('storage'));
       return true;
@@ -3414,8 +3550,8 @@ window.__BAKED_INITIAL_CASES__ = null;
       try {
         localStorage.setItem(AUDIT_LOGS_KEY, JSON.stringify(trimmed));
       } catch(e) {}
-      if (isFirebaseReady && fbDatabase) {
-        fbDatabase.ref('auditLogs').set(trimmed).catch(reportFirebaseWriteError);
+      if (isSupabaseReady) {
+        upsertSupabaseKey('auditLogs', trimmed, false);
       }
       renderAdminAuditLogs();
     }
@@ -3643,8 +3779,8 @@ window.__BAKED_INITIAL_CASES__ = null;
       renderMySubmittedCases();
       updateStats();
       window.dispatchEvent(new Event('storage'));
-      if (isFirebaseReady && fbDatabase) {
-        fbDatabase.ref('cases').set(data).catch(reportFirebaseWriteError);
+      if (isSupabaseReady) {
+        upsertSupabaseKey('cases', data, isAdminLoggedIn);
       }
       return true;
     }
@@ -3659,169 +3795,131 @@ window.__BAKED_INITIAL_CASES__ = null;
       showToast("⚡ ข้อมูลได้รับการอัปเดตแบบ Real-time");
     });
 
-    let firebaseListenersAttachedForDb = null;
-    function attachFirebaseListeners() {
-      if (!isFirebaseReady || !fbDatabase) return;
-      if (firebaseListenersAttachedForDb === fbDatabase) return;
-      firebaseListenersAttachedForDb = fbDatabase;
+    initSupabaseSync();
 
-      fbDatabase.ref('auditLogs').on('value', (snapshot) => {
-        const val = snapshot.val();
-        if (val) {
-          const normalized = normalizeFirebaseArray(val, []);
-          try { localStorage.setItem(AUDIT_LOGS_KEY, JSON.stringify(normalized)); } catch(e) {}
-          renderAdminAuditLogs();
-        }
-      });
-      fbDatabase.ref('cases').on('value', (snapshot) => {
-        const val = snapshot.val();
-        if (val) {
-          const normalized = normalizeCasesFromRemote(val);
-          try { localStorage.setItem("dalisi_crime_cases", JSON.stringify(normalized)); } catch(e) {}
-          renderRegistryTable();
-          renderOfficerTable();
-          renderMySubmittedCases();
-          updateStats();
-        }
-      });
-      fbDatabase.ref('siteConfig').on('value', (snapshot) => {
-        const val = snapshot.val();
-        if (val) {
-          const normalized = normalizeSiteConfigFromRemote(val);
-          try { localStorage.setItem("dalisi_site_config", JSON.stringify(normalized)); } catch(e) {}
-          applySiteConfig(normalized);
-          if (isAdminLoggedIn) {
-            renderAdminAccessCodesList();
-            renderAdminAnnouncementsList();
-          }
+    if (typeof document !== 'undefined' && document.addEventListener) {
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && isSupabaseReady) {
+          pullAllFromSupabase(false);
         }
       });
     }
 
-    initFirebaseSync();
-
-    function parseFirebaseConfigInput(rawText) {
-      const text = String(rawText || '').trim();
-      if (!text) return null;
-      // Try pure JSON first
-      try {
-        const parsed = JSON.parse(text);
-        if (parsed && typeof parsed === 'object' && parsed.apiKey && parsed.databaseURL) return parsed;
-      } catch (e) {}
-
-      // Extract object fields from pasted JS snippet: apiKey: "...", databaseURL: "..."
-      const keys = ['apiKey', 'authDomain', 'databaseURL', 'projectId', 'storageBucket', 'messagingSenderId', 'appId'];
-      const extracted = {};
-      keys.forEach(k => {
-        const re = new RegExp('["\\x27]?' + k + '["\\x27]?\\s*:\\s*["\\x27]([^"\\x27]+)["\\x27]');
-        const m = text.match(re);
-        if (m) extracted[k] = m[1].trim();
-      });
-      if (extracted.apiKey && extracted.databaseURL) {
-        return {
-          apiKey: extracted.apiKey || '',
-          authDomain: extracted.authDomain || '',
-          databaseURL: extracted.databaseURL || '',
-          projectId: extracted.projectId || '',
-          storageBucket: extracted.storageBucket || '',
-          messagingSenderId: extracted.messagingSenderId || '',
-          appId: extracted.appId || ''
-        };
+    function copySupabaseSetupSql() {
+      const sqlEl = document.getElementById('supabaseSetupSqlPre');
+      const sqlText = sqlEl ? sqlEl.textContent : '';
+      if (sqlText && typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(sqlText).catch(() => {});
       }
-      return null;
+      showToast('✓ คัดลอกคำสั่ง SQL สำหรับสร้างตารางใน Supabase แล้ว');
     }
 
     function renderPublishSyncStatusBox() {
       const box = document.getElementById('publishSyncStatusBox');
       const desc = document.getElementById('publishSyncStatusDesc');
       const adminNotice = document.getElementById('adminLocalOnlyNotice');
-      const pasteInp = document.getElementById('firebaseConfigPasteInput');
-      const activeCfg = getActiveFirebaseConfig();
+      const adminNoticeTxt = document.getElementById('adminLocalOnlyNoticeText');
+      const urlInp = document.getElementById('supabaseUrlInput');
+      const keyInp = document.getElementById('supabaseAnonKeyInput');
+      const tableInp = document.getElementById('supabaseTableInput');
+      const activeCfg = getActiveSupabaseConfig();
 
       if (adminNotice) {
-        adminNotice.style.display = (isAdminLoggedIn && currentUserRole === 'admin' && !isFirebaseReady) ? 'flex' : 'none';
+        const needAttention = isAdminLoggedIn && currentUserRole === 'admin' && (!isSupabaseReady || !isSupabaseVerified);
+        adminNotice.style.display = needAttention ? 'flex' : 'none';
+        if (adminNoticeTxt && supabaseErrorNotice) {
+          adminNoticeTxt.textContent = supabaseErrorNotice;
+        }
       }
 
-      if (pasteInp && !pasteInp.value.trim() && activeCfg) {
-        const { _source, ...displayCfg } = activeCfg;
-        pasteInp.value = JSON.stringify(displayCfg, null, 2);
+      if (activeCfg) {
+        if (urlInp && !urlInp.value.trim()) urlInp.value = activeCfg.url;
+        if (keyInp && !keyInp.value.trim()) keyInp.value = activeCfg.anonKey;
+        if (tableInp && !tableInp.value.trim()) tableInp.value = activeCfg.table;
       }
 
       if (!box || !desc) return;
 
-      if (isFirebaseReady && activeCfg) {
-        const isEmbedded = activeCfg._source === 'embedded';
+      if (isSupabaseReady && isSupabaseVerified && activeCfg) {
         box.style.borderLeftColor = '#16a34a';
         box.style.background = '#f0fdf4';
-        desc.innerHTML = isEmbedded
-          ? '✅ <strong>เชื่อมต่อ Firebase Cloud Real-time แล้ว (ฝังในไฟล์เว็บเรียบร้อย)</strong> — ทุกคนที่เข้าเว็บจะเห็นการแก้ไขและคดีใหม่ตรงกันทันที'
-          : '⚠️ <strong>เชื่อมต่อ Firebase บนเบราว์เซอร์เครื่องนี้แล้ว (โหมดทดสอบ)</strong> — กดปุ่ม <strong>"ส่งข้อมูลบนเครื่องนี้ขึ้น Firebase"</strong> แล้วกด <strong>"ดาวน์โหลด index.html"</strong> นำไปอัปโหลดทับบนโฮสต์ เพื่อให้เครื่องของคนอื่นเชื่อมต่อ Firebase เดียวกันโดยอัตโนมัติ';
+        desc.innerHTML = `✅ <strong>เชื่อมต่อ Supabase Cloud สำเร็จแล้ว!</strong> (URL: <code>${escapeHtml(activeCfg.url)}</code> | ตาราง: <code>${escapeHtml(activeCfg.table)}</code>) — ข้อมูลหน้าเว็บ ประกาศ และคดีซิงค์ให้ทุกคนเห็นตรงกันแบบ Real-time`;
+      } else if (isSupabaseReady && activeCfg) {
+        box.style.borderLeftColor = '#f59e0b';
+        box.style.background = '#fffdf7';
+        const reason = supabaseErrorNotice ? escapeHtml(supabaseErrorNotice) : 'กำลังตรวจสอบตารางใน Supabase หรือยังไม่ได้รันคำสั่ง SQL';
+        desc.innerHTML = `⚠️ <strong>ตั้งค่าคีย์ Supabase แล้ว แต่ซิงค์ยังไม่สมบูรณ์:</strong> ${reason}`;
       } else {
         box.style.borderLeftColor = '#f59e0b';
         box.style.background = '#fffdf7';
-        desc.innerHTML = '⚠️ <strong>ยังไม่ได้เชื่อมต่อ Cloud Sync (ตอนนี้ทำงานเฉพาะในเบราว์เซอร์เครื่องนี้)</strong> — คนอื่นที่เข้าเว็บไซต์จะยังไม่เห็นข้อมูลที่ท่านแก้ไขใน Admin จนกว่าจะตั้งค่า <strong>วิธีที่ 1 (Firebase)</strong> หรือส่งออกไฟล์ใหม่ด้วย <strong>วิธีที่ 2</strong>';
+        desc.innerHTML = '⚠️ <strong>ยังไม่ได้เชื่อมต่อ Supabase (โหมดเฉพาะเครื่องนี้)</strong> — กรุณากรอก URL และ Anon Key หรือใช้วิธีที่ 2 ดาวน์โหลดไฟล์อัปโหลด';
       }
     }
 
-    function applyFirebaseConfigFromInput() {
+    async function applySupabaseConfigFromInput() {
       if (currentUserRole !== 'admin') {
         alert('⚠️ เฉพาะผู้ดูแลระบบสูงสุด (Admin) เท่านั้น');
         return;
       }
-      const inp = document.getElementById('firebaseConfigPasteInput');
-      const parsed = parseFirebaseConfigInput(inp ? inp.value : '');
-      if (!parsed) {
-        alert('ไม่สามารถอ่านค่า firebaseConfig ได้ กรุณาตรวจสอบว่ามี "apiKey" และ "databaseURL" ครบถ้วน');
+      const url = (document.getElementById('supabaseUrlInput')?.value || '').trim().replace(/\/+$/, '');
+      const anonKey = (document.getElementById('supabaseAnonKeyInput')?.value || '').trim();
+      const table = (document.getElementById('supabaseTableInput')?.value || '').trim() || 'dalisi_portal_state';
+
+      if (!/^https:\/\//i.test(url) || !anonKey) {
+        alert('กรุณากรอก SUPABASE_URL (ขึ้นต้นด้วย https://) และ SUPABASE_ANON_KEY ให้ครบ');
         return;
       }
+      if (anonKey.includes('"role":"service_role"') || anonKey.startsWith('sb_secret_')) {
+        alert('⛔ ห้ามนำ Service Role Key หรือ Secret Key มาใส่ในหน้าเว็บ! กรุณาใช้เฉพาะ Anon Key / Publishable Key เท่านั้น');
+        return;
+      }
+
+      const nextCfg = { url, anonKey, table };
       try {
-        localStorage.setItem(FIREBASE_OVERRIDE_KEY, JSON.stringify(parsed));
+        localStorage.setItem(SUPABASE_OVERRIDE_KEY, JSON.stringify(nextCfg));
       } catch (e) {}
 
-      const ok = initFirebaseSync({ ...parsed, _source: 'override' });
-      if (ok) {
-        renderPublishSyncStatusBox();
-        showToast('✓ เชื่อมต่อ Firebase บนเครื่องนี้สำเร็จ! อย่าลืมกดส่งข้อมูลขึ้น Cloud และดาวน์โหลด index.html ไปอัปทับ');
-      } else {
-        alert('เชื่อมต่อ Firebase ไม่สำเร็จ กรุณาตรวจสอบค่า firebaseConfig อีกครั้ง');
+      initSupabaseSync({ ...nextCfg, _source: 'override' });
+      const ok = await pullAllFromSupabase(true);
+      renderPublishSyncStatusBox();
+      if (!ok && supabaseErrorNotice) {
+        alert('⚠️ ' + supabaseErrorNotice);
       }
     }
 
-    function pushLocalDataToFirebase() {
+    async function pushLocalDataToSupabase() {
       if (currentUserRole !== 'admin') {
         alert('⚠️ เฉพาะผู้ดูแลระบบสูงสุด (Admin) เท่านั้น');
         return;
       }
-      if (!isFirebaseReady || !fbDatabase) {
-        alert('⚠️ กรุณาเชื่อมต่อ Firebase ก่อนกดส่งข้อมูลขึ้น Cloud');
+      if (!isSupabaseReady) {
+        alert('⚠️ กรุณาเชื่อมต่อ Supabase ก่อนกดส่งข้อมูลขึ้น Cloud');
         return;
       }
       const cfg = getSiteConfig();
       const cases = getCases();
       const logs = getAuditLogs();
-      Promise.all([
-        fbDatabase.ref('siteConfig').set(cfg),
-        fbDatabase.ref('cases').set(cases),
-        fbDatabase.ref('auditLogs').set(logs)
-      ]).then(() => {
-        showToast('☁️ ส่งข้อมูลหน้าเว็บ ประกาศ และคดีทั้งหมดขึ้น Firebase Cloud เรียบร้อยแล้ว!');
-      }).catch(reportFirebaseWriteError);
+      const results = await Promise.all([
+        upsertSupabaseKey('siteConfig', cfg, true),
+        upsertSupabaseKey('cases', cases, false),
+        upsertSupabaseKey('auditLogs', logs, false)
+      ]);
+      if (results.every(Boolean)) {
+        showToast('☁️ ส่งข้อมูลหน้าเว็บ ประกาศ รหัสผ่าน และคดีทั้งหมดขึ้น Supabase Cloud เรียบร้อยแล้ว!');
+      }
     }
 
-    function clearFirebaseConfigOverride() {
+    function clearSupabaseConfigOverride() {
       if (currentUserRole !== 'admin') return;
-      localStorage.removeItem(FIREBASE_OVERRIDE_KEY);
-      if (firebaseConfig && firebaseConfig.apiKey && firebaseConfig.databaseURL) {
-        initFirebaseSync();
-      } else {
-        fbDatabase = null;
-        isFirebaseReady = false;
-        isFirebaseConnected = false;
-        updateSyncStatusIndicator('offline');
-      }
-      const pasteInp = document.getElementById('firebaseConfigPasteInput');
-      if (pasteInp && !(firebaseConfig && firebaseConfig.apiKey)) pasteInp.value = '';
-      showToast('ล้างค่า Firebase ทดสอบบนเครื่องนี้แล้ว');
+      localStorage.removeItem(SUPABASE_OVERRIDE_KEY);
+      const urlInp = document.getElementById('supabaseUrlInput');
+      const keyInp = document.getElementById('supabaseAnonKeyInput');
+      const tableInp = document.getElementById('supabaseTableInput');
+      if (urlInp) urlInp.value = supabaseConfig.url || '';
+      if (keyInp) keyInp.value = supabaseConfig.anonKey || '';
+      if (tableInp) tableInp.value = supabaseConfig.table || 'dalisi_portal_state';
+      initSupabaseSync();
+      showToast('คืนค่าการเชื่อมต่อ Supabase จากโค้ดในไฟล์เรียบร้อย');
     }
 
     function replaceMarkedSection(rawHtml, startMarker, endMarker, innerCode) {
@@ -3860,15 +3958,15 @@ window.__BAKED_INITIAL_CASES__ = null;
         bakedPayload
       );
 
-      const activeFb = getActiveFirebaseConfig();
-      if (activeFb) {
-        const { _source, ...cleanFb } = activeFb;
-        const fbCode = '    const firebaseConfig = ' + JSON.stringify(cleanFb, null, 6).replace(/\n\}$/, '\n    }') + ';';
+      const activeSb = getActiveSupabaseConfig();
+      if (activeSb) {
+        const { _source, ...cleanSb } = activeSb;
+        const sbCode = '    const supabaseConfig = ' + JSON.stringify(cleanSb, null, 6).replace(/\n\}$/, '\n    }') + ';';
         outHtml = replaceMarkedSection(
           outHtml,
-          '/* __FIREBASE_CONFIG_START__ */',
-          '/* __FIREBASE_CONFIG_END__ */',
-          fbCode
+          '/* __SUPABASE_CONFIG_START__ */',
+          '/* __SUPABASE_CONFIG_END__ */',
+          sbCode
         );
       }
       return outHtml;
@@ -3953,6 +4051,9 @@ window.__BAKED_INITIAL_CASES__ = null;
       navMenu.classList.remove('show');
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
+      if (isSupabaseReady && typeof fetch === 'function' && !window.__SKIP_PAGE_PULL__) {
+        pullAllFromSupabase(false);
+      }
       if (pageKey === 'home' || pageKey === 'announcements') renderAllAnnouncements();
       if (pageKey === 'report' || pageKey === 'registry') renderMySubmittedCases();
       if (pageKey === 'registry') renderRegistryTable();
