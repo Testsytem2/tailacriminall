@@ -3895,7 +3895,14 @@ window.__BAKED_INITIAL_CASES__ = null;
         return;
       }
 
-      const nextCfg = { url, anonKey, table };
+      const nextCfg = {
+        url,
+        publishableKey: anonKey,
+        anonKey: (anonKey.startsWith('sb_publishable_') && supabaseConfig && supabaseConfig.url === url && supabaseConfig.anonKey)
+          ? supabaseConfig.anonKey
+          : anonKey,
+        table
+      };
       try {
         localStorage.setItem(SUPABASE_OVERRIDE_KEY, JSON.stringify(nextCfg));
       } catch (e) {}
@@ -3937,7 +3944,7 @@ window.__BAKED_INITIAL_CASES__ = null;
       const keyInp = document.getElementById('supabaseAnonKeyInput');
       const tableInp = document.getElementById('supabaseTableInput');
       if (urlInp) urlInp.value = supabaseConfig.url || '';
-      if (keyInp) keyInp.value = supabaseConfig.anonKey || '';
+      if (keyInp) keyInp.value = supabaseConfig.publishableKey || supabaseConfig.anonKey || '';
       if (tableInp) tableInp.value = supabaseConfig.table || 'dalisi_portal_state';
       initSupabaseSync();
       showToast('คืนค่าการเชื่อมต่อ Supabase จากโค้ดในไฟล์เรียบร้อย');
