@@ -2658,6 +2658,7 @@ window.__BAKED_INITIAL_CASES__ = null;
 /* __SUPABASE_CONFIG_START__ */
     const supabaseConfig = {
       url: "https://ufvoptbbijccklbxsyvp.supabase.co",
+      publishableKey: "sb_publishable_ziIeU3uK-RQ2ET3QDOhG0A_O-ESG_tw",
       anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVmdm9wdGJiaWpjY2tsYnhzeXZwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjYyMjUsImV4cCI6MjExMTcwMjIyNX0.PiKtpCFgd11cBItbxwF1ePGEoEjgMauAQSuJQKp7sRw",
       table: "dalisi_portal_state"
     };
@@ -2671,25 +2672,44 @@ window.__BAKED_INITIAL_CASES__ = null;
         const raw = localStorage.getItem(SUPABASE_OVERRIDE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && parsed.url && parsed.anonKey) {
+          const ovKey = String((parsed && (parsed.publishableKey || parsed.anonKey)) || '').trim();
+          if (parsed && parsed.url && ovKey) {
             return {
               url: String(parsed.url).replace(/\/+$/, ''),
-              anonKey: String(parsed.anonKey).trim(),
+              publishableKey: String(parsed.publishableKey || ovKey).trim(),
+              anonKey: ovKey,
               table: String(parsed.table || 'dalisi_portal_state').trim() || 'dalisi_portal_state',
               _source: 'override'
             };
           }
         }
       } catch (e) {}
-      if (supabaseConfig && supabaseConfig.url && supabaseConfig.anonKey) {
+      const embKey = String((supabaseConfig && (supabaseConfig.publishableKey || supabaseConfig.anonKey)) || '').trim();
+      if (supabaseConfig && supabaseConfig.url && embKey) {
         return {
           url: String(supabaseConfig.url).replace(/\/+$/, ''),
-          anonKey: String(supabaseConfig.anonKey).trim(),
+          publishableKey: String(supabaseConfig.publishableKey || embKey).trim(),
+          anonKey: String(supabaseConfig.anonKey || embKey).trim(),
           table: String(supabaseConfig.table || 'dalisi_portal_state').trim() || 'dalisi_portal_state',
           _source: 'embedded'
         };
       }
       return null;
+    }
+
+    function buildSupabaseHeaders(cfg, extraHeaders) {
+      const apiKey = String((cfg && (cfg.publishableKey || cfg.anonKey)) || '').trim();
+      const headers = { 'apikey': apiKey };
+      // Only send JWT Bearer token when key is JWT (eyJ...) or fallback JWT anonKey exists
+      if (apiKey.startsWith('eyJ')) {
+        headers['Authorization'] = 'Bearer ' + apiKey;
+      } else if (cfg && cfg.anonKey && String(cfg.anonKey).startsWith('eyJ')) {
+        headers['Authorization'] = 'Bearer ' + String(cfg.anonKey).trim();
+      }
+      if (extraHeaders) {
+        Object.assign(headers, extraHeaders);
+      }
+      return headers;
     }
 
     let sbClient = null;
@@ -2751,7 +2771,9 @@ window.__BAKED_INITIAL_CASES__ = null;
       if (!data) return;
       if (key === 'siteConfig') {
         const normalized = normalizeSiteConfigFromRemote(data);
-        try { localStorage.setItem('dalisi_site_config', JSON.stringify(normalized)); } catch (e) {}
+        const nextJson = JSON.stringify(normalized);
+        if (localStorage.getItem('dalisi_site_config') === nextJson) return;
+        try { localStorage.setItem('dalisi_site_config', nextJson); } catch (e) {}
         applySiteConfig(normalized);
         if (typeof isAdminLoggedIn !== 'undefined' && isAdminLoggedIn) {
           if (typeof renderAdminAccessCodesList === 'function') renderAdminAccessCodesList();
@@ -2759,14 +2781,18 @@ window.__BAKED_INITIAL_CASES__ = null;
         }
       } else if (key === 'cases') {
         const normalized = normalizeCasesFromRemote(data);
-        try { localStorage.setItem('dalisi_crime_cases', JSON.stringify(normalized)); } catch (e) {}
+        const nextJson = JSON.stringify(normalized);
+        if (localStorage.getItem('dalisi_crime_cases') === nextJson) return;
+        try { localStorage.setItem('dalisi_crime_cases', nextJson); } catch (e) {}
         if (typeof renderRegistryTable === 'function') renderRegistryTable();
         if (typeof renderOfficerTable === 'function') renderOfficerTable();
         if (typeof renderMySubmittedCases === 'function') renderMySubmittedCases();
         if (typeof updateStats === 'function') updateStats();
       } else if (key === 'auditLogs') {
         const normalized = normalizeRemoteArray(data, []);
-        try { localStorage.setItem(AUDIT_LOGS_KEY, JSON.stringify(normalized)); } catch (e) {}
+        const nextJson = JSON.stringify(normalized);
+        if (localStorage.getItem(AUDIT_LOGS_KEY) === nextJson) return;
+        try { localStorage.setItem(AUDIT_LOGS_KEY, nextJson); } catch (e) {}
         if (typeof renderAdminAuditLogs === 'function') renderAdminAuditLogs();
       }
     }
@@ -2789,10 +2815,7 @@ window.__BAKED_INITIAL_CASES__ = null;
         const endpoint = cfg.url + '/rest/v1/' + encodeURIComponent(cfg.table) + '?select=key,data,updated_at';
         const resp = await fetch(endpoint, {
           method: 'GET',
-          headers: {
-            'apikey': cfg.anonKey,
-            'Authorization': 'Bearer ' + cfg.anonKey
-          },
+          headers: buildSupabaseHeaders(cfg),
           cache: 'no-store'
         });
         const text = await resp.text();
@@ -2832,12 +2855,10 @@ window.__BAKED_INITIAL_CASES__ = null;
         const endpoint = cfg.url + '/rest/v1/' + encodeURIComponent(cfg.table) + '?on_conflict=key';
         const resp = await fetch(endpoint, {
           method: 'POST',
-          headers: {
-            'apikey': cfg.anonKey,
-            'Authorization': 'Bearer ' + cfg.anonKey,
+          headers: buildSupabaseHeaders(cfg, {
             'Content-Type': 'application/json',
             'Prefer': 'resolution=merge-duplicates,return=minimal'
-          },
+          }),
           body: JSON.stringify([{ key: key, data: data, updated_at: new Date().toISOString() }])
         });
         if (!resp.ok) {
@@ -2880,7 +2901,7 @@ window.__BAKED_INITIAL_CASES__ = null;
           sbRealtimeChannel = null;
         }
         if (typeof window !== 'undefined' && window.supabase && typeof window.supabase.createClient === 'function') {
-          sbClient = window.supabase.createClient(activeCfg.url, activeCfg.anonKey);
+          sbClient = window.supabase.createClient(activeCfg.url, activeCfg.publishableKey || activeCfg.anonKey);
           sbRealtimeChannel = sbClient
             .channel('dalisi-portal-sync-' + activeCfg.table)
             .on(
@@ -3834,7 +3855,7 @@ window.__BAKED_INITIAL_CASES__ = null;
 
       if (activeCfg) {
         if (urlInp && !urlInp.value.trim()) urlInp.value = activeCfg.url;
-        if (keyInp && !keyInp.value.trim()) keyInp.value = activeCfg.anonKey;
+        if (keyInp && !keyInp.value.trim()) keyInp.value = activeCfg.publishableKey || activeCfg.anonKey;
         if (tableInp && !tableInp.value.trim()) tableInp.value = activeCfg.table;
       }
 
@@ -5309,13 +5330,19 @@ window.__BAKED_INITIAL_CASES__ = null;
         .replace(/'/g, '&#39;');
     }
 
+    let lastRenderedFormSignature = '';
     function renderCitizenForm(cfg) {
       const container = document.getElementById('dynamicFormGrid');
       if (!container) return;
-      container.innerHTML = '';
 
       const fields = cfg.formFields || defaultSiteConfig.formFields;
       const categories = cfg.categories || defaultSiteConfig.categories;
+      const nextSig = JSON.stringify({ fields, categories });
+      if (nextSig === lastRenderedFormSignature && container.children.length > 0) {
+        return;
+      }
+      lastRenderedFormSignature = nextSig;
+      container.innerHTML = '';
 
       fields.forEach(f => {
         const group = document.createElement('div');
