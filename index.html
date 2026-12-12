@@ -129,23 +129,25 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.8rem 1.5rem;
-      max-width: 1320px;
+      padding: 0.7rem 1.2rem;
+      max-width: 1480px;
       margin: 0 auto;
+      gap: 14px;
     }
 
     .brand-logo {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 11px;
       text-decoration: none;
       color: inherit;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .emblem-icon {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       border: 2px solid var(--imperial-gold);
       border-radius: 50%;
       display: flex;
@@ -166,7 +168,7 @@
 
     .emblem-icon span.chinese-char {
       font-family: 'Noto Serif SC', serif;
-      font-size: 1.8rem;
+      font-size: 1.65rem;
       font-weight: 900;
       color: var(--gold-light);
       text-shadow: 0 2px 5px rgba(0,0,0,0.9);
@@ -174,41 +176,47 @@
 
     .brand-text h1 {
       font-family: 'Maitree', serif;
-      font-size: 1.35rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
       color: #fff8e7;
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .brand-text p {
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       color: var(--imperial-gold);
-      letter-spacing: 1.2px;
+      letter-spacing: 0.9px;
       font-family: 'Cinzel', serif;
+      white-space: nowrap;
     }
 
     nav.nav-menu {
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: flex-end;
+      gap: 3px;
+      flex-wrap: nowrap;
     }
 
     .nav-btn {
       background: transparent;
       border: none;
       color: #ede2d3;
-      padding: 8px 14px;
+      padding: 7px 10px;
       font-family: 'Sarabun', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.89rem;
       font-weight: 500;
       cursor: pointer;
       border-radius: 4px;
       transition: all 0.25s ease;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 5px;
       position: relative;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav-btn:hover, .nav-btn.active {
@@ -233,8 +241,10 @@
       background: rgba(139, 0, 0, 0.55);
       color: #ffe08a;
       font-weight: 600;
-      padding: 6px 16px;
+      padding: 6px 13px;
       border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav-btn.officer-btn:hover {
@@ -827,6 +837,8 @@
     .status-warrant { background: #ffedd5; color: var(--status-warrant); border: 1px solid #fed7aa; }
     .status-trial { background: #e0f2fe; color: var(--status-trial); border: 1px solid #bae6fd; }
     .status-verdict { background: #d1fae5; color: var(--status-verdict); border: 1px solid #a7f3d0; }
+    .status-crimson { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .status-slate { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 
     /* Search & Tables */
     .search-bar-wrap {
@@ -966,6 +978,121 @@
     .status-tick-label.active-tick-warrant { background: #ffedd5; color: #c2410c; border-color: #fed7aa; }
     .status-tick-label.active-tick-trial { background: #e0f2fe; color: #0284c7; border-color: #bae6fd; }
     .status-tick-label.active-tick-verdict { background: #d1fae5; color: #047857; border-color: #a7f3d0; }
+    .status-tick-label.active-tick-crimson { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .status-tick-label.active-tick-slate { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+
+    /* Executive Directory by Generation */
+    .exec-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .exec-filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .exec-filter-pill {
+      background: #fff8ee;
+      border: 1px solid #d4b98c;
+      color: var(--deep-red);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .exec-filter-pill.active, .exec-filter-pill:hover {
+      background: var(--deep-red);
+      color: var(--gold-light);
+      border-color: var(--imperial-gold);
+    }
+    .exec-gen-section {
+      background: #fffcf6;
+      border: 1px solid #e2cda8;
+      border-top: 4px solid var(--primary-crimson);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 16px rgba(60, 20, 10, 0.06);
+    }
+    .exec-gen-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px dashed #dcc7a8;
+      padding-bottom: 1rem;
+      margin-bottom: 1.3rem;
+    }
+    .exec-gen-title {
+      font-family: 'Maitree', serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--deep-red);
+      margin: 0;
+    }
+    .exec-gen-badge-current {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, var(--deep-red), var(--primary-crimson));
+      color: var(--gold-light);
+      border: 1px solid var(--imperial-gold);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .exec-gen-badge-past {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f3ede2;
+      color: #6b5848;
+      border: 1px solid #d4c1a7;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .exec-admin-gen-card {
+      background: #faf6ef;
+      border: 1px solid #dcc7a8;
+      border-left: 4px solid var(--primary-crimson);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.1rem;
+    }
+    .status-admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #faf6ef;
+      border: 1px solid #dcc7a8;
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    @media (max-width: 1320px) and (min-width: 1081px) {
+      .brand-text h1 { font-size: 1.08rem; }
+      .brand-text p { display: none; }
+      .nav-btn {
+        padding: 6px 8px;
+        font-size: 0.84rem;
+        gap: 4px;
+      }
+      .nav-btn.officer-btn {
+        padding: 5px 11px;
+      }
+    }
 
     .admin-auth-card {
       background: #fff;
@@ -1530,9 +1657,12 @@
     .audit-ACCESS_CODE { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
     .audit-SITE_CONFIG, .audit-DIVISION, .audit-FORM_CONFIG, .audit-PERSONNEL { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1080px) {
       .top-bar {
         padding: 0.7rem 1rem;
+      }
+      .brand-text p {
+        white-space: normal;
       }
       .mobile-toggle {
         display: block;
@@ -1616,6 +1746,7 @@
         <button class="nav-btn" onclick="switchPage('announcements')"><i class="fas fa-bullhorn"></i> ประกาศ</button>
         <button class="nav-btn" onclick="switchPage('about')"><i class="fas fa-scroll"></i> เกี่ยวกับกรม</button>
         <button class="nav-btn" onclick="switchPage('personnel')"><i class="fas fa-user-shield"></i> บุคลากร</button>
+        <button class="nav-btn" onclick="switchPage('executives')"><i class="fas fa-crown"></i> ทำเนียบบริหาร</button>
         <button class="nav-btn" onclick="switchPage('tasks')"><i class="fas fa-sitemap"></i> งานของกรม</button>
         <button class="nav-btn" onclick="switchPage('report')"><i class="fas fa-feather-alt"></i> ยื่นเรื่องออนไลน์</button>
         <button class="nav-btn" onclick="switchPage('registry')"><i class="fas fa-search"></i> ทะเบียนคดี</button>
@@ -1654,8 +1785,8 @@
         <p>ศูนย์รวมข้อมูลและสถิติคดีความของกรมอาญา (อัปเดตแบบ Real-time)</p>
       </div>
 
-      <!-- Quick stats (6 สถานะ) -->
-      <div class="stats-grid">
+      <!-- Quick stats (สถานะคดีทั้งหมด) -->
+      <div class="stats-grid" id="homeStatsGrid">
         <div class="stat-card">
           <div class="stat-icon"><i class="fas fa-scroll"></i></div>
           <div class="stat-value" id="stat-total">3</div>
@@ -1849,6 +1980,37 @@
 
       <div class="personnel-grid" id="personnelContainer">
         <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 3.5 ทำเนียบบริหารแต่ละรุ่น — คณะผู้บริหารสืบเนื่อง -->
+    <section id="page-executives" class="page-section">
+      <div class="traditional-header">
+        <h2><span class="chinese-seal">歴代</span> <span id="executivesPageTitleText">ทำเนียบบริหารกรมอาญาแต่ละรุ่น</span></h2>
+        <div class="ornament-line">
+          <div class="line"></div>
+          <i class="fas fa-crown"></i>
+          <div class="line"></div>
+        </div>
+        <p id="executivesPageSubtitleText">ทำเนียบคณะผู้บริหารและตุลาการชั้นผู้ใหญ่แห่งศาลต้าหลี่ซื่อในแต่ละรุ่นสืบเนื่อง</p>
+        <div style="margin-top:0.8rem;">
+          <button type="button" id="executivesInlineEditBtn" class="btn-gold" style="display:none; padding:7px 16px; font-size:0.9rem;" onclick="switchPage('officer'); switchAdminTab('executives');">
+            <i class="fas fa-pen-to-square"></i> จัดการทำเนียบบริหารแต่ละรุ่น
+          </button>
+        </div>
+      </div>
+
+      <div class="exec-toolbar">
+        <div class="exec-filter-bar" id="executivesGenFilterBar">
+          <!-- Dynamic generation pills -->
+        </div>
+        <div style="min-width:230px; flex:0 1 280px;">
+          <input type="text" id="executivesSearchInput" placeholder="ค้นหาชื่อผู้บริหาร ตำแหน่ง หรือรุ่น..." oninput="renderExecutives()" style="width:100%; padding:8px 12px; border:1px solid #d4b98c; border-radius:999px; font-size:0.9rem;">
+        </div>
+      </div>
+
+      <div id="executivesContainer">
+        <!-- Rendered by renderExecutives() -->
       </div>
     </section>
 
@@ -2063,6 +2225,9 @@
           <button class="admin-subnav-btn" id="btnSubnavCustomizer" onclick="switchAdminTab('customizer')">
             <i class="fas fa-image"></i> แก้ไขรูปภาพ & ข้อความหน้าเว็บ & สถานที่ทำการ
           </button>
+          <button class="admin-subnav-btn" id="btnSubnavExecutives" onclick="switchAdminTab('executives')">
+            <i class="fas fa-crown"></i> ทำเนียบบริหารแต่ละรุ่น
+          </button>
           <button class="admin-subnav-btn" id="btnSubnavDivisions" onclick="switchAdminTab('divisions')">
             <i class="fas fa-sitemap"></i> แก้ไขกองงาน & ภารกิจกรม
           </button>
@@ -2091,7 +2256,7 @@
               <span id="officerRoleBadgeText" style="margin-left: 10px; font-size: 0.85rem; color: #15803d; font-weight: 600;"><i class="fas fa-circle"></i> สิทธิ์เจ้าหน้าที่</span>
             </div>
             <div style="display: flex; gap: 8px; align-items:center; flex-wrap: wrap;">
-              <div class="tab-status-filter">
+              <div class="tab-status-filter" id="officerStatusFilterGroup">
                 <button class="filter-btn active" onclick="setOfficerFilter('all', this)">ทั้งหมด</button>
                 <button class="filter-btn" onclick="setOfficerFilter('รับเรื่องแล้ว', this)">รับเรื่องแล้ว</button>
                 <button class="filter-btn" onclick="setOfficerFilter('รอดำเนินการ', this)">รอดำเนินการ</button>
@@ -2100,6 +2265,9 @@
                 <button class="filter-btn" onclick="setOfficerFilter('รอพิจารณาคดี', this)">รอพิจารณาคดี</button>
                 <button class="filter-btn" onclick="setOfficerFilter('ตัดสินคดีแล้ว', this)">ตัดสินคดีแล้ว</button>
               </div>
+              <button type="button" id="btnManageCaseStatusesInCases" class="action-btn-sm" style="display:none; background:#fff8e6; border-color:var(--imperial-gold);" onclick="openCaseStatusModal()">
+                <i class="fas fa-plus"></i> เพิ่มสถานะคดี
+              </button>
               <button onclick="logoutAdmin()" class="action-btn-sm" style="color: #b91c1c; border-color: #fca5a5;">
                 <i class="fas fa-right-from-bracket"></i> ออกจากระบบ
               </button>
@@ -2298,6 +2466,43 @@
           </div>
         </div>
 
+        <!-- TAB 2.5: จัดการทำเนียบบริหารแต่ละรุ่น -->
+        <div id="adminTabExecutives" style="display: none;">
+          <div class="customizer-box" style="margin-bottom: 1.2rem;">
+            <h4><i class="fas fa-heading"></i> หัวข้อหน้าทำเนียบบริหาร</h4>
+            <div class="customizer-grid">
+              <div>
+                <label>หัวข้อหลักหน้าทำเนียบบริหาร:</label>
+                <input type="text" id="custExecPageTitle" placeholder="ทำเนียบบริหารกรมอาญาแต่ละรุ่น">
+              </div>
+              <div>
+                <label>คำอธิบายใต้หัวข้อ:</label>
+                <input type="text" id="custExecPageSubtitle" placeholder="ทำเนียบคณะผู้บริหาร...">
+              </div>
+            </div>
+            <div style="margin-top: 10px; text-align: right;">
+              <button type="button" class="action-btn-sm" onclick="saveExecutivesHeaderSettings()">
+                <i class="fas fa-save"></i> บันทึกหัวข้อหน้าทำเนียบบริหาร
+              </button>
+            </div>
+          </div>
+
+          <div class="customizer-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;">
+              <div>
+                <h4 style="margin-bottom:4px; border:none; padding:0;"><i class="fas fa-crown"></i> จัดการรุ่นและรายชื่อผู้บริหาร (แก้ไขได้หมดทุกรุ่น)</h4>
+                <p style="font-size: 0.88rem; color: #665; margin: 0;">เพิ่ม/ลบ/ย้ายลำดับรุ่น แก้ไขวาระการดำรงตำแหน่ง และเพิ่ม/แก้ไข/อัปโหลดรูปผู้บริหารในแต่ละรุ่นได้ทันที</p>
+              </div>
+              <button type="button" class="btn-gold" onclick="openExecutiveGenModal()">
+                <i class="fas fa-plus"></i> เพิ่มรุ่นใหม่ (รุ่นผู้บริหาร)
+              </button>
+            </div>
+            <div id="adminExecutivesList">
+              <!-- Dynamic executive generations editor -->
+            </div>
+          </div>
+        </div>
+
         <!-- TAB 3: จัดการกองงานและภารกิจ -->
         <div id="adminTabDivisions" style="display: none;">
           <div class="customizer-box">
@@ -2365,6 +2570,24 @@
                 <!-- Category edit rows injected by JS -->
               </div>
               <button type="button" class="action-btn-sm" onclick="addNewCategoryRow()"><i class="fas fa-plus"></i> เพิ่มหมวดหมู่ความผิดใหม่</button>
+            </div>
+
+            <!-- จัดการสถานะคดีในระบบ -->
+            <div style="margin-top: 1.5rem; border-top: 1px solid #ebd9bf; padding-top: 1.2rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                <div>
+                  <label style="font-size: 1.05rem; font-weight: 700; color: var(--deep-red); display: block; margin-bottom: 2px;">
+                    <i class="fas fa-tags"></i> จัดการสถานะคดีในสารบบ (เพิ่ม / แก้ไข / เรียงลำดับ):
+                  </label>
+                  <span style="font-size: 0.84rem; color: #665;">สถานะที่เพิ่มจะปรากฏในปุ่มติ๊กหน้าเจ้าหน้าที่, ตัวกรองคดี, สถิติหน้าแรก และตารางทะเบียนคดีทันที</span>
+                </div>
+                <button type="button" class="btn-gold" style="padding: 7px 16px; font-size: 0.9rem;" onclick="openCaseStatusModal()">
+                  <i class="fas fa-plus"></i> เพิ่มสถานะคดีใหม่
+                </button>
+              </div>
+              <div id="adminCaseStatusesList" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Dynamic case status rows -->
+              </div>
             </div>
 
             <div style="text-align: center; margin-top: 2rem;">
@@ -2762,6 +2985,17 @@ window.__BAKED_INITIAL_CASES__ = null;
       merged.categories = normalizeRemoteArray(raw && raw.categories, defaultSiteConfig.categories);
       merged.formFields = normalizeRemoteArray(raw && raw.formFields, defaultSiteConfig.formFields);
       merged.aboutMedia = normalizeRemoteArray(raw && raw.aboutMedia, defaultSiteConfig.aboutMedia);
+      const rawExecs = (raw && raw.executives !== undefined)
+        ? normalizeRemoteArray(raw.executives, defaultSiteConfig.executives)
+        : defaultSiteConfig.executives;
+      merged.executives = rawExecs.map(g => ({
+        ...g,
+        members: normalizeRemoteArray(g && g.members, [])
+      }));
+      const rawStatuses = (raw && raw.caseStatuses !== undefined)
+        ? normalizeRemoteArray(raw.caseStatuses, defaultSiteConfig.caseStatuses)
+        : defaultSiteConfig.caseStatuses;
+      merged.caseStatuses = rawStatuses.length > 0 ? rawStatuses : defaultSiteConfig.caseStatuses;
       return merged;
     }
 
@@ -2813,10 +3047,13 @@ window.__BAKED_INITIAL_CASES__ = null;
       } catch (e) {}
       const shortDetail = detail ? ' [' + String(detail).slice(0, 140) + ']' : '';
 
+      if (msg.includes('42703') || msg.toLowerCase().includes('column ')) {
+        return 'โครงสร้างคอลัมน์ของตาราง "' + (getActiveSupabaseConfig()?.table || 'dalisi_portal_state') + '" ไม่ตรง (ขาดคอลัมน์ key/data) — กรุณารันคำสั่ง DROP & CREATE TABLE ใหม่' + shortDetail;
+      }
       if (msg.includes('PGRST205')) {
         return 'Supabase ยังไม่รีเฟรช Schema Cache สำหรับตาราง "dalisi_portal_state" (กรุณารัน NOTIFY pgrst, \'reload schema\'; หรือรัน SQL ชุดล่าสุดอีกครั้ง)' + shortDetail;
       }
-      if (status === 404 || msg.includes('does not exist') || msg.includes('42P01')) {
+      if (status === 404 || msg.includes('42P01') || msg.includes('relation ')) {
         return 'ยังไม่พบตาราง "dalisi_portal_state" ใน Supabase โปรเจกต์นี้ (กรุณาตรวจสอบว่าเลือกโปรเจกต์ ufvoptbbijccklbxsyvp แล้วรัน SQL ในแท็บเผยแพร่ขึ้นเว็บ)' + shortDetail;
       }
       if (status === 401 || status === 403 || msg.includes('42501') || msg.toLowerCase().includes('row-level security') || msg.toLowerCase().includes('permission denied')) {
@@ -3156,6 +3393,65 @@ window.__BAKED_INITIAL_CASES__ = null;
             "รายงานผลทางวิทยาศาสตร์ต่อคณะตุลาการ"
           ]
         }
+      ],
+      executivesPageTitle: "ทำเนียบบริหารกรมอาญาแต่ละรุ่น",
+      executivesPageSubtitle: "ทำเนียบคณะผู้บริหารและตุลาการชั้นผู้ใหญ่แห่งศาลต้าหลี่ซื่อในแต่ละรุ่นสืบเนื่อง",
+      executives: [
+        {
+          id: "gen_2",
+          name: "ทำเนียบบริหาร รุ่นที่ ๒ (ปัจจุบัน)",
+          term: "วาระ พ.ศ. ๒๕๖๙ - ปัจจุบัน",
+          badge: "รุ่นปัจจุบัน",
+          isCurrent: true,
+          desc: "คณะผู้บริหารกรมอาญาชุดปัจจุบัน กำกับดูแลงานสืบสวนสอบสวน งานสารบบคดี และการพิพากษาคดีอาญา",
+          members: [
+            {
+              id: "ex_2_1",
+              name: "ท่านเจ้าพระยาเวิน เจิ้งหยวน",
+              role: "อธิบดีกรมอาญา (ต้าหลี่ซื่อชิง)",
+              dept: "วาระปัจจุบัน • สำนักบริหารสูงสุด",
+              seal: "卿",
+              avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+              desc: "ผู้บัญชาการสูงสุดด้านการไต่สวนและการรักษาความยุติธรรมแห่งราชอาณาจักร"
+            },
+            {
+              id: "ex_2_2",
+              name: "พระยาหลี่ เหวินชาง",
+              role: "รองอธิบดีฝ่ายปราบปราม",
+              dept: "วาระปัจจุบัน • กองปราบปรามพิเศษ",
+              seal: "少卿",
+              avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
+              desc: "กำกับดูแลหน่วยปราบปราม สืบสวนติดตามตัวผู้ต้องหา และการบังคับใช้หมายจับ"
+            }
+          ]
+        },
+        {
+          id: "gen_1",
+          name: "ทำเนียบบริหาร รุ่นที่ ๑ (รุ่นสถาปนา)",
+          term: "วาระ พ.ศ. ๒๕๖๘ - ๒๕๖๙",
+          badge: "รุ่นอดีต",
+          isCurrent: false,
+          desc: "คณะผู้บริหารผู้วางรากฐานระเบียบวิธีพิจารณาคดีและระบบสารบบดิจิทัลของกรมอาญา",
+          members: [
+            {
+              id: "ex_1_1",
+              name: "ท่านอดีตอธิบดีกงซุน อี้",
+              role: "อดีตอธิบดีกรมอาญา รุ่นที่ ๑",
+              dept: "วาระ พ.ศ. ๒๕๖๘ - ๒๕๖๙",
+              seal: "元",
+              avatar: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=300&q=80",
+              desc: "ผู้ก่อตั้งระบบรับแจ้งความออนไลน์และวางหลักเกณฑ์การคุ้มครองพยาน"
+            }
+          ]
+        }
+      ],
+      caseStatuses: [
+        { id: "st_accepted", label: "รับเรื่องแล้ว", statLabel: "รับเรื่องแล้ว", color: "accepted", icon: "fas fa-check-circle", isCore: true },
+        { id: "st_pending", label: "รอดำเนินการ", statLabel: "รอดำเนินการ", color: "pending", icon: "fas fa-hourglass-half", isCore: true },
+        { id: "st_investigating", label: "อยู่ระหว่างสืบสวน", statLabel: "สืบสวน", color: "investigating", icon: "fas fa-magnifying-glass", isCore: true },
+        { id: "st_warrant", label: "รอออกหมาย", statLabel: "รอออกหมาย", color: "warrant", icon: "fas fa-stamp", isCore: true },
+        { id: "st_trial", label: "รอพิจารณาคดี", statLabel: "รอพิจารณาคดี", color: "trial", icon: "fas fa-gavel", isCore: true },
+        { id: "st_verdict", label: "ตัดสินคดีแล้ว", statLabel: "ตัดสินคดีแล้ว", color: "verdict", icon: "fas fa-award", isCore: true }
       ]
     };
 
@@ -3170,7 +3466,14 @@ window.__BAKED_INITIAL_CASES__ = null;
           if (parsed.announcementBadge1 === 'สัญลักษณ์ประจำกรม: ตราพยัคฆ์ไต่สวน (ปราศจากตราชั่ง)') {
             parsed.announcementBadge1 = 'สัญลักษณ์ประจำกรม: ตราพยัคฆ์ไต่สวน';
           }
-          return { ...defaultSiteConfig, ...parsed };
+          const merged = { ...defaultSiteConfig, ...parsed };
+          if (!Array.isArray(merged.executives)) {
+            merged.executives = defaultSiteConfig.executives;
+          }
+          if (!Array.isArray(merged.caseStatuses) || merged.caseStatuses.length === 0) {
+            merged.caseStatuses = defaultSiteConfig.caseStatuses;
+          }
+          return merged;
         } catch(e) {
           return defaultSiteConfig;
         }
@@ -3347,8 +3650,11 @@ window.__BAKED_INITIAL_CASES__ = null;
       populateCrimeCategories(cfg.categories || defaultSiteConfig.categories);
       renderCitizenForm(cfg);
       renderPersonnel(cfg.personnel);
+      renderExecutives(cfg);
       renderDivisions(cfg.divisions);
       renderAllAnnouncements(cfg);
+      renderHomeStats(cfg);
+      renderOfficerStatusFilters(cfg);
     }
 
     function populateCrimeCategories(catList) {
@@ -4099,7 +4405,9 @@ window.__BAKED_INITIAL_CASES__ = null;
       if (isSupabaseReady && typeof fetch === 'function' && !window.__SKIP_PAGE_PULL__) {
         pullAllFromSupabase(false);
       }
+      if (pageKey === 'home') renderHomeStats();
       if (pageKey === 'home' || pageKey === 'announcements') renderAllAnnouncements();
+      if (pageKey === 'executives') renderExecutives();
       if (pageKey === 'report' || pageKey === 'registry') renderMySubmittedCases();
       if (pageKey === 'registry') renderRegistryTable();
       if (pageKey === 'officer') checkAdminLoginState();
@@ -4117,6 +4425,7 @@ window.__BAKED_INITIAL_CASES__ = null;
     function switchAdminTab(tabKey) {
       const btnCases = document.getElementById('btnSubnavCases');
       const btnCust = document.getElementById('btnSubnavCustomizer');
+      const btnExec = document.getElementById('btnSubnavExecutives');
       const btnDiv = document.getElementById('btnSubnavDivisions');
       const btnForm = document.getElementById('btnSubnavFormConfig');
       const btnAnn = document.getElementById('btnSubnavAnnouncements');
@@ -4126,6 +4435,7 @@ window.__BAKED_INITIAL_CASES__ = null;
 
       const tabCases = document.getElementById('adminTabCases');
       const tabCust = document.getElementById('adminTabCustomizer');
+      const tabExec = document.getElementById('adminTabExecutives');
       const tabDiv = document.getElementById('adminTabDivisions');
       const tabForm = document.getElementById('adminTabFormConfig');
       const tabAnn = document.getElementById('adminTabAnnouncements');
@@ -4136,6 +4446,7 @@ window.__BAKED_INITIAL_CASES__ = null;
       // Enforce permission per tab
       if (tabKey === 'cases' && !canAccessCasesTab()) return;
       if (tabKey === 'customizer' && !hasPermission('editSiteContent')) return;
+      if (tabKey === 'executives' && !hasPermission('editSiteContent')) return;
       if (tabKey === 'divisions' && !hasPermission('editDivisions')) return;
       if (tabKey === 'formconfig' && !hasPermission('editFormConfig')) return;
       if (tabKey === 'announcements' && !hasPermission('editAnnouncements')) return;
@@ -4143,8 +4454,8 @@ window.__BAKED_INITIAL_CASES__ = null;
       if (tabKey === 'auditlogs' && !hasPermission('viewAuditLogs')) return;
       if (tabKey === 'publishsync' && currentUserRole !== 'admin') return;
 
-      [btnCases, btnCust, btnDiv, btnForm, btnAnn, btnCodes, btnAudit, btnPublish].forEach(b => { if (b) b.classList.remove('active'); });
-      [tabCases, tabCust, tabDiv, tabForm, tabAnn, tabCodes, tabAudit, tabPublish].forEach(t => { if (t) t.style.display = 'none'; });
+      [btnCases, btnCust, btnExec, btnDiv, btnForm, btnAnn, btnCodes, btnAudit, btnPublish].forEach(b => { if (b) b.classList.remove('active'); });
+      [tabCases, tabCust, tabExec, tabDiv, tabForm, tabAnn, tabCodes, tabAudit, tabPublish].forEach(t => { if (t) t.style.display = 'none'; });
 
       if (tabKey === 'cases') {
         if (btnCases) btnCases.classList.add('active');
@@ -4154,6 +4465,10 @@ window.__BAKED_INITIAL_CASES__ = null;
         if (btnCust) btnCust.classList.add('active');
         if (tabCust) tabCust.style.display = 'block';
         loadCustomizerFormValues();
+      } else if (tabKey === 'executives') {
+        if (btnExec) btnExec.classList.add('active');
+        if (tabExec) tabExec.style.display = 'block';
+        renderAdminExecutivesList();
       } else if (tabKey === 'divisions') {
         if (btnDiv) btnDiv.classList.add('active');
         if (tabDiv) tabDiv.style.display = 'block';
@@ -4193,6 +4508,7 @@ window.__BAKED_INITIAL_CASES__ = null;
       const roleBadge = document.getElementById('officerRoleBadgeText');
       const subnavCases = document.getElementById('btnSubnavCases');
       const subnavCust = document.getElementById('btnSubnavCustomizer');
+      const subnavExec = document.getElementById('btnSubnavExecutives');
       const subnavDiv = document.getElementById('btnSubnavDivisions');
       const subnavForm = document.getElementById('btnSubnavFormConfig');
       const subnavAnn = document.getElementById('btnSubnavAnnouncements');
@@ -4201,6 +4517,8 @@ window.__BAKED_INITIAL_CASES__ = null;
       const subnavPublish = document.getElementById('btnSubnavPublishSync');
       const clearAuditBtn = document.getElementById('btnClearAuditLogs');
       const aboutEditBtn = document.getElementById('aboutInlineEditBtn');
+      const execEditBtn = document.getElementById('executivesInlineEditBtn');
+      const statusAddBtn = document.getElementById('btnManageCaseStatusesInCases');
       const annInlineBtn = document.getElementById('announcementsInlineManageBtn');
       const homeAnnBtn = document.getElementById('homeAnnManageBtn');
       const homeOrderBtn = document.getElementById('homeOrderEditBtn');
@@ -4227,6 +4545,7 @@ window.__BAKED_INITIAL_CASES__ = null;
 
         if (subnavCases) subnavCases.style.display = allowCases ? 'inline-flex' : 'none';
         if (subnavCust) subnavCust.style.display = allowCust ? 'inline-flex' : 'none';
+        if (subnavExec) subnavExec.style.display = allowCust ? 'inline-flex' : 'none';
         if (subnavDiv) subnavDiv.style.display = allowDiv ? 'inline-flex' : 'none';
         if (subnavForm) subnavForm.style.display = allowForm ? 'inline-flex' : 'none';
         if (subnavAnn) subnavAnn.style.display = allowAnn ? 'inline-flex' : 'none';
@@ -4236,6 +4555,8 @@ window.__BAKED_INITIAL_CASES__ = null;
         if (clearAuditBtn) clearAuditBtn.style.display = currentUserRole === 'admin' ? 'inline-flex' : 'none';
         renderPublishSyncStatusBox();
         if (aboutEditBtn) aboutEditBtn.style.display = allowCust ? 'inline-flex' : 'none';
+        if (execEditBtn) execEditBtn.style.display = allowCust ? 'inline-flex' : 'none';
+        if (statusAddBtn) statusAddBtn.style.display = (currentUserRole === 'admin' || allowForm) ? 'inline-flex' : 'none';
         if (annInlineBtn) annInlineBtn.style.display = allowAnn ? 'inline-flex' : 'none';
         if (homeAnnBtn) homeAnnBtn.style.display = allowAnn ? 'inline-flex' : 'none';
         if (homeOrderBtn) homeOrderBtn.style.display = allowMainOrder ? 'inline-flex' : 'none';
@@ -4270,7 +4591,7 @@ window.__BAKED_INITIAL_CASES__ = null;
         else if (allowCodes) switchAdminTab('accesscodes');
         else if (allowAudit) switchAdminTab('auditlogs');
         else {
-          [document.getElementById('adminTabCases'), document.getElementById('adminTabCustomizer'), document.getElementById('adminTabDivisions'), document.getElementById('adminTabFormConfig'), document.getElementById('adminTabAnnouncements'), document.getElementById('adminTabAccessCodes'), document.getElementById('adminTabAuditLogs'), document.getElementById('adminTabPublishSync')].forEach(t => { if (t) t.style.display = 'none'; });
+          [document.getElementById('adminTabCases'), document.getElementById('adminTabCustomizer'), document.getElementById('adminTabExecutives'), document.getElementById('adminTabDivisions'), document.getElementById('adminTabFormConfig'), document.getElementById('adminTabAnnouncements'), document.getElementById('adminTabAccessCodes'), document.getElementById('adminTabAuditLogs'), document.getElementById('adminTabPublishSync')].forEach(t => { if (t) t.style.display = 'none'; });
         }
 
         renderRegistryTable();
@@ -4282,6 +4603,8 @@ window.__BAKED_INITIAL_CASES__ = null;
         quickBtn.innerText = "เข้าสู่ระบบเจ้าหน้าที่";
         quickBtn.setAttribute('onclick', 'toggleAdminAuthModal()');
         if (aboutEditBtn) aboutEditBtn.style.display = 'none';
+        if (execEditBtn) execEditBtn.style.display = 'none';
+        if (statusAddBtn) statusAddBtn.style.display = 'none';
         if (annInlineBtn) annInlineBtn.style.display = 'none';
         if (homeAnnBtn) homeAnnBtn.style.display = 'none';
         if (homeOrderBtn) homeOrderBtn.style.display = 'none';
@@ -5186,6 +5509,468 @@ window.__BAKED_INITIAL_CASES__ = null;
     }
 
     /* ========================================================
+       7.5 EXECUTIVE DIRECTORY BY GENERATION (ทำเนียบบริหารแต่ละรุ่น)
+       ======================================================== */
+    let currentExecutiveGenFilter = 'all';
+
+    function setExecutiveGenFilter(genId) {
+      currentExecutiveGenFilter = genId || 'all';
+      renderExecutives();
+    }
+
+    function renderExecutives(cfgOverride) {
+      const cfg = cfgOverride || getSiteConfig();
+      const titleEl = document.getElementById('executivesPageTitleText');
+      const subEl = document.getElementById('executivesPageSubtitleText');
+      if (titleEl) titleEl.innerText = cfg.executivesPageTitle || defaultSiteConfig.executivesPageTitle;
+      if (subEl) subEl.innerText = cfg.executivesPageSubtitle || defaultSiteConfig.executivesPageSubtitle;
+
+      const gens = Array.isArray(cfg.executives) ? cfg.executives : [];
+      if (currentExecutiveGenFilter !== 'all' && !gens.some(g => g.id === currentExecutiveGenFilter)) {
+        currentExecutiveGenFilter = 'all';
+      }
+
+      const filterBar = document.getElementById('executivesGenFilterBar');
+      if (filterBar) {
+        let pills = `<button type="button" class="exec-filter-pill ${currentExecutiveGenFilter === 'all' ? 'active' : ''}" onclick="setExecutiveGenFilter('all')">ทุกรุ่น (${gens.length})</button>`;
+        gens.forEach(g => {
+          pills += `<button type="button" class="exec-filter-pill ${currentExecutiveGenFilter === g.id ? 'active' : ''}" onclick="setExecutiveGenFilter('${escapeHtml(g.id)}')">${escapeHtml(g.name)}</button>`;
+        });
+        filterBar.innerHTML = pills;
+      }
+
+      const container = document.getElementById('executivesContainer');
+      if (!container) return;
+
+      const term = (document.getElementById('executivesSearchInput')?.value || '').trim().toLowerCase();
+      const canEdit = hasPermission('editSiteContent');
+      container.innerHTML = '';
+
+      const filteredGens = gens.filter(g => {
+        if (currentExecutiveGenFilter !== 'all' && g.id !== currentExecutiveGenFilter) return false;
+        if (!term) return true;
+        const genMatch = (g.name || '').toLowerCase().includes(term) ||
+                         (g.term || '').toLowerCase().includes(term) ||
+                         (g.desc || '').toLowerCase().includes(term);
+        const memMatch = (g.members || []).some(m =>
+          (m.name || '').toLowerCase().includes(term) ||
+          (m.role || '').toLowerCase().includes(term) ||
+          (m.dept || '').toLowerCase().includes(term) ||
+          (m.desc || '').toLowerCase().includes(term)
+        );
+        return genMatch || memMatch;
+      });
+
+      if (filteredGens.length === 0) {
+        container.innerHTML = '<div style="text-align:center; padding:3rem 1rem; color:#888; background:#fff; border:1px dashed #dcc7a8; border-radius:10px;">ไม่พบข้อมูลทำเนียบบริหารตามเงื่อนไขที่ค้นหา</div>';
+        return;
+      }
+
+      filteredGens.forEach(g => {
+        const members = (g.members || []).filter(m => {
+          if (!term) return true;
+          if ((g.name || '').toLowerCase().includes(term) || (g.term || '').toLowerCase().includes(term)) return true;
+          return (m.name || '').toLowerCase().includes(term) ||
+                 (m.role || '').toLowerCase().includes(term) ||
+                 (m.dept || '').toLowerCase().includes(term) ||
+                 (m.desc || '').toLowerCase().includes(term);
+        });
+
+        const section = document.createElement('div');
+        section.className = 'exec-gen-section';
+        const badgeCls = g.isCurrent ? 'exec-gen-badge-current' : 'exec-gen-badge-past';
+        const badgeTxt = g.badge || (g.isCurrent ? 'รุ่นปัจจุบัน' : 'รุ่นอดีต');
+
+        const membersHtml = members.length > 0
+          ? members.map(m => `
+              <div class="person-card">
+                <span class="person-seal">${escapeHtml(m.seal || '官')}</span>
+                <img class="person-avatar" src="${escapeHtml(m.avatar || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80')}" alt="${escapeHtml(m.name)}">
+                <div class="person-name">${escapeHtml(m.name)}</div>
+                <div class="person-role">${escapeHtml(m.role)}</div>
+                ${m.dept ? `<div class="person-dept">${escapeHtml(m.dept)}</div>` : ''}
+                <p style="font-size: 0.88rem; color: #665;">${escapeHtml(m.desc || '')}</p>
+                ${canEdit ? `
+                  <div style="margin-top:10px; display:flex; justify-content:center; gap:6px;">
+                    <button type="button" class="action-btn-sm" style="padding:3px 9px; font-size:0.78rem;" onclick="openExecutiveMemberModal('${escapeHtml(g.id)}', '${escapeHtml(m.id)}')"><i class="fas fa-edit"></i> แก้ไข</button>
+                  </div>` : ''}
+              </div>
+            `).join('')
+          : '<div style="grid-column:1/-1; text-align:center; color:#888; padding:1.5rem;">ยังไม่มีรายชื่อผู้บริหารในรุ่นนี้</div>';
+
+        section.innerHTML = `
+          <div class="exec-gen-header">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:4px;">
+                <h3 class="exec-gen-title">${escapeHtml(g.name)}</h3>
+                <span class="${badgeCls}"><i class="fas ${g.isCurrent ? 'fa-crown' : 'fa-clock-rotate-left'}"></i> ${escapeHtml(badgeTxt)}</span>
+              </div>
+              ${g.term ? `<div style="font-size:0.88rem; font-weight:600; color:var(--gold-dark); margin-bottom:4px;"><i class="fas fa-calendar-days"></i> ${escapeHtml(g.term)}</div>` : ''}
+              ${g.desc ? `<p style="font-size:0.9rem; color:#554; margin:0;">${escapeHtml(g.desc)}</p>` : ''}
+            </div>
+            ${canEdit ? `
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="action-btn-sm" onclick="openExecutiveMemberModal('${escapeHtml(g.id)}')"><i class="fas fa-user-plus"></i> เพิ่มผู้บริหาร</button>
+                <button type="button" class="action-btn-sm" onclick="openExecutiveGenModal('${escapeHtml(g.id)}')"><i class="fas fa-edit"></i> แก้ไขรุ่น</button>
+              </div>` : ''}
+          </div>
+          <div class="personnel-grid">
+            ${membersHtml}
+          </div>
+        `;
+        container.appendChild(section);
+      });
+    }
+
+    function renderAdminExecutivesList() {
+      const cfg = getSiteConfig();
+      const titleInp = document.getElementById('custExecPageTitle');
+      const subInp = document.getElementById('custExecPageSubtitle');
+      if (titleInp) titleInp.value = cfg.executivesPageTitle || defaultSiteConfig.executivesPageTitle;
+      if (subInp) subInp.value = cfg.executivesPageSubtitle || defaultSiteConfig.executivesPageSubtitle;
+
+      const listEl = document.getElementById('adminExecutivesList');
+      if (!listEl) return;
+      const gens = Array.isArray(cfg.executives) ? cfg.executives : [];
+      listEl.innerHTML = '';
+
+      if (gens.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center; padding:2rem; color:#888; border:1px dashed #dcc7a8; border-radius:8px;">ยังไม่มีรุ่นทำเนียบบริหาร กดปุ่ม "+ เพิ่มรุ่นใหม่" เพื่อเริ่มต้นครับ</div>';
+        return;
+      }
+
+      gens.forEach((g, gIdx) => {
+        const card = document.createElement('div');
+        card.className = 'exec-admin-gen-card';
+        const members = Array.isArray(g.members) ? g.members : [];
+
+        const membersGridHtml = members.length > 0
+          ? `<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:10px; margin-top:10px;">
+              ${members.map((m, mIdx) => `
+                <div style="background:#fff; border:1px solid #e2cda8; border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:8px;">
+                  <div style="display:flex; gap:10px; align-items:center;">
+                    <img src="${escapeHtml(m.avatar || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80')}" style="width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid var(--imperial-gold); flex-shrink:0;">
+                    <div style="min-width:0; flex:1;">
+                      <strong style="color:var(--deep-red); font-size:0.95rem; display:block;">${escapeHtml(m.name)}</strong>
+                      <div style="font-size:0.82rem; color:var(--gold-dark); font-weight:600;">${escapeHtml(m.role)}</div>
+                      ${m.dept ? `<div style="font-size:0.76rem; color:#665;">${escapeHtml(m.dept)}</div>` : ''}
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; gap:4px;">
+                      <button type="button" class="action-btn-sm" style="padding:3px 7px;" onclick="moveExecutiveMember('${escapeHtml(g.id)}', '${escapeHtml(m.id)}', -1)" ${mIdx === 0 ? 'disabled' : ''} title="เลื่อนขึ้น"><i class="fas fa-arrow-left"></i></button>
+                      <button type="button" class="action-btn-sm" style="padding:3px 7px;" onclick="moveExecutiveMember('${escapeHtml(g.id)}', '${escapeHtml(m.id)}', 1)" ${mIdx === members.length - 1 ? 'disabled' : ''} title="เลื่อนลง"><i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div style="display:flex; gap:4px;">
+                      <button type="button" class="action-btn-sm" style="padding:3px 9px; font-size:0.78rem;" onclick="openExecutiveMemberModal('${escapeHtml(g.id)}', '${escapeHtml(m.id)}')"><i class="fas fa-edit"></i> แก้ไข</button>
+                      <button type="button" class="action-btn-sm" style="padding:3px 8px; color:#991b1b; border-color:#fca5a5;" onclick="deleteExecutiveMember('${escapeHtml(g.id)}', '${escapeHtml(m.id)}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>`
+          : '<div style="font-size:0.85rem; color:#776; margin-top:8px;">ยังไม่มีรายชื่อผู้บริหารในรุ่นนี้ กด "+ เพิ่มผู้บริหารในรุ่นนี้" ด้านบนขวา</div>';
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="color:var(--deep-red); font-size:1.1rem;">${escapeHtml(g.name)}</strong>
+                <span class="${g.isCurrent ? 'exec-gen-badge-current' : 'exec-gen-badge-past'}">${escapeHtml(g.badge || (g.isCurrent ? 'รุ่นปัจจุบัน' : 'รุ่นอดีต'))}</span>
+              </div>
+              <div style="font-size:0.84rem; color:#665; margin-top:2px;">${escapeHtml(g.term || '')} ${g.desc ? '• ' + escapeHtml(g.desc) : ''}</div>
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="action-btn-sm" onclick="moveExecutiveGeneration('${escapeHtml(g.id)}', -1)" ${gIdx === 0 ? 'disabled' : ''} title="เลื่อนรุ่นขึ้น"><i class="fas fa-arrow-up"></i></button>
+              <button type="button" class="action-btn-sm" onclick="moveExecutiveGeneration('${escapeHtml(g.id)}', 1)" ${gIdx === gens.length - 1 ? 'disabled' : ''} title="เลื่อนรุ่นลง"><i class="fas fa-arrow-down"></i></button>
+              <button type="button" class="action-btn-sm" style="background:#fff; border-color:var(--imperial-gold);" onclick="openExecutiveMemberModal('${escapeHtml(g.id)}')"><i class="fas fa-user-plus"></i> เพิ่มผู้บริหารในรุ่นนี้</button>
+              <button type="button" class="action-btn-sm" onclick="openExecutiveGenModal('${escapeHtml(g.id)}')"><i class="fas fa-edit"></i> แก้ไขรุ่น</button>
+              <button type="button" class="action-btn-sm" style="color:#991b1b; border-color:#fca5a5;" onclick="deleteExecutiveGeneration('${escapeHtml(g.id)}')"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+          ${membersGridHtml}
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function saveExecutivesHeaderSettings() {
+      if (!hasPermission('editSiteContent')) {
+        alert('⚠️ ท่านไม่มีสิทธิ์แก้ไขทำเนียบบริหาร');
+        return;
+      }
+      const cfg = getSiteConfig();
+      cfg.executivesPageTitle = (document.getElementById('custExecPageTitle')?.value || '').trim() || defaultSiteConfig.executivesPageTitle;
+      cfg.executivesPageSubtitle = (document.getElementById('custExecPageSubtitle')?.value || '').trim() || defaultSiteConfig.executivesPageSubtitle;
+      if (saveSiteConfig(cfg)) {
+        logOfficerActivity('PERSONNEL', 'แก้ไขหัวข้อหน้าทำเนียบบริหาร', cfg.executivesPageTitle);
+        showToast('✓ บันทึกหัวข้อหน้าทำเนียบบริหารเรียบร้อย');
+      }
+    }
+
+    function openExecutiveGenModal(genId) {
+      if (!hasPermission('editSiteContent')) return;
+      const cfg = getSiteConfig();
+      const gens = Array.isArray(cfg.executives) ? cfg.executives : [];
+      const existing = genId ? gens.find(g => g.id === genId) : null;
+
+      document.getElementById('modalCaseTitle').innerHTML = existing
+        ? `<i class="fas fa-crown" style="color:var(--imperial-gold);"></i> แก้ไขรุ่นทำเนียบบริหาร (${escapeHtml(existing.name)})`
+        : `<i class="fas fa-plus" style="color:var(--imperial-gold);"></i> เพิ่มรุ่นทำเนียบบริหารใหม่`;
+
+      document.getElementById('modalCaseContent').innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label>ชื่อรุ่น (เช่น ทำเนียบบริหาร รุ่นที่ ๓):</label>
+            <input type="text" id="execGenNameInput" value="${escapeHtml(existing ? existing.name : '')}" placeholder="เช่น ทำเนียบบริหาร รุ่นที่ ๓" style="width:100%;">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label>วาระ / ช่วงปี (Term):</label>
+              <input type="text" id="execGenTermInput" value="${escapeHtml(existing ? (existing.term || '') : '')}" placeholder="เช่น วาระ พ.ศ. ๒๕๗๐ - ปัจจุบัน" style="width:100%;">
+            </div>
+            <div>
+              <label>ป้ายสถานะรุ่น (Badge):</label>
+              <input type="text" id="execGenBadgeInput" value="${escapeHtml(existing ? (existing.badge || '') : 'รุ่นปัจจุบัน')}" placeholder="เช่น รุ่นปัจจุบัน / รุ่นอดีต" style="width:100%;">
+            </div>
+          </div>
+          <div>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600;">
+              <input type="checkbox" id="execGenCurrentCheck" ${(!existing || existing.isCurrent) ? 'checked' : ''} style="accent-color:var(--deep-red);">
+              แสดงเป็นรุ่นปัจจุบัน (ป้ายสีแดงทอง)
+            </label>
+          </div>
+          <div>
+            <label>คำอธิบายรุ่นโดยย่อ:</label>
+            <textarea id="execGenDescInput" rows="2" style="width:100%;" placeholder="รายละเอียดหรือภารกิจเด่นของคณะบริหารรุ่นนี้...">${escapeHtml(existing ? (existing.desc || '') : '')}</textarea>
+          </div>
+          <div style="text-align:right; margin-top:8px;">
+            <button type="button" class="btn-gold" onclick="submitExecutiveGenModal('${escapeHtml(existing ? existing.id : '')}')">
+              <i class="fas fa-save"></i> ${existing ? 'บันทึกการแก้ไขรุ่น' : 'สร้างรุ่นทำเนียบบริหาร'}
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function submitExecutiveGenModal(genId) {
+      if (!hasPermission('editSiteContent')) return;
+      const name = (document.getElementById('execGenNameInput')?.value || '').trim();
+      const term = (document.getElementById('execGenTermInput')?.value || '').trim();
+      const isCurrent = !!document.getElementById('execGenCurrentCheck')?.checked;
+      const badge = (document.getElementById('execGenBadgeInput')?.value || '').trim() || (isCurrent ? 'รุ่นปัจจุบัน' : 'รุ่นอดีต');
+      const desc = (document.getElementById('execGenDescInput')?.value || '').trim();
+
+      if (!name) {
+        alert('กรุณาระบุชื่อรุ่นทำเนียบบริหาร');
+        return;
+      }
+
+      const cfg = getSiteConfig();
+      if (!Array.isArray(cfg.executives)) cfg.executives = [];
+
+      if (genId) {
+        const target = cfg.executives.find(g => g.id === genId);
+        if (!target) return;
+        target.name = name;
+        target.term = term;
+        target.badge = badge;
+        target.isCurrent = isCurrent;
+        target.desc = desc;
+        logOfficerActivity('PERSONNEL', `แก้ไขรุ่นทำเนียบบริหาร: ${name}`, term, genId);
+      } else {
+        const newGen = {
+          id: 'gen_' + Date.now(),
+          name,
+          term,
+          badge,
+          isCurrent,
+          desc,
+          members: []
+        };
+        cfg.executives.unshift(newGen);
+        logOfficerActivity('PERSONNEL', `เพิ่มรุ่นทำเนียบบริหารใหม่: ${name}`, term, newGen.id);
+      }
+
+      if (!saveSiteConfig(cfg)) return;
+      closeModal();
+      renderAdminExecutivesList();
+      showToast('✓ บันทึกรุ่นทำเนียบบริหารเรียบร้อยแล้ว');
+    }
+
+    function moveExecutiveGeneration(genId, dir) {
+      if (!hasPermission('editSiteContent')) return;
+      const cfg = getSiteConfig();
+      const gens = Array.isArray(cfg.executives) ? cfg.executives : [];
+      const idx = gens.findIndex(g => g.id === genId);
+      const targetIdx = idx + dir;
+      if (idx === -1 || targetIdx < 0 || targetIdx >= gens.length) return;
+      const [item] = gens.splice(idx, 1);
+      gens.splice(targetIdx, 0, item);
+      cfg.executives = gens;
+      saveSiteConfig(cfg);
+      renderAdminExecutivesList();
+      showToast('ย้ายลำดับรุ่นทำเนียบบริหารเรียบร้อย');
+    }
+
+    function deleteExecutiveGeneration(genId) {
+      if (!hasPermission('editSiteContent')) return;
+      const cfg = getSiteConfig();
+      const target = (cfg.executives || []).find(g => g.id === genId);
+      if (!target) return;
+      if (!confirm(`ต้องการลบรุ่น "${target.name}" พร้อมรายชื่อผู้บริหารทั้งหมดในรุ่นนี้ใช่หรือไม่?`)) return;
+      cfg.executives = (cfg.executives || []).filter(g => g.id !== genId);
+      saveSiteConfig(cfg);
+      logOfficerActivity('PERSONNEL', `ลบรุ่นทำเนียบบริหาร: ${target.name}`, '', genId);
+      renderAdminExecutivesList();
+      showToast('ลบรุ่นทำเนียบบริหารเรียบร้อยแล้ว');
+    }
+
+    function handleExecutiveAvatarUpload(fileInput) {
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      compressImageFileToDataUrl(file, (resultUrl) => {
+        if (!resultUrl) return;
+        const urlInp = document.getElementById('execMemAvatarInput');
+        const prev = document.getElementById('execMemAvatarPreview');
+        if (urlInp) urlInp.value = resultUrl;
+        if (prev) prev.src = resultUrl;
+        showToast('✓ โหลดรูปผู้บริหารเรียบร้อยแล้ว');
+      });
+    }
+
+    function openExecutiveMemberModal(genId, memberId) {
+      if (!hasPermission('editSiteContent')) return;
+      const cfg = getSiteConfig();
+      const gen = (cfg.executives || []).find(g => g.id === genId);
+      if (!gen) return;
+      const existing = memberId ? (gen.members || []).find(m => m.id === memberId) : null;
+      const defaultAvatar = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80';
+      const avatarVal = existing ? (existing.avatar || defaultAvatar) : defaultAvatar;
+
+      document.getElementById('modalCaseTitle').innerHTML = existing
+        ? `<i class="fas fa-user-pen" style="color:var(--imperial-gold);"></i> แก้ไขผู้บริหาร (${escapeHtml(existing.name)})`
+        : `<i class="fas fa-user-plus" style="color:var(--imperial-gold);"></i> เพิ่มผู้บริหารใน ${escapeHtml(gen.name)}`;
+
+      document.getElementById('modalCaseContent').innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label>ชื่อ-นามสกุล / ราชทินนาม:</label>
+            <input type="text" id="execMemNameInput" value="${escapeHtml(existing ? existing.name : '')}" placeholder="เช่น ท่านเจ้าพระยา..." style="width:100%;">
+          </div>
+          <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px;">
+            <div>
+              <label>ตำแหน่งในรุ่น:</label>
+              <input type="text" id="execMemRoleInput" value="${escapeHtml(existing ? existing.role : '')}" placeholder="เช่น อธิบดีกรมอาญา" style="width:100%;">
+            </div>
+            <div>
+              <label>ตราประทับจีน:</label>
+              <input type="text" id="execMemSealInput" value="${escapeHtml(existing ? (existing.seal || '官') : '官')}" maxlength="3" style="width:100%;">
+            </div>
+          </div>
+          <div>
+            <label>วาระ / สังกัดย่อย:</label>
+            <input type="text" id="execMemDeptInput" value="${escapeHtml(existing ? (existing.dept || '') : (gen.term || ''))}" placeholder="เช่น วาระ พ.ศ. 2569 • กองอำนวยการ" style="width:100%;">
+          </div>
+          <div>
+            <label>รูปภาพผู้บริหาร (วางลิงก์ URL หรืออัปโหลดไฟล์):</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input type="text" id="execMemAvatarInput" value="${escapeHtml(avatarVal)}" style="flex:1; min-width:200px;" oninput="const p=document.getElementById('execMemAvatarPreview'); if(p && this.value) p.src=this.value;">
+              <label class="action-btn-sm" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px; background:#fff8e6; border-color:var(--imperial-gold);">
+                <i class="fas fa-upload"></i> อัปโหลดรูป
+                <input type="file" accept="image/*" style="display:none;" onchange="handleExecutiveAvatarUpload(this)">
+              </label>
+            </div>
+            <div style="text-align:center; margin-top:8px;">
+              <img id="execMemAvatarPreview" src="${escapeHtml(avatarVal)}" style="width:82px; height:82px; border-radius:50%; object-fit:cover; border:2px solid var(--imperial-gold);">
+            </div>
+          </div>
+          <div>
+            <label>ประวัติย่อ / ผลงาน:</label>
+            <textarea id="execMemDescInput" rows="2" style="width:100%;" placeholder="รายละเอียดบทบาทหรือผลงานในรุ่นนี้...">${escapeHtml(existing ? (existing.desc || '') : '')}</textarea>
+          </div>
+          <div style="text-align:right; margin-top:8px;">
+            <button type="button" class="btn-gold" onclick="submitExecutiveMemberModal('${escapeHtml(gen.id)}', '${escapeHtml(existing ? existing.id : '')}')">
+              <i class="fas fa-save"></i> บันทึกข้อมูลผู้บริหาร
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function submitExecutiveMemberModal(genId, memberId) {
+      if (!hasPermission('editSiteContent')) return;
+      const cfg = getSiteConfig();
+      const gen = (cfg.executives || []).find(g => g.id === genId);
+      if (!gen) return;
+      if (!Array.isArray(gen.members)) gen.members = [];
+
+      const name = (document.getElementById('execMemNameInput')?.value || '').trim();
+      const role = (document.getElementById('execMemRoleInput')?.value || '').trim() || 'ผู้บริหารกรมอาญา';
+      const seal = (document.getElementById('execMemSealInput')?.value || '').trim() || '官';
+      const dept = (document.getElementById('execMemDeptInput')?.value || '').trim();
+      const avatar = (document.getElementById('execMemAvatarInput')?.value || '').trim() || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80';
+      const desc = (document.getElementById('execMemDescInput')?.value || '').trim();
+
+      if (!name) {
+        alert('กรุณากรอกชื่อผู้บริหาร');
+        return;
+      }
+
+      if (memberId) {
+        const m = gen.members.find(item => item.id === memberId);
+        if (!m) return;
+        m.name = name;
+        m.role = role;
+        m.seal = seal;
+        m.dept = dept;
+        m.avatar = avatar;
+        m.desc = desc;
+        logOfficerActivity('PERSONNEL', `แก้ไขผู้บริหาร (${gen.name}): ${name}`, role, memberId);
+      } else {
+        const newMem = { id: 'ex_' + Date.now(), name, role, seal, dept, avatar, desc };
+        gen.members.push(newMem);
+        logOfficerActivity('PERSONNEL', `เพิ่มผู้บริหารเข้า ${gen.name}: ${name}`, role, newMem.id);
+      }
+
+      if (!saveSiteConfig(cfg)) return;
+      closeModal();
+      renderAdminExecutivesList();
+      showToast('✓ บันทึกข้อมูลผู้บริหารในรุ่นเรียบร้อยแล้ว');
+    }
+
+    function moveExecutiveMember(genId, memberId, dir) {
+      if (!hasPermission('editSiteContent')) return;
+      const cfg = getSiteConfig();
+      const gen = (cfg.executives || []).find(g => g.id === genId);
+      if (!gen || !Array.isArray(gen.members)) return;
+      const idx = gen.members.findIndex(m => m.id === memberId);
+      const targetIdx = idx + dir;
+      if (idx === -1 || targetIdx < 0 || targetIdx >= gen.members.length) return;
+      const [item] = gen.members.splice(idx, 1);
+      gen.members.splice(targetIdx, 0, item);
+      saveSiteConfig(cfg);
+      renderAdminExecutivesList();
+      showToast('ย้ายลำดับผู้บริหารเรียบร้อย');
+    }
+
+    function deleteExecutiveMember(genId, memberId) {
+      if (!hasPermission('editSiteContent')) return;
+      const cfg = getSiteConfig();
+      const gen = (cfg.executives || []).find(g => g.id === genId);
+      if (!gen || !Array.isArray(gen.members)) return;
+      const removed = gen.members.find(m => m.id === memberId);
+      if (!confirm(`ต้องการลบ "${removed ? removed.name : memberId}" ออกจาก ${gen.name} ใช่หรือไม่?`)) return;
+      gen.members = gen.members.filter(m => m.id !== memberId);
+      saveSiteConfig(cfg);
+      logOfficerActivity('PERSONNEL', `ลบผู้บริหารจาก ${gen.name}: ${removed ? removed.name : memberId}`, '', memberId);
+      renderAdminExecutivesList();
+      showToast('ลบรายชื่อผู้บริหารเรียบร้อยแล้ว');
+    }
+
+    /* ========================================================
        8. DIVISIONS EDIT / ADD / DELETE
        ======================================================== */
     function renderAdminDivisionsEditList() {
@@ -5727,6 +6512,7 @@ window.__BAKED_INITIAL_CASES__ = null;
 
       renderAdminFormFieldsManager();
       renderAdminCategoriesList(cfg.categories || defaultSiteConfig.categories);
+      renderAdminCaseStatusesList();
     }
 
     function saveFormSettings() {
@@ -5762,15 +6548,285 @@ window.__BAKED_INITIAL_CASES__ = null;
     }
 
     /* ========================================================
-       10. CITIZEN REPORTING & OFFICER TABLES (6 สถานะ)
+       10. CITIZEN REPORTING & OFFICER TABLES (สถานะคดีแบบขยายเพิ่มได้)
        ======================================================== */
+    const STATUS_COLOR_THEMES = {
+      accepted: { label: 'เขียว (รับเรื่องแล้ว)', iconColor: 'var(--status-accepted)' },
+      pending: { label: 'เหลืองอำพัน (รอดำเนินการ)', iconColor: 'var(--status-pending)' },
+      investigating: { label: 'ม่วง (สืบสวน)', iconColor: 'var(--status-investigating)' },
+      warrant: { label: 'ส้มเข้ม (รอออกหมาย)', iconColor: 'var(--status-warrant)' },
+      trial: { label: 'ฟ้าคราม (รอพิจารณาคดี)', iconColor: 'var(--status-trial)' },
+      verdict: { label: 'เขียวมรกต (ตัดสินแล้ว)', iconColor: 'var(--status-verdict)' },
+      crimson: { label: 'แดงชาด (ยุติ/ยกฟ้อง/เร่งด่วน)', iconColor: '#991b1b' },
+      slate: { label: 'เทาเข้ม (พักคดี/ส่งต่อ)', iconColor: '#475569' }
+    };
+
+    function getCaseStatuses(cfgOverride) {
+      const cfg = cfgOverride || getSiteConfig();
+      const list = Array.isArray(cfg.caseStatuses) && cfg.caseStatuses.length > 0
+        ? cfg.caseStatuses
+        : defaultSiteConfig.caseStatuses;
+      return list;
+    }
+
+    function getCaseStatusMeta(statusLabel, cfgOverride) {
+      const list = getCaseStatuses(cfgOverride);
+      const found = list.find(s => s.label === statusLabel);
+      if (found) return found;
+      return { label: statusLabel, statLabel: statusLabel, color: 'pending', icon: 'fas fa-circle-dot' };
+    }
+
     function getCaseStatusBadgeClass(status) {
-      if (status === 'รับเรื่องแล้ว') return 'status-accepted';
-      if (status === 'อยู่ระหว่างสืบสวน') return 'status-investigating';
-      if (status === 'รอออกหมาย') return 'status-warrant';
-      if (status === 'รอพิจารณาคดี') return 'status-trial';
-      if (status === 'ตัดสินคดีแล้ว') return 'status-verdict';
-      return 'status-pending';
+      const meta = getCaseStatusMeta(status);
+      return 'status-' + (meta.color && STATUS_COLOR_THEMES[meta.color] ? meta.color : 'pending');
+    }
+
+    function getLegacyStatElementId(statusLabel) {
+      const map = {
+        'รับเรื่องแล้ว': 'stat-accepted',
+        'รอดำเนินการ': 'stat-pending',
+        'อยู่ระหว่างสืบสวน': 'stat-investigating',
+        'รอออกหมาย': 'stat-warrant',
+        'รอพิจารณาคดี': 'stat-trial',
+        'ตัดสินคดีแล้ว': 'stat-verdict'
+      };
+      return map[statusLabel] || '';
+    }
+
+    function renderHomeStats(cfgOverride) {
+      const grid = document.getElementById('homeStatsGrid');
+      if (!grid) return;
+      const cfg = cfgOverride || getSiteConfig();
+      const statuses = getCaseStatuses(cfg);
+      const cases = getCases();
+
+      let cardsHtml = `
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-scroll"></i></div>
+          <div class="stat-value" id="stat-total">${cases.length.toLocaleString()}</div>
+          <div class="stat-label">คดีทั้งหมดในสารบบ</div>
+        </div>
+      `;
+
+      statuses.forEach(s => {
+        const count = cases.filter(c => c.status === s.label).length;
+        const theme = STATUS_COLOR_THEMES[s.color] || STATUS_COLOR_THEMES.pending;
+        const legacyId = getLegacyStatElementId(s.label);
+        const idAttr = legacyId ? `id="${legacyId}"` : `data-stat-status="${escapeHtml(s.label)}"`;
+        cardsHtml += `
+          <div class="stat-card">
+            <div class="stat-icon" style="color: ${theme.iconColor};"><i class="${escapeHtml(s.icon || 'fas fa-circle-dot')}"></i></div>
+            <div class="stat-value" ${idAttr}>${count.toLocaleString()}</div>
+            <div class="stat-label">${escapeHtml(s.statLabel || s.label)}</div>
+          </div>
+        `;
+      });
+
+      grid.innerHTML = cardsHtml;
+    }
+
+    function renderOfficerStatusFilters(cfgOverride) {
+      const wrap = document.getElementById('officerStatusFilterGroup');
+      if (!wrap) return;
+      const statuses = getCaseStatuses(cfgOverride);
+      if (currentOfficerFilter !== 'all' && !statuses.some(s => s.label === currentOfficerFilter)) {
+        currentOfficerFilter = 'all';
+      }
+
+      let htmlBtns = `<button class="filter-btn ${currentOfficerFilter === 'all' ? 'active' : ''}" onclick="setOfficerFilter('all', this)">ทั้งหมด</button>`;
+      statuses.forEach(s => {
+        const isActive = currentOfficerFilter === s.label;
+        htmlBtns += `<button class="filter-btn ${isActive ? 'active' : ''}" onclick="setOfficerFilter('${escapeHtml(s.label)}', this)">${escapeHtml(s.statLabel || s.label)}</button>`;
+      });
+      wrap.innerHTML = htmlBtns;
+    }
+
+    function renderAdminCaseStatusesList() {
+      const box = document.getElementById('adminCaseStatusesList');
+      if (!box) return;
+      const statuses = getCaseStatuses();
+      box.innerHTML = '';
+
+      statuses.forEach((s, idx) => {
+        const row = document.createElement('div');
+        row.className = 'status-admin-row';
+        const colorClass = 'status-' + (s.color && STATUS_COLOR_THEMES[s.color] ? s.color : 'pending');
+        row.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="status-badge ${colorClass}"><i class="${escapeHtml(s.icon || 'fas fa-circle-dot')}"></i> ${escapeHtml(s.label)}</span>
+            ${s.isCore ? '<span style="font-size:0.75rem; color:#78716c;">(สถานะหลักเดิม)</span>' : '<span style="font-size:0.75rem; color:#15803d; font-weight:600;">(สถานะที่เพิ่มใหม่)</span>'}
+          </div>
+          <div style="display:flex; gap:5px; align-items:center;">
+            <button type="button" class="action-btn-sm" style="padding:3px 7px;" onclick="moveCaseStatus('${escapeHtml(s.id)}', -1)" ${idx === 0 ? 'disabled' : ''} title="เลื่อนขึ้น"><i class="fas fa-arrow-up"></i></button>
+            <button type="button" class="action-btn-sm" style="padding:3px 7px;" onclick="moveCaseStatus('${escapeHtml(s.id)}', 1)" ${idx === statuses.length - 1 ? 'disabled' : ''} title="เลื่อนลง"><i class="fas fa-arrow-down"></i></button>
+            <button type="button" class="action-btn-sm" style="padding:3px 9px;" onclick="openCaseStatusModal('${escapeHtml(s.id)}')"><i class="fas fa-edit"></i> แก้ไข</button>
+            <button type="button" class="action-btn-sm" style="padding:3px 8px; color:#991b1b; border-color:#fca5a5;" onclick="deleteCaseStatus('${escapeHtml(s.id)}')" title="ลบสถานะ"><i class="fas fa-trash"></i></button>
+          </div>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function openCaseStatusModal(statusId) {
+      if (currentUserRole !== 'admin' && !hasPermission('editFormConfig')) {
+        alert('⚠️ ท่านไม่มีสิทธิ์เพิ่มหรือแก้ไขสถานะคดี');
+        return;
+      }
+      const cfg = getSiteConfig();
+      const statuses = getCaseStatuses(cfg);
+      const existing = statusId ? statuses.find(s => s.id === statusId) : null;
+
+      const colorOpts = Object.entries(STATUS_COLOR_THEMES).map(([k, v]) =>
+        `<option value="${k}" ${(existing ? existing.color : 'crimson') === k ? 'selected' : ''}>${escapeHtml(v.label)}</option>`
+      ).join('');
+
+      const iconPresets = [
+        { val: 'fas fa-circle-dot', label: 'จุดวงกลม (ค่าเริ่มต้น)' },
+        { val: 'fas fa-check-circle', label: 'เครื่องหมายถูก (รับเรื่อง)' },
+        { val: 'fas fa-hourglass-half', label: 'นาฬิกาทราย (รอดำเนินการ)' },
+        { val: 'fas fa-magnifying-glass', label: 'แว่นขยาย (สืบสวน)' },
+        { val: 'fas fa-stamp', label: 'ตราประทับ (ออกหมาย)' },
+        { val: 'fas fa-gavel', label: 'ค้อนศาล (พิจารณา)' },
+        { val: 'fas fa-award', label: 'เหรียญ/คำตัดสิน (เสร็จสิ้น)' },
+        { val: 'fas fa-ban', label: 'ยกฟ้อง / ยุติเรื่อง (Ban)' },
+        { val: 'fas fa-box-archive', label: 'เก็บเข้าแฟ้มถาวร (Archive)' },
+        { val: 'fas fa-share-from-square', label: 'ส่งต่อหน่วยงานอื่น (Share)' },
+        { val: 'fas fa-triangle-exclamation', label: 'เร่งด่วนพิเศษ (Alert)' }
+      ];
+      const curIcon = existing ? (existing.icon || 'fas fa-circle-dot') : 'fas fa-scale-balanced';
+      const iconOpts = iconPresets.map(i =>
+        `<option value="${i.val}" ${curIcon === i.val ? 'selected' : ''}>${escapeHtml(i.label)}</option>`
+      ).join('');
+
+      document.getElementById('modalCaseTitle').innerHTML = existing
+        ? `<i class="fas fa-tags" style="color:var(--imperial-gold);"></i> แก้ไขสถานะคดี (${escapeHtml(existing.label)})`
+        : `<i class="fas fa-plus" style="color:var(--imperial-gold);"></i> เพิ่มสถานะคดีใหม่`;
+
+      document.getElementById('modalCaseContent').innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label>ชื่อสถานะคดี (เช่น ยุติการไต่สวน / ส่งฟ้องอัยการ / พักคดีชั่วคราว):</label>
+            <input type="text" id="caseStatusLabelInput" value="${escapeHtml(existing ? existing.label : '')}" placeholder="พิมพ์ชื่อสถานะคดีใหม่..." style="width:100%;">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label>สีป้ายสถานะ:</label>
+              <select id="caseStatusColorSelect" style="width:100%;">
+                ${colorOpts}
+              </select>
+            </div>
+            <div>
+              <label>ไอคอนประกอบ:</label>
+              <select id="caseStatusIconSelect" style="width:100%;">
+                ${iconOpts}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label>ชื่อย่อสำหรับปุ่มกรอง (เว้นว่างให้ใช้ชื่อเดียวกับด้านบน):</label>
+            <input type="text" id="caseStatusStatLabelInput" value="${escapeHtml(existing ? (existing.statLabel || existing.label) : '')}" placeholder="เช่น ยุติคดี" style="width:100%;">
+          </div>
+          <div style="text-align:right; margin-top:8px;">
+            <button type="button" class="btn-gold" onclick="submitCaseStatusModal('${escapeHtml(existing ? existing.id : '')}')">
+              <i class="fas fa-save"></i> ${existing ? 'บันทึกสถานะคดี' : 'เพิ่มสถานะคดี'}
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function submitCaseStatusModal(statusId) {
+      if (currentUserRole !== 'admin' && !hasPermission('editFormConfig')) return;
+      const label = (document.getElementById('caseStatusLabelInput')?.value || '').trim();
+      const color = document.getElementById('caseStatusColorSelect')?.value || 'pending';
+      const icon = document.getElementById('caseStatusIconSelect')?.value || 'fas fa-circle-dot';
+      const statLabel = (document.getElementById('caseStatusStatLabelInput')?.value || '').trim() || label;
+
+      if (!label) {
+        alert('กรุณากรอกชื่อสถานะคดี');
+        return;
+      }
+
+      const cfg = getSiteConfig();
+      const list = Array.isArray(cfg.caseStatuses) && cfg.caseStatuses.length > 0
+        ? [...cfg.caseStatuses]
+        : [...defaultSiteConfig.caseStatuses];
+
+      const duplicate = list.find(s => s.label === label && s.id !== statusId);
+      if (duplicate) {
+        alert('มีสถานะชื่อนี้อยู่แล้วในระบบครับ');
+        return;
+      }
+
+      if (statusId) {
+        const target = list.find(s => s.id === statusId);
+        if (!target) return;
+        target.label = label;
+        target.statLabel = statLabel;
+        target.color = color;
+        target.icon = icon;
+        logOfficerActivity('FORM_CONFIG', `แก้ไขสถานะคดี: ${label}`, `สี: ${color}`, statusId);
+      } else {
+        const newSt = {
+          id: 'st_' + Date.now(),
+          label,
+          statLabel,
+          color,
+          icon,
+          isCore: false
+        };
+        list.push(newSt);
+        logOfficerActivity('FORM_CONFIG', `เพิ่มสถานะคดีใหม่: ${label}`, `สี: ${color}`, newSt.id);
+      }
+
+      cfg.caseStatuses = list;
+      if (!saveSiteConfig(cfg)) return;
+      closeModal();
+      renderAdminCaseStatusesList();
+      renderOfficerTable();
+      renderRegistryTable();
+      updateStats();
+      showToast(`✓ บันทึกสถานะคดี "${label}" เรียบร้อยแล้ว`);
+    }
+
+    function moveCaseStatus(statusId, dir) {
+      if (currentUserRole !== 'admin' && !hasPermission('editFormConfig')) return;
+      const cfg = getSiteConfig();
+      const list = Array.isArray(cfg.caseStatuses) && cfg.caseStatuses.length > 0
+        ? [...cfg.caseStatuses]
+        : [...defaultSiteConfig.caseStatuses];
+      const idx = list.findIndex(s => s.id === statusId);
+      const targetIdx = idx + dir;
+      if (idx === -1 || targetIdx < 0 || targetIdx >= list.length) return;
+      const [item] = list.splice(idx, 1);
+      list.splice(targetIdx, 0, item);
+      cfg.caseStatuses = list;
+      saveSiteConfig(cfg);
+      renderAdminCaseStatusesList();
+      renderOfficerTable();
+      showToast('ย้ายลำดับสถานะคดีเรียบร้อย');
+    }
+
+    function deleteCaseStatus(statusId) {
+      if (currentUserRole !== 'admin' && !hasPermission('editFormConfig')) return;
+      const cfg = getSiteConfig();
+      const list = Array.isArray(cfg.caseStatuses) && cfg.caseStatuses.length > 0
+        ? [...cfg.caseStatuses]
+        : [...defaultSiteConfig.caseStatuses];
+      if (list.length <= 1) {
+        alert('⚠️ ต้องเหลือสถานะคดีอย่างน้อย 1 สถานะในระบบ');
+        return;
+      }
+      const target = list.find(s => s.id === statusId);
+      if (!target) return;
+      if (!confirm(`ต้องการลบสถานะ "${target.label}" ออกจากรายการตัวเลือกใช่หรือไม่? (คดีเดิมที่ใช้สถานะนี้จะยังคงอยู่ไม่ถูกลบ)`)) return;
+      cfg.caseStatuses = list.filter(s => s.id !== statusId);
+      saveSiteConfig(cfg);
+      logOfficerActivity('FORM_CONFIG', `ลบสถานะคดี: ${target.label}`, '', statusId);
+      renderAdminCaseStatusesList();
+      renderOfficerTable();
+      showToast(`ลบสถานะ "${target.label}" เรียบร้อยแล้ว`);
     }
 
     function renderRegistryTable(filteredList = null) {
@@ -5881,13 +6937,17 @@ window.__BAKED_INITIAL_CASES__ = null;
       displayCases.forEach(c => {
         const lastHist = c.history && c.history.length > 0 ? c.history[c.history.length - 1].note : '-';
 
-        const isAccepted = c.status === 'รับเรื่องแล้ว';
-        const isPending = c.status === 'รอดำเนินการ';
-        const isInvestigating = c.status === 'อยู่ระหว่างสืบสวน';
-        const isWarrant = c.status === 'รอออกหมาย';
-        const isTrial = c.status === 'รอพิจารณาคดี';
-        const isVerdict = c.status === 'ตัดสินคดีแล้ว';
         const disabledAttr = allowStatus ? '' : 'disabled';
+        const configuredStatuses = getCaseStatuses();
+        const statusTicksHtml = configuredStatuses.map(st => {
+          const isMatch = c.status === st.label;
+          const activeClass = isMatch ? ('active-tick-' + (st.color && STATUS_COLOR_THEMES[st.color] ? st.color : 'pending')) : '';
+          return `
+            <label class="status-tick-label ${activeClass}">
+              <input type="radio" name="status_tick_${escapeHtml(c.id)}" value="${escapeHtml(st.label)}" ${isMatch ? 'checked' : ''} ${disabledAttr} onchange="updateCaseStatus('${escapeHtml(c.id)}', '${escapeHtml(st.label)}')">
+              <span><i class="${escapeHtml(st.icon || 'fas fa-circle-dot')}"></i> ${escapeHtml(st.statLabel || st.label)}</span>
+            </label>`;
+        }).join('');
 
         const discordDisplay = c.discordContact || (c.discordUser ? (c.discordUser.global_name || c.discordUser.username) : '');
         const discordTag = discordDisplay
@@ -5907,37 +6967,9 @@ window.__BAKED_INITIAL_CASES__ = null;
             ${allowFull ? discordTag : ''}
           </td>
           <td>
-            <!-- ติ๊กเปลี่ยนสถานะคดี (6 สถานะ) -->
+            <!-- ติ๊กเปลี่ยนสถานะคดี (รองรับสถานะที่แอดมินเพิ่มได้) -->
             <div class="status-tick-group" style="${allowStatus ? '' : 'opacity:0.65; pointer-events:none;'}">
-              <label class="status-tick-label ${isAccepted ? 'active-tick-accepted' : ''}">
-                <input type="radio" name="status_tick_${escapeHtml(c.id)}" value="รับเรื่องแล้ว" ${isAccepted ? 'checked' : ''} ${disabledAttr} onchange="updateCaseStatus('${escapeHtml(c.id)}', 'รับเรื่องแล้ว')">
-                <span><i class="fas fa-check-circle"></i> รับเรื่องแล้ว</span>
-              </label>
-
-              <label class="status-tick-label ${isPending ? 'active-tick-pending' : ''}">
-                <input type="radio" name="status_tick_${escapeHtml(c.id)}" value="รอดำเนินการ" ${isPending ? 'checked' : ''} ${disabledAttr} onchange="updateCaseStatus('${escapeHtml(c.id)}', 'รอดำเนินการ')">
-                <span><i class="fas fa-hourglass-half"></i> รอดำเนินการ</span>
-              </label>
-
-              <label class="status-tick-label ${isInvestigating ? 'active-tick-investigating' : ''}">
-                <input type="radio" name="status_tick_${escapeHtml(c.id)}" value="อยู่ระหว่างสืบสวน" ${isInvestigating ? 'checked' : ''} ${disabledAttr} onchange="updateCaseStatus('${escapeHtml(c.id)}', 'อยู่ระหว่างสืบสวน')">
-                <span><i class="fas fa-magnifying-glass"></i> สืบสวน</span>
-              </label>
-
-              <label class="status-tick-label ${isWarrant ? 'active-tick-warrant' : ''}">
-                <input type="radio" name="status_tick_${escapeHtml(c.id)}" value="รอออกหมาย" ${isWarrant ? 'checked' : ''} ${disabledAttr} onchange="updateCaseStatus('${escapeHtml(c.id)}', 'รอออกหมาย')">
-                <span><i class="fas fa-stamp"></i> รอออกหมาย</span>
-              </label>
-
-              <label class="status-tick-label ${isTrial ? 'active-tick-trial' : ''}">
-                <input type="radio" name="status_tick_${escapeHtml(c.id)}" value="รอพิจารณาคดี" ${isTrial ? 'checked' : ''} ${disabledAttr} onchange="updateCaseStatus('${escapeHtml(c.id)}', 'รอพิจารณาคดี')">
-                <span><i class="fas fa-gavel"></i> รอพิจารณาคดี</span>
-              </label>
-
-              <label class="status-tick-label ${isVerdict ? 'active-tick-verdict' : ''}">
-                <input type="radio" name="status_tick_${escapeHtml(c.id)}" value="ตัดสินคดีแล้ว" ${isVerdict ? 'checked' : ''} ${disabledAttr} onchange="updateCaseStatus('${escapeHtml(c.id)}', 'ตัดสินคดีแล้ว')">
-                <span><i class="fas fa-award"></i> ตัดสินคดีแล้ว</span>
-              </label>
+              ${statusTicksHtml}
             </div>
           </td>
           <td style="font-size: 0.85rem; max-width: 200px; color: #555;">
@@ -6149,12 +7181,15 @@ window.__BAKED_INITIAL_CASES__ = null;
             ${allowChangeStatus ? `<div style="display:flex; gap: 8px; align-items:center;">
               <span><strong>สถานะ:</strong></span>
               <select id="modalStatusSelect" style="padding: 6px 10px;">
-                <option value="รับเรื่องแล้ว" ${c.status === 'รับเรื่องแล้ว' ? 'selected' : ''}>รับเรื่องแล้ว</option>
-                <option value="รอดำเนินการ" ${c.status === 'รอดำเนินการ' ? 'selected' : ''}>รอดำเนินการ</option>
-                <option value="อยู่ระหว่างสืบสวน" ${c.status === 'อยู่ระหว่างสืบสวน' ? 'selected' : ''}>อยู่ระหว่างสืบสวน</option>
-                <option value="รอออกหมาย" ${c.status === 'รอออกหมาย' ? 'selected' : ''}>รอออกหมาย</option>
-                <option value="รอพิจารณาคดี" ${c.status === 'รอพิจารณาคดี' ? 'selected' : ''}>รอพิจารณาคดี</option>
-                <option value="ตัดสินคดีแล้ว" ${c.status === 'ตัดสินคดีแล้ว' ? 'selected' : ''}>ตัดสินคดีแล้ว</option>
+                ${(() => {
+                  const list = getCaseStatuses();
+                  const hasCur = list.some(st => st.label === c.status);
+                  let opts = list.map(st => `<option value="${escapeHtml(st.label)}" ${c.status === st.label ? 'selected' : ''}>${escapeHtml(st.label)}</option>`).join('');
+                  if (!hasCur && c.status) {
+                    opts = `<option value="${escapeHtml(c.status)}" selected>${escapeHtml(c.status)} (เดิม)</option>` + opts;
+                  }
+                  return opts;
+                })()}
               </select>
             </div>` : '<span></span>'}
             <button class="btn-gold" style="padding: 8px 18px; font-size: 0.95rem;" onclick="submitOfficerNote('${escapeHtml(c.id)}')">
@@ -6735,22 +7770,7 @@ window.__BAKED_INITIAL_CASES__ = null;
     }
 
     function updateStats() {
-      const cases = getCases();
-      const total = cases.length;
-      const accepted = cases.filter(c => c.status === 'รับเรื่องแล้ว').length;
-      const pending = cases.filter(c => c.status === 'รอดำเนินการ').length;
-      const investigating = cases.filter(c => c.status === 'อยู่ระหว่างสืบสวน').length;
-      const warrant = cases.filter(c => c.status === 'รอออกหมาย').length;
-      const trial = cases.filter(c => c.status === 'รอพิจารณาคดี').length;
-      const verdict = cases.filter(c => c.status === 'ตัดสินคดีแล้ว').length;
-
-      if(document.getElementById('stat-total')) document.getElementById('stat-total').innerText = total.toLocaleString();
-      if(document.getElementById('stat-accepted')) document.getElementById('stat-accepted').innerText = accepted.toLocaleString();
-      if(document.getElementById('stat-pending')) document.getElementById('stat-pending').innerText = pending.toLocaleString();
-      if(document.getElementById('stat-investigating')) document.getElementById('stat-investigating').innerText = investigating.toLocaleString();
-      if(document.getElementById('stat-warrant')) document.getElementById('stat-warrant').innerText = warrant.toLocaleString();
-      if(document.getElementById('stat-trial')) document.getElementById('stat-trial').innerText = trial.toLocaleString();
-      if(document.getElementById('stat-verdict')) document.getElementById('stat-verdict').innerText = verdict.toLocaleString();
+      renderHomeStats();
     }
 
     function showToast(msg) {
