@@ -129,16 +129,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.7rem 1.2rem;
-      max-width: 1480px;
+      padding: 0.65rem 1rem;
+      max-width: 1580px;
       margin: 0 auto;
-      gap: 14px;
+      gap: 10px;
     }
 
     .brand-logo {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 9px;
       text-decoration: none;
       color: inherit;
       cursor: pointer;
@@ -146,8 +146,8 @@
     }
 
     .emblem-icon {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border: 2px solid var(--imperial-gold);
       border-radius: 50%;
       display: flex;
@@ -176,18 +176,18 @@
 
     .brand-text h1 {
       font-family: 'Maitree', serif;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       font-weight: 700;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       color: #fff8e7;
       line-height: 1.2;
       white-space: nowrap;
     }
 
     .brand-text p {
-      font-size: 0.72rem;
+      font-size: 0.67rem;
       color: var(--imperial-gold);
-      letter-spacing: 0.9px;
+      letter-spacing: 0.7px;
       font-family: 'Cinzel', serif;
       white-space: nowrap;
     }
@@ -204,9 +204,9 @@
       background: transparent;
       border: none;
       color: #ede2d3;
-      padding: 7px 10px;
+      padding: 6px 8px;
       font-family: 'Sarabun', sans-serif;
-      font-size: 0.89rem;
+      font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
       border-radius: 4px;
@@ -1081,18 +1081,83 @@
       border-radius: 8px;
       padding: 9px 12px;
     }
-    @media (max-width: 1320px) and (min-width: 1081px) {
-      .brand-text h1 { font-size: 1.08rem; }
+    @media (max-width: 1420px) and (min-width: 1121px) {
+      .brand-text h1 { font-size: 1.02rem; }
       .brand-text p { display: none; }
       .nav-btn {
-        padding: 6px 8px;
-        font-size: 0.84rem;
+        padding: 6px 6px;
+        font-size: 0.81rem;
         gap: 4px;
       }
       .nav-btn.officer-btn {
-        padding: 5px 11px;
+        padding: 5px 10px;
       }
     }
+
+    /* Leave, Responsible Case Worklogs, and Recruitment Systems */
+    .leave-badge-pending { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .leave-badge-approved { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .leave-badge-rejected { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .apply-status-pending { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .apply-status-interview { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .apply-status-accepted { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .apply-status-rejected { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .worklog-card {
+      background: #fffdf8;
+      border: 1px solid #e0cba6;
+      border-left: 4px solid var(--imperial-gold);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+    .copy-preview-box {
+      background: #1c1514;
+      color: #fef3c7;
+      border: 1.5px solid var(--imperial-gold);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .copy-preview-box textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: #120d0d;
+      color: #f7e7a9;
+      border: 1px solid #5c3a21;
+      border-radius: 6px;
+      padding: 8px;
+      font-family: monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .apply-open-banner {
+      background: linear-gradient(135deg, #f0fdf4 0%, #fffbeb 100%);
+      border: 1.5px solid #22c55e;
+      border-radius: 10px;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: #14532d;
+    }
+    .apply-closed-banner {
+      background: #fef2f2;
+      border: 2px solid #dc2626;
+      border-radius: 10px;
+      padding: 1.8rem 1.4rem;
+      text-align: center;
+      color: #991b1b;
+      margin-bottom: 1.5rem;
+    }
+    .audit-LEAVE { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
+    .audit-WORKLOG { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    .audit-RECRUITMENT { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
 
     .admin-auth-card {
       background: #fff;
@@ -1657,7 +1722,7 @@
     .audit-ACCESS_CODE { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
     .audit-SITE_CONFIG, .audit-DIVISION, .audit-FORM_CONFIG, .audit-PERSONNEL { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1120px) {
       .top-bar {
         padding: 0.7rem 1rem;
       }
@@ -1748,6 +1813,7 @@
         <button class="nav-btn" onclick="switchPage('personnel')"><i class="fas fa-user-shield"></i> บุคลากร</button>
         <button class="nav-btn" onclick="switchPage('executives')"><i class="fas fa-crown"></i> ทำเนียบบริหาร</button>
         <button class="nav-btn" onclick="switchPage('tasks')"><i class="fas fa-sitemap"></i> งานของกรม</button>
+        <button class="nav-btn" onclick="switchPage('apply')"><i class="fas fa-user-plus"></i> สมัครเข้ากรม</button>
         <button class="nav-btn" onclick="switchPage('report')"><i class="fas fa-feather-alt"></i> ยื่นเรื่องออนไลน์</button>
         <button class="nav-btn" onclick="switchPage('registry')"><i class="fas fa-search"></i> ทะเบียนคดี</button>
         <button class="nav-btn officer-btn" onclick="switchPage('officer')"><i class="fas fa-key"></i> ระบบเจ้าหน้าที่</button>
@@ -2031,6 +2097,97 @@
       </div>
     </section>
 
+    <!-- 4.5 ระบบสมัครเข้ากรมอาญา (แอดมินแก้ได้) -->
+    <section id="page-apply" class="page-section">
+      <div class="traditional-header">
+        <h2><span class="chinese-seal">募賢</span> <span id="applyHeaderTitleText">เปิดรับสมัครข้าราชการและเจ้าหน้าที่กรมอาญา</span></h2>
+        <div class="ornament-line">
+          <div class="line"></div>
+          <i class="fas fa-user-plus"></i>
+          <div class="line"></div>
+        </div>
+        <p id="applyHeaderSubtitleText">เปิดรับผู้มีอุดมการณ์และความซื่อสัตย์สุจริต เข้าร่วมปฏิบัติหน้าที่พิทักษ์ความยุติธรรมในศาลต้าหลี่ซื่อ</p>
+        <div style="margin-top:0.8rem;">
+          <button type="button" id="applyInlineEditBtn" class="btn-gold" style="display:none; padding:7px 16px; font-size:0.9rem;" onclick="switchPage('officer'); switchAdminTab('recruitment');">
+            <i class="fas fa-pen-to-square"></i> แก้ไขแบบฟอร์ม &amp; จัดการใบสมัคร
+          </button>
+        </div>
+      </div>
+
+      <div id="applyStatusBanner" class="apply-open-banner">
+        <div>
+          <strong style="font-size:1.02rem;"><i class="fas fa-door-open"></i> สถานะ: เปิดรับสมัครเจ้าหน้าที่เข้ากรมอาญา</strong>
+          <div style="font-size:0.86rem; color:#166534;">กรอกใบสมัครด้านล่างให้ครบถ้วน เพื่อรับเลขใบสมัครและรอการติดต่อนัดสัมภาษณ์</div>
+        </div>
+        <span style="background:#dcfce7; border:1px solid #86efac; color:#166534; padding:4px 12px; border-radius:999px; font-size:0.82rem; font-weight:700;">OPEN RECRUITMENT</span>
+      </div>
+
+      <div id="applyClosedBanner" class="apply-closed-banner" style="display:none;">
+        <div style="font-size:2rem; margin-bottom:8px;"><i class="fas fa-lock"></i></div>
+        <h3 style="font-family:'Maitree', serif; margin:0 0 6px;">ขณะนี้ปิดรับสมัครเข้ากรมชั่วคราว</h3>
+        <p id="applyClosedMessageText" style="margin:0; font-size:0.95rem;">โปรดติดตามประกาศเปิดรับสมัครรอบถัดไปทางหน้าประกาศของกรมอาญา</p>
+      </div>
+
+      <div class="oriental-card" id="applyRequirementsCard">
+        <h3 style="font-family:'Maitree', serif; color:var(--deep-red); margin-bottom:0.7rem;">
+          <i class="fas fa-scroll" style="color:var(--imperial-gold);"></i> คุณสมบัติและหลักเกณฑ์การรับสมัคร
+        </h3>
+        <ul id="applyRequirementsList" style="padding-left:1.3rem; line-height:1.75; margin:0;">
+          <!-- Injected by renderApplyConfig() -->
+        </ul>
+      </div>
+
+      <div class="form-container" id="applyFormContainer">
+        <div class="form-chinese-corner corner-tl"></div>
+        <div class="form-chinese-corner corner-tr"></div>
+        <div class="form-chinese-corner corner-bl"></div>
+        <div class="form-chinese-corner corner-br"></div>
+
+        <div id="applySuccessBanner" class="report-success-banner">
+          <div style="font-size: 1.1rem; font-weight: 700; color: #166534;">
+            <i class="fas fa-circle-check"></i> ส่งใบสมัครเข้ากรมอาญาสำเร็จแล้ว!
+          </div>
+          <div style="font-size: 0.9rem; color: #4b5563; margin-top: 4px;">เลขที่ใบสมัครของท่านสำหรับติดตามผลการคัดเลือกคือ:</div>
+          <div class="case-id-highlight" id="latestSubmittedAppId">-</div>
+          <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top: 0.6rem;">
+            <button type="button" class="action-btn-sm" onclick="copyLatestSubmittedAppId()" style="background:#fff; border-color:var(--imperial-gold);">
+              <i class="fas fa-copy"></i> คัดลอกเลขใบสมัคร
+            </button>
+            <button type="button" class="action-btn-sm" onclick="document.getElementById('applySuccessBanner').style.display='none'">
+              ปิดข้อความ
+            </button>
+          </div>
+        </div>
+
+        <form id="applyDepartmentForm" onsubmit="handleCitizenApplySubmit(event)">
+          <div class="form-grid" id="dynamicApplyFormGrid">
+            <!-- Rendered dynamically by renderApplyForm() -->
+          </div>
+
+          <div style="background: #faf4e8; border: 1px dashed var(--imperial-gold); padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; font-size: 0.88rem;">
+            <i class="fas fa-info-circle" style="color: var(--primary-crimson);"></i> <strong>หมายเหตุ:</strong> <span id="applyWarningText">ข้อมูลการสมัครของท่านจะถูกส่งให้คณะผู้บริหารพิจารณา และติดต่อกลับผ่าน Discord หรือช่องทางที่ระบุ</span>
+          </div>
+
+          <div style="text-align: center;">
+            <button type="submit" class="btn-gold" style="font-size: 1.1rem; padding: 12px 36px;" id="applySubmitBtn">
+              <i class="fas fa-paper-plane"></i> ส่งใบสมัครเข้ากรมอาญา
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- รายการใบสมัครของฉันที่ยื่นจากเบราว์เซอร์นี้ -->
+      <div id="applyMyApplicationsPanel" class="my-cases-panel" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-family:'Maitree', serif; color:var(--deep-red); margin:0; font-size:1.15rem;">
+            <i class="fas fa-id-badge" style="color:var(--imperial-gold);"></i> ใบสมัครเข้ากรมของท่าน (ติดตามผล)
+          </h3>
+          <span style="font-size:0.82rem; color:#665;">สถานะจะอัปเดตอัตโนมัติเมื่อผู้บริหารตรวจใบสมัครของท่านแล้ว</span>
+        </div>
+        <div id="applyMyApplicationsList" class="my-cases-grid"></div>
+      </div>
+    </section>
+
     <!-- 5. ระบบรับเรื่อง — แบบยื่นเรื่องออนไลน์ -->
     <section id="page-report" class="page-section">
       <div class="traditional-header">
@@ -2221,6 +2378,15 @@
         <div class="admin-subnav">
           <button class="admin-subnav-btn active" id="btnSubnavCases" onclick="switchAdminTab('cases')">
             <i class="fas fa-gavel"></i> สารบบจัดการคดีความ (ติ๊กสถานะคดี)
+          </button>
+          <button class="admin-subnav-btn" id="btnSubnavMyWork" onclick="switchAdminTab('mywork')">
+            <i class="fas fa-clipboard-check"></i> ลงคดีที่รับผิดชอบ &amp; Copy
+          </button>
+          <button class="admin-subnav-btn" id="btnSubnavLeave" onclick="switchAdminTab('leave')">
+            <i class="fas fa-calendar-minus"></i> ระบบแจ้งลาเจ้าหน้าที่
+          </button>
+          <button class="admin-subnav-btn" id="btnSubnavRecruitment" onclick="switchAdminTab('recruitment')">
+            <i class="fas fa-user-plus"></i> สมัครเข้ากรม &amp; แก้ไขฟอร์ม
           </button>
           <button class="admin-subnav-btn" id="btnSubnavCustomizer" onclick="switchAdminTab('customizer')">
             <i class="fas fa-image"></i> แก้ไขรูปภาพ & ข้อความหน้าเว็บ & สถานที่ทำการ
@@ -2698,6 +2864,9 @@
                 <option value="ANNOUNCEMENT">จัดการประกาศ & คำสั่งอาญา</option>
                 <option value="ACCESS_CODE">จัดการรหัสผ่าน & สิทธิ์</option>
                 <option value="CONFIG">แก้ไขเว็บ กองงาน บุคลากร ฟอร์ม</option>
+                <option value="LEAVE">ระบบแจ้งลาเจ้าหน้าที่</option>
+                <option value="WORKLOG">ลงคดีที่รับผิดชอบ</option>
+                <option value="RECRUITMENT">สมัครเข้ากรม</option>
               </select>
             </div>
 
@@ -2715,6 +2884,171 @@
                   <!-- Dynamic audit log rows -->
                 </tbody>
               </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB WORK: ระบบลงคดีที่รับผิดชอบ & Copy -->
+        <div id="adminTabMyWork" style="display: none;">
+          <div class="customizer-box" style="margin-bottom:1.2rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+              <div>
+                <h4 style="margin-bottom:4px; border:none; padding:0;"><i class="fas fa-clipboard-check"></i> ลงบันทึกคดีที่ทำ &amp; หน้าที่ที่รับผิดชอบ (พร้อม Copy ส่งงาน)</h4>
+                <p style="font-size:0.88rem; color:#665; margin:0;">บันทึกได้ว่าท่านทำคดีไหนบ้าง บทบาทหน้าที่อะไร หรือคัดลอกสรุปส่งลง Discord/รายงานประจำวันได้ทันทีในคลิกเดียว</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-gold" onclick="openWorkLogModal()">
+                  <i class="fas fa-plus"></i> ลงคดีที่รับผิดชอบ
+                </button>
+                <button type="button" class="action-btn-sm" style="background:#f0fdf4; border-color:#86efac; color:#166534; font-weight:700;" onclick="copyAllWorkLogsSummary()">
+                  <i class="fas fa-copy"></i> Copy สรุปทั้งหมด
+                </button>
+              </div>
+            </div>
+
+            <div class="audit-stats-grid" id="workLogStatsGrid"></div>
+
+            <div class="audit-filter-row">
+              <input type="text" id="workLogSearchInput" placeholder="ค้นหา: เลขคดี, หัวข้อ, ชื่อผู้ทำคดี, หน้าที่..." oninput="renderAdminMyWorkPanel()" style="flex:1; min-width:200px;">
+              <select id="workLogOfficerFilter" onchange="renderAdminMyWorkPanel()">
+                <option value="all">ผู้รับผิดชอบทั้งหมด</option>
+                <option value="MINE">เฉพาะที่ฉันลงไว้</option>
+              </select>
+            </div>
+
+            <div id="workLogCopyPreviewWrap" class="copy-preview-box" style="display:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
+                <span style="font-size:0.84rem; font-weight:700;"><i class="fas fa-copy"></i> ข้อความที่คัดลอกแล้ว (นำไปวาง Discord / LINE ได้ทันที):</span>
+                <button type="button" class="action-btn-sm" onclick="document.getElementById('workLogCopyPreviewWrap').style.display='none'" style="padding:2px 8px; font-size:0.75rem;">ซ่อน</button>
+              </div>
+              <textarea id="workLogCopyPreviewTextarea" rows="5" readonly></textarea>
+            </div>
+
+            <div id="adminWorkLogsList" style="display:flex; flex-direction:column; gap:10px; margin-top:1rem;"></div>
+          </div>
+
+          <div class="customizer-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.8rem;">
+              <h4 style="margin:0; border:none; padding:0;"><i class="fas fa-folder-open"></i> คดีในสารบบที่ระบุชื่อผู้รับผิดชอบไว้</h4>
+              <button type="button" class="action-btn-sm" onclick="copyClaimedCasesSummary()" style="background:#fff8e6; border-color:var(--imperial-gold);">
+                <i class="fas fa-copy"></i> Copy รายการคดีในสารบบ
+              </button>
+            </div>
+            <div id="claimedCasesSummaryList" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap:10px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB LEAVE: ระบบแจ้งลาเจ้าหน้าที่ -->
+        <div id="adminTabLeave" style="display: none;">
+          <div class="customizer-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+              <div>
+                <h4 style="margin-bottom:4px; border:none; padding:0;"><i class="fas fa-calendar-minus"></i> ระบบแจ้งลาปฏิบัติราชการของเจ้าหน้าที่</h4>
+                <p style="font-size:0.88rem; color:#665; margin:0;">เจ้าหน้าที่สามารถยื่นใบลา กำหนดวันลาและผู้รับช่วงต่อคดีได้ ส่วนแอดมิน/ผู้มีสิทธิ์สามารถอนุมัติหรือไม่อนุมัติได้</p>
+              </div>
+              <button type="button" class="btn-gold" onclick="openLeaveRequestModal()">
+                <i class="fas fa-plus"></i> ยื่นใบลาใหม่
+              </button>
+            </div>
+
+            <div class="audit-stats-grid" id="leaveStatsGrid"></div>
+
+            <div class="audit-filter-row">
+              <input type="text" id="leaveSearchInput" placeholder="ค้นหาชื่อเจ้าหน้าที่, เหตุผล, กองงาน..." oninput="renderOfficerLeaveList()" style="flex:1; min-width:200px;">
+              <select id="leaveStatusFilter" onchange="renderOfficerLeaveList()">
+                <option value="all">สถานะใบลาทั้งหมด</option>
+                <option value="รออนุมัติ">รออนุมัติ</option>
+                <option value="อนุมัติแล้ว">อนุมัติแล้ว</option>
+                <option value="ไม่อนุมัติ">ไม่อนุมัติ</option>
+                <option value="ACTIVE_TODAY">กำลังลาอยู่ในช่วงวันนี้</option>
+              </select>
+            </div>
+
+            <div id="officerLeaveList" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB RECRUITMENT: ระบบสมัครเข้ากรม (ตรวจใบสมัคร + แก้ไขฟอร์มสมัครได้ทั้งหมด) -->
+        <div id="adminTabRecruitment" style="display: none;">
+          <div class="customizer-box" style="margin-bottom:1.2rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+              <div>
+                <h4 style="margin-bottom:4px; border:none; padding:0;"><i class="fas fa-inbox"></i> รายการใบสมัครเข้ากรมอาญา</h4>
+                <p style="font-size:0.88rem; color:#665; margin:0;">ตรวจสอบข้อมูลผู้สมัคร อัปเดตสถานะนัดสัมภาษณ์/ผ่านการคัดเลือก และใส่หมายเหตุตอบกลับผู้สมัคร</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <select id="adminAppStatusFilter" onchange="renderAdminApplicationsList()" style="padding:7px 10px; border:1px solid #d4b98c; border-radius:6px;">
+                  <option value="all">สถานะทั้งหมด</option>
+                  <option value="รอพิจารณา">รอพิจารณา</option>
+                  <option value="นัดสัมภาษณ์">นัดสัมภาษณ์</option>
+                  <option value="ผ่านการคัดเลือก">ผ่านการคัดเลือก</option>
+                  <option value="ไม่ผ่านการคัดเลือก">ไม่ผ่านการคัดเลือก</option>
+                </select>
+                <button type="button" class="action-btn-sm" onclick="renderAdminApplicationsList()"><i class="fas fa-rotate"></i> รีเฟรช</button>
+              </div>
+            </div>
+            <div id="adminApplicationsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <div class="customizer-box">
+            <h4><i class="fas fa-sliders"></i> แก้ไขหน้า &amp; แบบฟอร์มรับสมัครเข้ากรม (แก้ได้ทั้งหมด)</h4>
+            <div class="customizer-grid">
+              <div>
+                <label>สถานะการเปิดรับสมัคร:</label>
+                <select id="custApplyOpen">
+                  <option value="yes">เปิดรับสมัครอยู่ (OPEN)</option>
+                  <option value="no">ปิดรับสมัครชั่วคราว (CLOSED)</option>
+                </select>
+              </div>
+              <div>
+                <label>ข้อความปุ่มส่งใบสมัคร:</label>
+                <input type="text" id="custApplySubmitBtn">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label>หัวเรื่องหลักหน้าสมัครเข้ากรม:</label>
+                <input type="text" id="custApplyTitle">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label>คำอธิบายใต้หัวเรื่อง:</label>
+                <input type="text" id="custApplySubtitle">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label>คุณสมบัติผู้สมัคร (ขึ้นบรรทัดใหม่ละ 1 ข้อ):</label>
+                <textarea id="custApplyRequirements" rows="4"></textarea>
+              </div>
+              <div>
+                <label>ข้อความเตือน/หมายเหตุด้านล่างฟอร์ม:</label>
+                <input type="text" id="custApplyWarning">
+              </div>
+              <div>
+                <label>ข้อความเมื่อปิดรับสมัคร:</label>
+                <input type="text" id="custApplyClosedMsg">
+              </div>
+            </div>
+
+            <div style="margin-top:1.5rem; border-top:1px solid #ebd9bf; padding-top:1.2rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <label style="font-size:1.02rem; font-weight:700; color:var(--deep-red); margin:0;"><i class="fas fa-briefcase"></i> ตำแหน่ง / กองงานที่เปิดรับสมัคร:</label>
+                <button type="button" class="action-btn-sm" onclick="addApplyPositionRow()"><i class="fas fa-plus"></i> เพิ่มตำแหน่งใหม่</button>
+              </div>
+              <div id="adminApplyPositionsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+
+            <div style="margin-top:1.5rem; border-top:1px solid #ebd9bf; padding-top:1.2rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <div>
+                  <label style="font-size:1.02rem; font-weight:700; color:var(--deep-red); margin:0; display:block;"><i class="fas fa-list"></i> ช่องกรอกในใบสมัครเข้ากรม (เพิ่ม / แก้ไข / ลบ / เรียงลำดับ):</label>
+                  <span style="font-size:0.84rem; color:#665;">แก้ไขชื่อช่อง, ตัวอย่างข้อความ, ความกว้าง และการบังคับกรอกได้ทุกช่อง</span>
+                </div>
+                <button type="button" class="action-btn-sm" onclick="addNewApplyFieldModal()"><i class="fas fa-plus-circle"></i> เพิ่มช่องกรอกใหม่</button>
+              </div>
+              <div id="adminApplyFieldsManagerList" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+
+            <div style="text-align:center; margin-top:1.8rem;">
+              <button type="button" class="btn-gold" style="font-size:1.1rem; padding:12px 36px;" onclick="saveApplyConfigSettings()">
+                <i class="fas fa-save"></i> บันทึกการตั้งค่าระบบสมัครเข้ากรมทั้งหมด
+              </button>
             </div>
           </div>
         </div>
@@ -2996,6 +3330,14 @@ window.__BAKED_INITIAL_CASES__ = null;
         ? normalizeRemoteArray(raw.caseStatuses, defaultSiteConfig.caseStatuses)
         : defaultSiteConfig.caseStatuses;
       merged.caseStatuses = rawStatuses.length > 0 ? rawStatuses : defaultSiteConfig.caseStatuses;
+      const rawApplyPos = (raw && raw.applyPositions !== undefined)
+        ? normalizeRemoteArray(raw.applyPositions, defaultSiteConfig.applyPositions)
+        : defaultSiteConfig.applyPositions;
+      merged.applyPositions = rawApplyPos.length > 0 ? rawApplyPos : defaultSiteConfig.applyPositions;
+      const rawApplyFields = (raw && raw.applyFields !== undefined)
+        ? normalizeRemoteArray(raw.applyFields, defaultSiteConfig.applyFields)
+        : defaultSiteConfig.applyFields;
+      merged.applyFields = rawApplyFields.length > 0 ? rawApplyFields : defaultSiteConfig.applyFields;
       return merged;
     }
 
@@ -3035,6 +3377,25 @@ window.__BAKED_INITIAL_CASES__ = null;
         if (localStorage.getItem(AUDIT_LOGS_KEY) === nextJson) return;
         try { localStorage.setItem(AUDIT_LOGS_KEY, nextJson); } catch (e) {}
         if (typeof renderAdminAuditLogs === 'function') renderAdminAuditLogs();
+      } else if (key === 'leaveRequests') {
+        const normalized = normalizeRemoteArray(data, []);
+        const nextJson = JSON.stringify(normalized);
+        if (localStorage.getItem('dalisi_leave_requests') === nextJson) return;
+        try { localStorage.setItem('dalisi_leave_requests', nextJson); } catch (e) {}
+        if (typeof renderOfficerLeaveList === 'function') renderOfficerLeaveList();
+      } else if (key === 'caseWorkLogs') {
+        const normalized = normalizeRemoteArray(data, []);
+        const nextJson = JSON.stringify(normalized);
+        if (localStorage.getItem('dalisi_case_worklogs') === nextJson) return;
+        try { localStorage.setItem('dalisi_case_worklogs', nextJson); } catch (e) {}
+        if (typeof renderAdminMyWorkPanel === 'function') renderAdminMyWorkPanel();
+      } else if (key === 'applications') {
+        const normalized = normalizeRemoteArray(data, []);
+        const nextJson = JSON.stringify(normalized);
+        if (localStorage.getItem('dalisi_applications') === nextJson) return;
+        try { localStorage.setItem('dalisi_applications', nextJson); } catch (e) {}
+        if (typeof renderMyApplicationsPanel === 'function') renderMyApplicationsPanel();
+        if (typeof renderAdminApplicationsList === 'function') renderAdminApplicationsList();
       }
     }
 
@@ -3452,6 +3813,28 @@ window.__BAKED_INITIAL_CASES__ = null;
         { id: "st_warrant", label: "รอออกหมาย", statLabel: "รอออกหมาย", color: "warrant", icon: "fas fa-stamp", isCore: true },
         { id: "st_trial", label: "รอพิจารณาคดี", statLabel: "รอพิจารณาคดี", color: "trial", icon: "fas fa-gavel", isCore: true },
         { id: "st_verdict", label: "ตัดสินคดีแล้ว", statLabel: "ตัดสินคดีแล้ว", color: "verdict", icon: "fas fa-award", isCore: true }
+      ],
+      applyOpen: true,
+      applyHeaderTitle: "เปิดรับสมัครข้าราชการและเจ้าหน้าที่กรมอาญา",
+      applyHeaderSubtitle: "เปิดรับผู้มีอุดมการณ์และความซื่อสัตย์สุจริต เข้าร่วมปฏิบัติหน้าที่พิทักษ์ความยุติธรรมในศาลต้าหลี่ซื่อ",
+      applySubmitBtn: "ส่งใบสมัครเข้ากรมอาญา",
+      applyClosedMessage: "ขณะนี้ปิดรับสมัครเข้ากรมชั่วคราว โปรดติดตามประกาศเปิดรับสมัครรอบถัดไป",
+      applyWarningText: "ข้อมูลการสมัครของท่านจะถูกส่งให้คณะผู้บริหารพิจารณา และติดต่อกลับผ่าน Discord หรือช่องทางที่ระบุ",
+      applyRequirements: "มีความซื่อสัตย์สุจริต ไม่มีประวัติทุจริตหรือประพฤติมิชอบร้ายแรง\nสามารถปฏิบัติหน้าที่และประสานงานร่วมกับเจ้าหน้าที่กรมอาญาได้สม่ำเสมอ\nพร้อมเรียนรู้ระเบียบวิธีพิจารณาคดีอาญาและการบันทึกสารบบคดี\nมีช่องทาง Discord ที่สามารถติดต่อและนัดสัมภาษณ์ได้จริง",
+      applyPositions: [
+        "พนักงานสอบสวน / กองปราบปรามและสืบสวน",
+        "เจ้าหน้าที่รับเรื่องราวร้องทุกข์",
+        "นายทะเบียนสารบบคดีอาญา",
+        "เจ้าหน้าที่กองนิติวิทยาและพิสูจน์หลักฐาน",
+        "ผู้ช่วยตุลาการ / เสมียนศาล"
+      ],
+      applyFields: [
+        { id: "applyName", label: "ชื่อ-นามสกุล / ชื่อตัวละคร", type: "text", placeholder: "เช่น นายยุติธรรม เที่ยงตรง", width: "half", required: true, icon: "fas fa-user" },
+        { id: "applyDiscord", label: "ชื่อ Discord สำหรับนัดสัมภาษณ์", type: "text", placeholder: "เช่น username หรือ name#1234", width: "half", required: true, icon: "fab fa-discord" },
+        { id: "applyAge", label: "อายุ / ช่วงเวลาที่สะดวกปฏิบัติหน้าที่", type: "text", placeholder: "เช่น 22 ปี / ช่วงเย็น 18:00 - 24:00 น.", width: "half", required: true, icon: "fas fa-clock" },
+        { id: "applyPosition", label: "ตำแหน่ง / กองงานที่ต้องการสมัคร", type: "select", placeholder: "", width: "half", required: true, icon: "fas fa-briefcase" },
+        { id: "applyExperience", label: "ประวัติและประสบการณ์การทำงานที่ผ่านมา", type: "textarea", placeholder: "ระบุประสบการณ์หรือความสามารถที่เกี่ยวข้อง...", width: "full", required: true, icon: "fas fa-file-lines" },
+        { id: "applyReason", label: "เหตุผลและความตั้งใจในการเข้ากรมอาญา", type: "textarea", placeholder: "บอกเล่าความตั้งใจในการเข้าร่วมปฏิบัติงาน...", width: "full", required: true, icon: "fas fa-pen-fancy" }
       ]
     };
 
@@ -3472,6 +3855,12 @@ window.__BAKED_INITIAL_CASES__ = null;
           }
           if (!Array.isArray(merged.caseStatuses) || merged.caseStatuses.length === 0) {
             merged.caseStatuses = defaultSiteConfig.caseStatuses;
+          }
+          if (!Array.isArray(merged.applyPositions) || merged.applyPositions.length === 0) {
+            merged.applyPositions = defaultSiteConfig.applyPositions;
+          }
+          if (!Array.isArray(merged.applyFields) || merged.applyFields.length === 0) {
+            merged.applyFields = defaultSiteConfig.applyFields;
           }
           return merged;
         } catch(e) {
@@ -3655,6 +4044,7 @@ window.__BAKED_INITIAL_CASES__ = null;
       renderAllAnnouncements(cfg);
       renderHomeStats(cfg);
       renderOfficerStatusFilters(cfg);
+      renderApplyConfig(cfg);
     }
 
     function populateCrimeCategories(catList) {
@@ -3805,7 +4195,9 @@ window.__BAKED_INITIAL_CASES__ = null;
       { key: 'editFormConfig', label: 'แก้ไขแบบฟอร์มแจ้งความ & หมวดหมู่คดี', desc: 'ปรับแต่งช่องกรอกแจ้งความออนไลน์และหมวดหมู่ความผิด', icon: 'fas fa-file-pen' },
       { key: 'editAnnouncements', label: 'จัดการประกาศต่างๆ & คำสั่งอาญา', desc: 'สร้าง แก้ไข ปักหมุด ซ่อน ลบประกาศต่างๆ และแก้ไขประกาศคำสั่งการกรมอาญา', icon: 'fas fa-bullhorn' },
       { key: 'manageCodes', label: 'สร้าง/แก้ไขรหัสผ่านและกำหนดสิทธิ์ (รหัสประกาศ/เจ้าหน้าที่)', desc: 'สร้างรหัสประกาศ รหัสเจ้าหน้าที่ และแก้ไขสิทธิ์ของรหัสอื่นๆ ในระบบได้', icon: 'fas fa-user-lock' },
-      { key: 'viewAuditLogs', label: 'ดูประวัติใช้งานเจ้าหน้าที่ (Audit Log)', desc: 'ตรวจสอบประวัติว่าใครล็อกอินด้วยรหัสไหนและทำรายการอะไรบ้าง', icon: 'fas fa-clock-rotate-left' }
+      { key: 'viewAuditLogs', label: 'ดูประวัติใช้งานเจ้าหน้าที่ (Audit Log)', desc: 'ตรวจสอบประวัติว่าใครล็อกอินด้วยรหัสไหนและทำรายการอะไรบ้าง', icon: 'fas fa-clock-rotate-left' },
+      { key: 'manageLeave', label: 'อนุมัติ / จัดการใบลาเจ้าหน้าที่', desc: 'อนุมัติ ไม่อนุมัติ และลบรายการแจ้งลาของเจ้าหน้าที่', icon: 'fas fa-calendar-check' },
+      { key: 'manageRecruitment', label: 'จัดการระบบสมัครเข้ากรม & แก้ไขฟอร์มสมัคร', desc: 'ตรวจใบสมัครเข้ากรม นัดสัมภาษณ์ ตัดสินผล และแก้แบบฟอร์มรับสมัคร', icon: 'fas fa-user-plus' }
     ];
 
     const ACCESS_CODE_PRESETS = {
@@ -3831,7 +4223,7 @@ window.__BAKED_INITIAL_CASES__ = null;
       },
       subadmin: {
         label: 'ผู้ช่วยผู้ดูแลระบบ (สร้างรหัส & จัดการทั้งหมด)',
-        permissions: { viewFullCases: true, changeCaseStatus: true, editCaseDetails: true, editVerdict: true, deleteCases: true, editSiteContent: true, editDivisions: true, editFormConfig: true, editAnnouncements: true, manageCodes: true, viewAuditLogs: true }
+        permissions: { viewFullCases: true, changeCaseStatus: true, editCaseDetails: true, editVerdict: true, deleteCases: true, editSiteContent: true, editDivisions: true, editFormConfig: true, editAnnouncements: true, manageCodes: true, viewAuditLogs: true, manageLeave: true, manageRecruitment: true }
       }
     };
 
@@ -3962,7 +4354,10 @@ window.__BAKED_INITIAL_CASES__ = null;
         SITE_CONFIG: { label: 'แก้ไขหน้าเว็บ', icon: 'fas fa-image' },
         DIVISION: { label: 'แก้ไขกองงาน', icon: 'fas fa-sitemap' },
         FORM_CONFIG: { label: 'แก้ไขแบบฟอร์ม', icon: 'fas fa-file-pen' },
-        PERSONNEL: { label: 'แก้ไขบุคลากร', icon: 'fas fa-users-gear' }
+        PERSONNEL: { label: 'แก้ไขบุคลากร', icon: 'fas fa-users-gear' },
+        LEAVE: { label: 'ระบบแจ้งลา', icon: 'fas fa-calendar-minus' },
+        WORKLOG: { label: 'คดีที่รับผิดชอบ', icon: 'fas fa-clipboard-check' },
+        RECRUITMENT: { label: 'สมัครเข้ากรม', icon: 'fas fa-user-plus' }
       };
       return map[actionType] || { label: actionType || 'กิจกรรม', icon: 'fas fa-circle-info' };
     }
@@ -4250,10 +4645,16 @@ window.__BAKED_INITIAL_CASES__ = null;
       const cfg = getSiteConfig();
       const cases = getCases();
       const logs = getAuditLogs();
+      const leaves = getLeaveRequests();
+      const workLogs = getCaseWorkLogs();
+      const apps = getApplications();
       const results = await Promise.all([
         upsertSupabaseKey('siteConfig', cfg, true),
         upsertSupabaseKey('cases', cases, false),
-        upsertSupabaseKey('auditLogs', logs, false)
+        upsertSupabaseKey('auditLogs', logs, false),
+        upsertSupabaseKey('leaveRequests', leaves, false),
+        upsertSupabaseKey('caseWorkLogs', workLogs, false),
+        upsertSupabaseKey('applications', apps, false)
       ]);
       if (results.every(Boolean)) {
         showToast('☁️ ส่งข้อมูลหน้าเว็บ ประกาศ รหัสผ่าน และคดีทั้งหมดขึ้น Supabase Cloud เรียบร้อยแล้ว!');
@@ -4408,6 +4809,7 @@ window.__BAKED_INITIAL_CASES__ = null;
       if (pageKey === 'home') renderHomeStats();
       if (pageKey === 'home' || pageKey === 'announcements') renderAllAnnouncements();
       if (pageKey === 'executives') renderExecutives();
+      if (pageKey === 'apply') { renderApplyConfig(); renderMyApplicationsPanel(); }
       if (pageKey === 'report' || pageKey === 'registry') renderMySubmittedCases();
       if (pageKey === 'registry') renderRegistryTable();
       if (pageKey === 'officer') checkAdminLoginState();
@@ -4424,6 +4826,9 @@ window.__BAKED_INITIAL_CASES__ = null;
 
     function switchAdminTab(tabKey) {
       const btnCases = document.getElementById('btnSubnavCases');
+      const btnMyWork = document.getElementById('btnSubnavMyWork');
+      const btnLeave = document.getElementById('btnSubnavLeave');
+      const btnRecruit = document.getElementById('btnSubnavRecruitment');
       const btnCust = document.getElementById('btnSubnavCustomizer');
       const btnExec = document.getElementById('btnSubnavExecutives');
       const btnDiv = document.getElementById('btnSubnavDivisions');
@@ -4434,6 +4839,9 @@ window.__BAKED_INITIAL_CASES__ = null;
       const btnPublish = document.getElementById('btnSubnavPublishSync');
 
       const tabCases = document.getElementById('adminTabCases');
+      const tabMyWork = document.getElementById('adminTabMyWork');
+      const tabLeave = document.getElementById('adminTabLeave');
+      const tabRecruit = document.getElementById('adminTabRecruitment');
       const tabCust = document.getElementById('adminTabCustomizer');
       const tabExec = document.getElementById('adminTabExecutives');
       const tabDiv = document.getElementById('adminTabDivisions');
@@ -4445,6 +4853,9 @@ window.__BAKED_INITIAL_CASES__ = null;
 
       // Enforce permission per tab
       if (tabKey === 'cases' && !canAccessCasesTab()) return;
+      if (tabKey === 'mywork' && !isAdminLoggedIn) return;
+      if (tabKey === 'leave' && !isAdminLoggedIn) return;
+      if (tabKey === 'recruitment' && !hasPermission('manageRecruitment')) return;
       if (tabKey === 'customizer' && !hasPermission('editSiteContent')) return;
       if (tabKey === 'executives' && !hasPermission('editSiteContent')) return;
       if (tabKey === 'divisions' && !hasPermission('editDivisions')) return;
@@ -4454,13 +4865,26 @@ window.__BAKED_INITIAL_CASES__ = null;
       if (tabKey === 'auditlogs' && !hasPermission('viewAuditLogs')) return;
       if (tabKey === 'publishsync' && currentUserRole !== 'admin') return;
 
-      [btnCases, btnCust, btnExec, btnDiv, btnForm, btnAnn, btnCodes, btnAudit, btnPublish].forEach(b => { if (b) b.classList.remove('active'); });
-      [tabCases, tabCust, tabExec, tabDiv, tabForm, tabAnn, tabCodes, tabAudit, tabPublish].forEach(t => { if (t) t.style.display = 'none'; });
+      [btnCases, btnMyWork, btnLeave, btnRecruit, btnCust, btnExec, btnDiv, btnForm, btnAnn, btnCodes, btnAudit, btnPublish].forEach(b => { if (b) b.classList.remove('active'); });
+      [tabCases, tabMyWork, tabLeave, tabRecruit, tabCust, tabExec, tabDiv, tabForm, tabAnn, tabCodes, tabAudit, tabPublish].forEach(t => { if (t) t.style.display = 'none'; });
 
       if (tabKey === 'cases') {
         if (btnCases) btnCases.classList.add('active');
         if (tabCases) tabCases.style.display = 'block';
         renderOfficerTable();
+      } else if (tabKey === 'mywork') {
+        if (btnMyWork) btnMyWork.classList.add('active');
+        if (tabMyWork) tabMyWork.style.display = 'block';
+        renderAdminMyWorkPanel();
+      } else if (tabKey === 'leave') {
+        if (btnLeave) btnLeave.classList.add('active');
+        if (tabLeave) tabLeave.style.display = 'block';
+        renderOfficerLeaveList();
+      } else if (tabKey === 'recruitment') {
+        if (btnRecruit) btnRecruit.classList.add('active');
+        if (tabRecruit) tabRecruit.style.display = 'block';
+        loadApplyAdminConfigValues();
+        renderAdminApplicationsList();
       } else if (tabKey === 'customizer') {
         if (btnCust) btnCust.classList.add('active');
         if (tabCust) tabCust.style.display = 'block';
@@ -4507,6 +4931,9 @@ window.__BAKED_INITIAL_CASES__ = null;
       const quickBtn = document.getElementById('adminQuickBtn');
       const roleBadge = document.getElementById('officerRoleBadgeText');
       const subnavCases = document.getElementById('btnSubnavCases');
+      const subnavMyWork = document.getElementById('btnSubnavMyWork');
+      const subnavLeave = document.getElementById('btnSubnavLeave');
+      const subnavRecruit = document.getElementById('btnSubnavRecruitment');
       const subnavCust = document.getElementById('btnSubnavCustomizer');
       const subnavExec = document.getElementById('btnSubnavExecutives');
       const subnavDiv = document.getElementById('btnSubnavDivisions');
@@ -4518,6 +4945,7 @@ window.__BAKED_INITIAL_CASES__ = null;
       const clearAuditBtn = document.getElementById('btnClearAuditLogs');
       const aboutEditBtn = document.getElementById('aboutInlineEditBtn');
       const execEditBtn = document.getElementById('executivesInlineEditBtn');
+      const applyEditBtn = document.getElementById('applyInlineEditBtn');
       const statusAddBtn = document.getElementById('btnManageCaseStatusesInCases');
       const annInlineBtn = document.getElementById('announcementsInlineManageBtn');
       const homeAnnBtn = document.getElementById('homeAnnManageBtn');
@@ -4541,9 +4969,13 @@ window.__BAKED_INITIAL_CASES__ = null;
         const allowAnn = hasPermission('editAnnouncements');
         const allowCodes = hasPermission('manageCodes');
         const allowAudit = hasPermission('viewAuditLogs');
+        const allowRecruit = hasPermission('manageRecruitment');
         const allowMainOrder = allowAnn || allowCust;
 
         if (subnavCases) subnavCases.style.display = allowCases ? 'inline-flex' : 'none';
+        if (subnavMyWork) subnavMyWork.style.display = 'inline-flex';
+        if (subnavLeave) subnavLeave.style.display = 'inline-flex';
+        if (subnavRecruit) subnavRecruit.style.display = allowRecruit ? 'inline-flex' : 'none';
         if (subnavCust) subnavCust.style.display = allowCust ? 'inline-flex' : 'none';
         if (subnavExec) subnavExec.style.display = allowCust ? 'inline-flex' : 'none';
         if (subnavDiv) subnavDiv.style.display = allowDiv ? 'inline-flex' : 'none';
@@ -4556,6 +4988,7 @@ window.__BAKED_INITIAL_CASES__ = null;
         renderPublishSyncStatusBox();
         if (aboutEditBtn) aboutEditBtn.style.display = allowCust ? 'inline-flex' : 'none';
         if (execEditBtn) execEditBtn.style.display = allowCust ? 'inline-flex' : 'none';
+        if (applyEditBtn) applyEditBtn.style.display = allowRecruit ? 'inline-flex' : 'none';
         if (statusAddBtn) statusAddBtn.style.display = (currentUserRole === 'admin' || allowForm) ? 'inline-flex' : 'none';
         if (annInlineBtn) annInlineBtn.style.display = allowAnn ? 'inline-flex' : 'none';
         if (homeAnnBtn) homeAnnBtn.style.display = allowAnn ? 'inline-flex' : 'none';
@@ -4589,10 +5022,9 @@ window.__BAKED_INITIAL_CASES__ = null;
         else if (allowForm) switchAdminTab('formconfig');
         else if (allowAnn) switchAdminTab('announcements');
         else if (allowCodes) switchAdminTab('accesscodes');
+        else if (allowRecruit) switchAdminTab('recruitment');
         else if (allowAudit) switchAdminTab('auditlogs');
-        else {
-          [document.getElementById('adminTabCases'), document.getElementById('adminTabCustomizer'), document.getElementById('adminTabExecutives'), document.getElementById('adminTabDivisions'), document.getElementById('adminTabFormConfig'), document.getElementById('adminTabAnnouncements'), document.getElementById('adminTabAccessCodes'), document.getElementById('adminTabAuditLogs'), document.getElementById('adminTabPublishSync')].forEach(t => { if (t) t.style.display = 'none'; });
-        }
+        else switchAdminTab('mywork');
 
         renderRegistryTable();
         renderAllAnnouncements();
@@ -4604,6 +5036,7 @@ window.__BAKED_INITIAL_CASES__ = null;
         quickBtn.setAttribute('onclick', 'toggleAdminAuthModal()');
         if (aboutEditBtn) aboutEditBtn.style.display = 'none';
         if (execEditBtn) execEditBtn.style.display = 'none';
+        if (applyEditBtn) applyEditBtn.style.display = 'none';
         if (statusAddBtn) statusAddBtn.style.display = 'none';
         if (annInlineBtn) annInlineBtn.style.display = 'none';
         if (homeAnnBtn) homeAnnBtn.style.display = 'none';
@@ -6960,6 +7393,7 @@ window.__BAKED_INITIAL_CASES__ = null;
           <td>
             <strong>${escapeHtml(c.subject)}</strong>${allowFull && Array.isArray(c.images) && c.images.length > 0 ? ` <span style="display:inline-block; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; font-size:0.72rem; padding:1px 6px; border-radius:999px; font-weight:700;"><i class="fas fa-images"></i> ${c.images.length}</span>` : ''}<br>
             <span style="font-size: 0.82rem; color: #666;"><i class="fas fa-map-marker-alt"></i> ${allowFull ? escapeHtml(c.location) : 'สงวนสิทธิ์ดูสถานที่'}</span>
+            ${c.responsibleBy ? `<div style="font-size:0.78rem; color:#047857; font-weight:600; margin-top:2px;"><i class="fas fa-user-check"></i> ผู้รับผิดชอบ: ${escapeHtml(c.responsibleBy)}</div>` : ''}
           </td>
           <td>
             <strong>${allowFull ? escapeHtml(c.complainant) : maskName(c.complainant)}</strong><br>
@@ -6977,8 +7411,10 @@ window.__BAKED_INITIAL_CASES__ = null;
             ${allowFull ? escapeHtml(lastHist) : '<span style="color:#aaa;">สงวนสิทธิ์ดูประวัติ</span>'}
           </td>
           <td>
-            <div style="display: flex; gap: 6px;">
+            <div style="display: flex; gap: 5px; flex-wrap: wrap;">
               ${allowEditAny ? `<button class="action-btn-sm" onclick="openOfficerEditModal('${escapeHtml(c.id)}')" title="จัดการ/คำตัดสิน/บันทึกประวัติ"><i class="fas fa-edit"></i> จัดการ / คำตัดสิน</button>` : ''}
+              <button type="button" class="action-btn-sm" onclick="openWorkLogModal('${escapeHtml(c.id)}')" style="background:#fff8e6; border-color:var(--imperial-gold);" title="ลงบันทึกว่าฉันทำคดีนี้"><i class="fas fa-clipboard-check"></i> ลงทำคดี</button>
+              <button type="button" class="action-btn-sm" onclick="copyCaseReportText('${escapeHtml(c.id)}')" title="คัดลอกสรุปคดีนี้"><i class="fas fa-copy"></i> Copy</button>
               ${allowDelete ? `<button class="action-btn-sm" onclick="deleteCase('${escapeHtml(c.id)}')" style="color: #991b1b; border-color: #fca5a5;" title="ลบข้อมูล"><i class="fas fa-trash-alt"></i></button>` : ''}
             </div>
           </td>
@@ -7148,6 +7584,10 @@ window.__BAKED_INITIAL_CASES__ = null;
             </div>
           </div>
           <div style="margin-bottom: 10px;">
+            <label style="font-size: 0.85rem;">ผู้รับผิดชอบ / เจ้าหน้าที่ผู้ทำคดี:</label>
+            <input type="text" id="editCaseResponsible" value="${escapeHtml(c.responsibleBy || '')}" placeholder="ระบุชื่อเจ้าหน้าที่ผู้รับผิดชอบคดีนี้..." style="width: 100%;">
+          </div>
+          <div style="margin-bottom: 10px;">
             <label style="font-size: 0.85rem;">รายละเอียดพฤติการณ์:</label>
             <textarea id="editCaseDetails" rows="2" style="width: 100%;">${escapeHtml(c.details)}</textarea>
           </div>
@@ -7263,6 +7703,8 @@ window.__BAKED_INITIAL_CASES__ = null;
       const newSubject = document.getElementById('editCaseSubject').value.trim();
       const newDept = document.getElementById('editCaseDept').value;
       const newDetails = document.getElementById('editCaseDetails').value.trim();
+      const respInp = document.getElementById('editCaseResponsible');
+      if (respInp) target.responsibleBy = respInp.value.trim();
 
       if (newSubject) target.subject = newSubject;
       if (newDept) target.dept = newDept;
@@ -7784,6 +8226,1242 @@ window.__BAKED_INITIAL_CASES__ = null;
       }, 3000);
     }
 
+    // ==================== OFFICER CASE WORKLOG & COPY ENGINE ====================
+    const CASE_WORKLOGS_KEY = 'dalisi_case_worklogs';
+
+    function getCaseWorkLogs() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(CASE_WORKLOGS_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+
+    function saveCaseWorkLogs(list) {
+      const trimmed = (Array.isArray(list) ? list : []).slice(0, 500);
+      try {
+        localStorage.setItem(CASE_WORKLOGS_KEY, JSON.stringify(trimmed));
+      } catch (e) {
+        alert('ไม่สามารถบันทึกข้อมูลได้ เนื่องจากพื้นที่จัดเก็บเต็ม');
+        return false;
+      }
+      if (isSupabaseReady) {
+        upsertSupabaseKey('caseWorkLogs', trimmed, false);
+      }
+      renderAdminMyWorkPanel();
+      return true;
+    }
+
+    function copyTextToClipboardWithFallback(text, toastMsg, previewWrapId, previewInputId) {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      if (previewWrapId && previewInputId) {
+        const wrap = document.getElementById(previewWrapId);
+        const area = document.getElementById(previewInputId);
+        if (wrap && area) {
+          area.value = text;
+          wrap.style.display = 'block';
+        }
+      }
+      showToast(toastMsg || '✓ คัดลอกข้อความเรียบร้อยแล้ว');
+    }
+
+    function formatSingleCaseReportText(c) {
+      return [
+        `📁 เลขคดี: ${c.id}`,
+        `📌 เรื่อง: ${c.subject}`,
+        `📂 หมวดหมู่: ${c.category || '-'}`,
+        `⚖️ สถานะ: ${c.status}`,
+        `👮 ผู้รับผิดชอบ: ${c.responsibleBy || '-'}`,
+        c.verdict ? `🏆 คำตัดสิน: ${c.verdict}` : '',
+        `📅 วันที่แจ้ง: ${c.date || '-'}`
+      ].filter(Boolean).join('\n');
+    }
+
+    function copyCaseReportText(caseId) {
+      const c = getCases().find(item => item.id === caseId);
+      if (!c) return;
+      const text = formatSingleCaseReportText(c);
+      copyTextToClipboardWithFallback(text, `✓ Copy สรุปคดี ${caseId} เรียบร้อยแล้ว`, 'workLogCopyPreviewWrap', 'workLogCopyPreviewTextarea');
+    }
+
+    function populateWorkLogOfficerFilter() {
+      const sel = document.getElementById('workLogOfficerFilter');
+      if (!sel) return;
+      const prev = sel.value || 'all';
+      const logs = getCaseWorkLogs();
+      const names = [...new Set(logs.map(w => w.officerName).filter(Boolean))];
+      let opts = '<option value="all">ผู้รับผิดชอบทั้งหมด</option><option value="MINE">เฉพาะที่ฉันลงไว้</option>';
+      names.forEach(n => {
+        opts += `<option value="${escapeHtml(n)}">เจ้าหน้าที่: ${escapeHtml(n)}</option>`;
+      });
+      sel.innerHTML = opts;
+      if (Array.from(sel.options || []).some(o => o.value === prev)) sel.value = prev;
+    }
+
+    function getFilteredWorkLogs() {
+      const all = getCaseWorkLogs();
+      const term = (document.getElementById('workLogSearchInput')?.value || '').trim().toLowerCase();
+      const actorFilter = document.getElementById('workLogOfficerFilter')?.value || 'all';
+      const actor = getCurrentActorInfo();
+
+      return all.filter(w => {
+        if (actorFilter === 'MINE') {
+          const sameCode = actor.codeId && w.codeId === actor.codeId;
+          const sameLabel = w.officerName === actor.label;
+          if (!sameCode && !sameLabel) return false;
+        } else if (actorFilter !== 'all' && w.officerName !== actorFilter) {
+          return false;
+        }
+        if (!term) return true;
+        return (w.caseId || '').toLowerCase().includes(term) ||
+               (w.subject || '').toLowerCase().includes(term) ||
+               (w.officerName || '').toLowerCase().includes(term) ||
+               (w.dutyRole || '').toLowerCase().includes(term) ||
+               (w.resultNote || '').toLowerCase().includes(term);
+      });
+    }
+
+    function renderAdminMyWorkPanel() {
+      const listEl = document.getElementById('adminWorkLogsList');
+      const statsEl = document.getElementById('workLogStatsGrid');
+      const claimedEl = document.getElementById('claimedCasesSummaryList');
+      if (!listEl) return;
+
+      populateWorkLogOfficerFilter();
+      const allLogs = getCaseWorkLogs();
+      const filtered = getFilteredWorkLogs();
+      const actor = getCurrentActorInfo();
+      const mineCount = allLogs.filter(w => (actor.codeId && w.codeId === actor.codeId) || w.officerName === actor.label).length;
+      const allCases = getCases();
+      const claimedCases = allCases.filter(c => (c.responsibleBy || '').trim() !== '');
+
+      if (statsEl) {
+        statsEl.innerHTML = `
+          <div class="audit-stat-pill"><strong>${allLogs.length}</strong><span>บันทึกทำคดีทั้งหมด</span></div>
+          <div class="audit-stat-pill"><strong>${mineCount}</strong><span>ที่ฉันลงบันทึกไว้</span></div>
+          <div class="audit-stat-pill"><strong>${claimedCases.length}</strong><span>คดีที่มีชื่อผู้รับผิดชอบ</span></div>
+        `;
+      }
+
+      listEl.innerHTML = '';
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center; padding:2rem; color:#888; border:1px dashed #dcc7a8; border-radius:8px;">ยังไม่มีบันทึกคดีที่รับผิดชอบ กดปุ่ม "+ ลงคดีที่รับผิดชอบ" เพื่อบันทึกงานที่ทำได้เลยครับ</div>';
+      } else {
+        filtered.forEach(w => {
+          const linkedCase = allCases.find(c => c.id === w.caseId);
+          const statusTxt = linkedCase ? linkedCase.status : (w.caseStatus || 'บันทึกปฏิบัติงาน');
+          const card = document.createElement('div');
+          card.className = 'worklog-card';
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <strong style="color:var(--deep-red); font-size:1.05rem;">${escapeHtml(w.caseId)}</strong>
+                  <span class="status-badge ${getCaseStatusBadgeClass(statusTxt)}" style="font-size:0.75rem;">${escapeHtml(statusTxt)}</span>
+                  <span style="background:#f3ede2; color:#5c3a21; padding:2px 8px; border-radius:999px; font-size:0.76rem; font-weight:700;">${escapeHtml(w.dutyRole)}</span>
+                </div>
+                <div style="font-weight:700; color:#2d241c; margin-top:4px;">${escapeHtml(w.subject)}</div>
+                <div style="font-size:0.82rem; color:#665; margin-top:2px;">
+                  <i class="fas fa-user-shield"></i> ผู้ทำคดี: <strong>${escapeHtml(w.officerName)}</strong> • 📅 ${escapeHtml(w.date)}
+                </div>
+              </div>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="action-btn-sm" onclick="copySingleWorkLog('${escapeHtml(w.id)}')" style="background:#f0fdf4; border-color:#86efac; color:#166534;">
+                  <i class="fas fa-copy"></i> Copy
+                </button>
+                <button type="button" class="action-btn-sm" onclick="openWorkLogModal('', '${escapeHtml(w.id)}')">
+                  <i class="fas fa-edit"></i> แก้ไข
+                </button>
+                <button type="button" class="action-btn-sm" onclick="deleteWorkLog('${escapeHtml(w.id)}')" style="color:#991b1b; border-color:#fca5a5;">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+            ${w.resultNote ? `<div style="background:#fff; border:1px solid #ead9bd; border-radius:6px; padding:8px 10px; font-size:0.86rem; color:#443;"><strong>รายละเอียดผลการปฏิบัติงาน:</strong> ${escapeHtml(w.resultNote)}</div>` : ''}
+          `;
+          listEl.appendChild(card);
+        });
+      }
+
+      if (claimedEl) {
+        claimedEl.innerHTML = '';
+        if (claimedCases.length === 0) {
+          claimedEl.innerHTML = '<div style="grid-column:1/-1; color:#888; font-size:0.88rem;">ยังไม่มีคดีในสารบบที่ระบุผู้รับผิดชอบไว้</div>';
+        } else {
+          claimedCases.forEach(c => {
+            const box = document.createElement('div');
+            box.className = 'my-case-card';
+            box.innerHTML = `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                <strong style="color:var(--deep-red);">${escapeHtml(c.id)}</strong>
+                <span class="status-badge ${getCaseStatusBadgeClass(c.status)}" style="font-size:0.74rem;">${escapeHtml(c.status)}</span>
+              </div>
+              <div style="font-size:0.88rem; font-weight:600;">${escapeHtml(c.subject)}</div>
+              <div style="font-size:0.8rem; color:#047857; font-weight:600;"><i class="fas fa-user-check"></i> ผู้รับผิดชอบ: ${escapeHtml(c.responsibleBy)}</div>
+              <div style="display:flex; gap:6px; margin-top:4px;">
+                <button type="button" class="action-btn-sm" onclick="copyCaseReportText('${escapeHtml(c.id)}')" style="padding:3px 9px; font-size:0.78rem;"><i class="fas fa-copy"></i> Copy คดีนี้</button>
+              </div>
+            `;
+            claimedEl.appendChild(box);
+          });
+        }
+      }
+    }
+
+    function openWorkLogModal(prefillCaseId = '', editLogId = '') {
+      if (!isAdminLoggedIn) return;
+      const cases = getCases();
+      const existing = editLogId ? getCaseWorkLogs().find(w => w.id === editLogId) : null;
+      const actor = getCurrentActorInfo();
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      const selectedCaseId = existing ? existing.caseId : (prefillCaseId || '');
+      const matchedCase = selectedCaseId ? cases.find(c => c.id === selectedCaseId) : null;
+
+      const caseOpts = '<option value="">-- พิมพ์เลขคดีเอง หรือเลือกจากสารบบ --</option>' +
+        cases.map(c => `<option value="${escapeHtml(c.id)}" ${selectedCaseId === c.id ? 'selected' : ''}>${escapeHtml(c.id)} — ${escapeHtml(c.subject)}</option>`).join('');
+
+      document.getElementById('modalCaseTitle').innerHTML = existing
+        ? `<i class="fas fa-clipboard-check" style="color:var(--imperial-gold);"></i> แก้ไขบันทึกคดีที่รับผิดชอบ`
+        : `<i class="fas fa-plus" style="color:var(--imperial-gold);"></i> ลงบันทึกคดีที่รับผิดชอบ`;
+
+      document.getElementById('modalCaseContent').innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label>เลือกคดีจากสารบบ (ถ้ามี):</label>
+            <select id="wlCasePicker" style="width:100%;" onchange="handleWorkLogCasePick(this.value)">
+              ${caseOpts}
+            </select>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 2fr; gap:10px;">
+            <div>
+              <label>เลขที่คดี *:</label>
+              <input type="text" id="wlCaseIdInput" value="${escapeHtml(selectedCaseId)}" placeholder="เช่น CRIM-2026-001" style="width:100%;">
+            </div>
+            <div>
+              <label>หัวข้อคดี *:</label>
+              <input type="text" id="wlSubjectInput" value="${escapeHtml(existing ? existing.subject : (matchedCase ? matchedCase.subject : ''))}" placeholder="ระบุชื่อเรื่อง/คดี..." style="width:100%;">
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label>ชื่อผู้รับผิดชอบ *:</label>
+              <input type="text" id="wlOfficerInput" value="${escapeHtml(existing ? existing.officerName : actor.label)}" placeholder="ชื่อเจ้าหน้าที่ผู้ทำคดี..." style="width:100%;">
+            </div>
+            <div>
+              <label>หน้าที่ / บทบาทในคดี:</label>
+              <input type="text" id="wlDutyInput" value="${escapeHtml(existing ? existing.dutyRole : 'เจ้าของสำนวน / ผู้รับผิดชอบหลัก')}" placeholder="เช่น สืบสวน, จับกุม, ตุลาการ..." style="width:100%;">
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label>วันที่ปฏิบัติงาน:</label>
+              <input type="date" id="wlDateInput" value="${escapeHtml(existing ? existing.date : todayStr)}" style="width:100%;">
+            </div>
+            <div>
+              <label style="display:flex; align-items:center; gap:6px; margin-top:26px; cursor:pointer; font-size:0.86rem;">
+                <input type="checkbox" id="wlSyncCaseClaimCheck" ${!existing ? 'checked' : ''} style="accent-color:var(--deep-red);">
+                บันทึกชื่อลงในสารบบคดีหลักด้วย
+              </label>
+            </div>
+          </div>
+          <div>
+            <label>รายละเอียดสิ่งที่ดำเนินการ / หมายเหตุ:</label>
+            <textarea id="wlNoteInput" rows="3" style="width:100%;" placeholder="เช่น สอบปากคำพยานแล้ว ออกหมายเรียก สรุปสำนวนส่งฟ้อง...">${escapeHtml(existing ? (existing.resultNote || '') : '')}</textarea>
+          </div>
+          <div style="text-align:right; margin-top:8px;">
+            <button type="button" class="btn-gold" onclick="submitWorkLogModal('${escapeHtml(existing ? existing.id : '')}')">
+              <i class="fas fa-save"></i> ${existing ? 'บันทึกการแก้ไข' : 'บันทึกคดีที่รับผิดชอบ'}
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function handleWorkLogCasePick(caseId) {
+      if (!caseId) return;
+      const c = getCases().find(item => item.id === caseId);
+      const idInp = document.getElementById('wlCaseIdInput');
+      const subInp = document.getElementById('wlSubjectInput');
+      if (idInp) idInp.value = caseId;
+      if (subInp && c) subInp.value = c.subject || '';
+    }
+
+    function submitWorkLogModal(editLogId) {
+      if (!isAdminLoggedIn) return;
+      const caseId = (document.getElementById('wlCaseIdInput')?.value || '').trim();
+      const subject = (document.getElementById('wlSubjectInput')?.value || '').trim();
+      const officerName = (document.getElementById('wlOfficerInput')?.value || '').trim();
+      const dutyRole = (document.getElementById('wlDutyInput')?.value || '').trim() || 'ผู้รับผิดชอบคดี';
+      const date = (document.getElementById('wlDateInput')?.value || '').trim() || new Date().toISOString().slice(0, 10);
+      const resultNote = (document.getElementById('wlNoteInput')?.value || '').trim();
+      const syncToCase = !!document.getElementById('wlSyncCaseClaimCheck')?.checked;
+
+      if (!caseId || !subject || !officerName) {
+        alert('กรุณากรอก เลขที่คดี, หัวข้อคดี และ ชื่อผู้รับผิดชอบ ให้ครบ');
+        return;
+      }
+
+      const actor = getCurrentActorInfo();
+      const logs = getCaseWorkLogs();
+
+      if (editLogId) {
+        const target = logs.find(w => w.id === editLogId);
+        if (!target) return;
+        target.caseId = caseId;
+        target.subject = subject;
+        target.officerName = officerName;
+        target.dutyRole = dutyRole;
+        target.date = date;
+        target.resultNote = resultNote;
+        logOfficerActivity('WORKLOG', `แก้ไขบันทึกคดีที่รับผิดชอบ: ${caseId}`, `ผู้ทำคดี: ${officerName} (${dutyRole})`, caseId);
+      } else {
+        const entry = {
+          id: 'wl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          caseId,
+          subject,
+          officerName,
+          dutyRole,
+          date,
+          resultNote,
+          codeId: actor.codeId || '',
+          createdAt: new Date().toISOString()
+        };
+        logs.unshift(entry);
+        logOfficerActivity('WORKLOG', `ลงบันทึกคดีที่รับผิดชอบ: ${caseId}`, `ผู้ทำคดี: ${officerName} | บทบาท: ${dutyRole}`, caseId);
+      }
+
+      if (!saveCaseWorkLogs(logs)) return;
+
+      if (syncToCase) {
+        const cases = getCases();
+        const linked = cases.find(c => c.id === caseId);
+        if (linked) {
+          const existingNames = String(linked.responsibleBy || '').split(',').map(x => x.trim()).filter(Boolean);
+          if (!existingNames.includes(officerName)) {
+            existingNames.push(officerName);
+            linked.responsibleBy = existingNames.join(', ');
+            saveCases(cases);
+          }
+        }
+      }
+
+      closeModal();
+      showToast(`✓ บันทึกคดีที่รับผิดชอบ (${caseId}) เรียบร้อยแล้ว`);
+    }
+
+    function deleteWorkLog(logId) {
+      if (!isAdminLoggedIn) return;
+      const logs = getCaseWorkLogs();
+      const target = logs.find(w => w.id === logId);
+      if (!target) return;
+      if (!confirm(`ต้องการลบบันทึกคดี "${target.caseId}" ของ ${target.officerName} ใช่หรือไม่?`)) return;
+      saveCaseWorkLogs(logs.filter(w => w.id !== logId));
+      logOfficerActivity('WORKLOG', `ลบบันทึกคดีที่รับผิดชอบ: ${target.caseId}`, target.officerName, target.caseId);
+      showToast('ลบบันทึกเรียบร้อยแล้ว');
+    }
+
+    function formatWorkLogLine(w, idx) {
+      const linked = getCases().find(c => c.id === w.caseId);
+      const statusTxt = linked ? linked.status : (w.caseStatus || 'บันทึกปฏิบัติงาน');
+      return [
+        `${idx !== undefined ? (idx + 1) + '. ' : ''}[${w.caseId}] ${w.subject}`,
+        `   • ผู้รับผิดชอบ: ${w.officerName} (${w.dutyRole}) | สถานะ: ${statusTxt} | วันที่: ${w.date}`,
+        w.resultNote ? `   • ผลดำเนินการ: ${w.resultNote}` : ''
+      ].filter(Boolean).join('\n');
+    }
+
+    function copySingleWorkLog(logId) {
+      const w = getCaseWorkLogs().find(item => item.id === logId);
+      if (!w) return;
+      const text = formatWorkLogLine(w);
+      copyTextToClipboardWithFallback(text, `✓ Copy รายการคดี ${w.caseId} แล้ว`, 'workLogCopyPreviewWrap', 'workLogCopyPreviewTextarea');
+    }
+
+    function copyAllWorkLogsSummary() {
+      const list = getFilteredWorkLogs();
+      if (list.length === 0) {
+        alert('ยังไม่มีรายการคดีที่รับผิดชอบตามตัวกรองนี้');
+        return;
+      }
+      const header = `📋 สรุปคดีที่รับผิดชอบ (${list.length} คดี)`;
+      const body = list.map((w, i) => formatWorkLogLine(w, i)).join('\n\n');
+      const fullText = header + '\n' + '─'.repeat(28) + '\n' + body;
+      copyTextToClipboardWithFallback(fullText, `✓ Copy สรุปคดีทั้งหมด ${list.length} รายการเรียบร้อยแล้ว!`, 'workLogCopyPreviewWrap', 'workLogCopyPreviewTextarea');
+    }
+
+    function copyClaimedCasesSummary() {
+      const claimed = getCases().filter(c => (c.responsibleBy || '').trim() !== '');
+      if (claimed.length === 0) {
+        alert('ยังไม่มีคดีในสารบบที่ระบุชื่อผู้รับผิดชอบไว้');
+        return;
+      }
+      const text = '📁 รายการคดีที่มีผู้รับผิดชอบในสารบบ (' + claimed.length + ' คดี)\n' +
+        claimed.map((c, i) => `${i + 1}. [${c.id}] ${c.subject} — ผู้รับผิดชอบ: ${c.responsibleBy} (สถานะ: ${c.status})`).join('\n');
+      copyTextToClipboardWithFallback(text, `✓ Copy รายการคดีในสารบบ ${claimed.length} คดีแล้ว`, 'workLogCopyPreviewWrap', 'workLogCopyPreviewTextarea');
+    }
+
+    // ==================== OFFICER LEAVE SYSTEM (ระบบแจ้งลา) ====================
+    const LEAVE_REQUESTS_KEY = 'dalisi_leave_requests';
+
+    function getLeaveRequests() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(LEAVE_REQUESTS_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+
+    function saveLeaveRequests(list) {
+      const trimmed = (Array.isArray(list) ? list : []).slice(0, 400);
+      try {
+        localStorage.setItem(LEAVE_REQUESTS_KEY, JSON.stringify(trimmed));
+      } catch (e) {
+        alert('ไม่สามารถบันทึกใบลาได้ เนื่องจากพื้นที่จัดเก็บเต็ม');
+        return false;
+      }
+      if (isSupabaseReady) {
+        upsertSupabaseKey('leaveRequests', trimmed, false);
+      }
+      renderOfficerLeaveList();
+      return true;
+    }
+
+    function countLeaveDays(startDate, endDate) {
+      if (!startDate || !endDate) return 1;
+      const d1 = new Date(startDate);
+      const d2 = new Date(endDate);
+      if (isNaN(d1.getTime()) || isNaN(d2.getTime()) || d2 < d1) return 1;
+      return Math.floor((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+    }
+
+    function getLeaveStatusBadgeClass(status) {
+      if (status === 'อนุมัติแล้ว') return 'leave-badge-approved';
+      if (status === 'ไม่อนุมัติ') return 'leave-badge-rejected';
+      return 'leave-badge-pending';
+    }
+
+    function renderOfficerLeaveList() {
+      const listEl = document.getElementById('officerLeaveList');
+      const statsEl = document.getElementById('leaveStatsGrid');
+      if (!listEl) return;
+
+      const all = getLeaveRequests();
+      const today = new Date().toISOString().slice(0, 10);
+      const canManage = hasPermission('manageLeave');
+
+      const pendingCount = all.filter(l => l.status === 'รออนุมัติ').length;
+      const approvedCount = all.filter(l => l.status === 'อนุมัติแล้ว').length;
+      const activeTodayCount = all.filter(l => l.status !== 'ไม่อนุมัติ' && l.startDate <= today && l.endDate >= today).length;
+
+      if (statsEl) {
+        statsEl.innerHTML = `
+          <div class="audit-stat-pill"><strong>${all.length}</strong><span>ใบลาทั้งหมด</span></div>
+          <div class="audit-stat-pill"><strong style="color:#b45309;">${pendingCount}</strong><span>รออนุมัติ</span></div>
+          <div class="audit-stat-pill"><strong style="color:#15803d;">${approvedCount}</strong><span>อนุมัติแล้ว</span></div>
+          <div class="audit-stat-pill"><strong style="color:#0369a1;">${activeTodayCount}</strong><span>ลาอยู่วันนี้</span></div>
+        `;
+      }
+
+      const term = (document.getElementById('leaveSearchInput')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('leaveStatusFilter')?.value || 'all';
+
+      const filtered = all.filter(l => {
+        if (statusFilter === 'ACTIVE_TODAY') {
+          if (l.status === 'ไม่อนุมัติ' || l.startDate > today || l.endDate < today) return false;
+        } else if (statusFilter !== 'all' && l.status !== statusFilter) {
+          return false;
+        }
+        if (!term) return true;
+        return (l.officerName || '').toLowerCase().includes(term) ||
+               (l.dept || '').toLowerCase().includes(term) ||
+               (l.leaveType || '').toLowerCase().includes(term) ||
+               (l.reason || '').toLowerCase().includes(term) ||
+               (l.substitute || '').toLowerCase().includes(term);
+      });
+
+      listEl.innerHTML = '';
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center; padding:2rem; color:#888; border:1px dashed #dcc7a8; border-radius:8px;">ไม่มีรายการใบลาตามเงื่อนไขที่เลือก</div>';
+        return;
+      }
+
+      filtered.forEach(l => {
+        const days = countLeaveDays(l.startDate, l.endDate);
+        const card = document.createElement('div');
+        card.className = 'worklog-card';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="color:var(--deep-red); font-size:1.05rem;">${escapeHtml(l.officerName)}</strong>
+                <span class="status-badge ${getLeaveStatusBadgeClass(l.status)}">${escapeHtml(l.status)}</span>
+                <span style="background:#f3ede2; color:#5c3a21; padding:2px 8px; border-radius:999px; font-size:0.76rem; font-weight:700;">${escapeHtml(l.leaveType)}</span>
+              </div>
+              <div style="font-size:0.84rem; color:#665; margin-top:3px;">
+                <i class="fas fa-sitemap"></i> ${escapeHtml(l.dept || 'กรมอาญา')} • 📅 <strong>${escapeHtml(l.startDate)}</strong> ถึง <strong>${escapeHtml(l.endDate)}</strong> (${days} วัน)
+              </div>
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="action-btn-sm" onclick="copyLeaveSummary('${escapeHtml(l.id)}')">
+                <i class="fas fa-copy"></i> Copy ใบลา
+              </button>
+              ${canManage ? `
+                <button type="button" class="action-btn-sm" style="background:#f0fdf4; border-color:#86efac; color:#166534;" onclick="updateLeaveStatus('${escapeHtml(l.id)}', 'อนุมัติแล้ว')"><i class="fas fa-check"></i> อนุมัติ</button>
+                <button type="button" class="action-btn-sm" style="background:#fef2f2; border-color:#fca5a5; color:#991b1b;" onclick="updateLeaveStatus('${escapeHtml(l.id)}', 'ไม่อนุมัติ')"><i class="fas fa-xmark"></i> ไม่อนุมัติ</button>
+                <button type="button" class="action-btn-sm" style="color:#991b1b; border-color:#fca5a5;" onclick="deleteLeaveRequest('${escapeHtml(l.id)}')"><i class="fas fa-trash"></i></button>
+              ` : ''}
+            </div>
+          </div>
+          <div style="font-size:0.88rem; color:#3d3024; background:#fff; padding:8px 10px; border-radius:6px; border:1px solid #ead9bd;">
+            <strong>เหตุผลการลา:</strong> ${escapeHtml(l.reason)}
+            ${l.substitute ? `<div style="margin-top:4px; color:#047857;"><strong>ผู้ปฏิบัติงานแทน:</strong> ${escapeHtml(l.substitute)}</div>` : ''}
+            ${l.contact ? `<div style="margin-top:2px; color:#5865F2;"><strong>Discord / ติดต่อ:</strong> ${escapeHtml(l.contact)}</div>` : ''}
+            ${l.approverNote ? `<div style="margin-top:4px; color:#7c2d12;"><strong>หมายเหตุผู้อนุมัติ:</strong> ${escapeHtml(l.approverNote)}</div>` : ''}
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function openLeaveRequestModal() {
+      if (!isAdminLoggedIn) return;
+      const cfg = getSiteConfig();
+      const actor = getCurrentActorInfo();
+      const today = new Date().toISOString().slice(0, 10);
+      const deptOpts = (cfg.divisions || []).map(d => `<option value="${escapeHtml(d.name)}">${escapeHtml(d.name)}</option>`).join('') +
+        '<option value="สำนักบริหารสูงสุด">สำนักบริหารสูงสุด</option>';
+
+      document.getElementById('modalCaseTitle').innerHTML = '<i class="fas fa-calendar-minus" style="color:var(--imperial-gold);"></i> ยื่นใบลาปฏิบัติราชการ';
+      document.getElementById('modalCaseContent').innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label>ชื่อเจ้าหน้าที่ผู้ขอลา *:</label>
+              <input type="text" id="leaveOfficerNameInput" value="${escapeHtml(actor.label)}" style="width:100%;">
+            </div>
+            <div>
+              <label>กอง / สังกัด:</label>
+              <select id="leaveDeptSelect" style="width:100%;">${deptOpts}</select>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div>
+              <label>ประเภทการลา:</label>
+              <select id="leaveTypeSelect" style="width:100%;">
+                <option value="ลากิจ">ลากิจ</option>
+                <option value="ลาป่วย">ลาป่วย</option>
+                <option value="ลาพักผ่อน">ลาพักผ่อน</option>
+                <option value="ลาไปราชการ / ฝึกอบรม">ลาไปราชการ / ฝึกอบรม</option>
+                <option value="ลาฉุกเฉิน">ลาฉุกเฉิน</option>
+              </select>
+            </div>
+            <div>
+              <label>ตั้งแต่วันที่ *:</label>
+              <input type="date" id="leaveStartDateInput" value="${today}" style="width:100%;">
+            </div>
+            <div>
+              <label>ถึงวันที่ *:</label>
+              <input type="date" id="leaveEndDateInput" value="${today}" style="width:100%;">
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label>ผู้รับผิดชอบงาน/คดีแทน (ถ้ามี):</label>
+              <input type="text" id="leaveSubInput" placeholder="ระบุชื่อเจ้าหน้าที่ที่ฝากงานไว้..." style="width:100%;">
+            </div>
+            <div>
+              <label>Discord ติดต่อฉุกเฉิน (ถ้ามี):</label>
+              <input type="text" id="leaveContactInput" placeholder="เช่น name#1234" style="width:100%;">
+            </div>
+          </div>
+          <div>
+            <label>เหตุผลการลา *:</label>
+            <textarea id="leaveReasonInput" rows="3" style="width:100%;" placeholder="ระบุสาเหตุการลาให้ชัดเจน..."></textarea>
+          </div>
+          <div style="text-align:right; margin-top:8px;">
+            <button type="button" class="btn-gold" onclick="submitLeaveRequestModal()">
+              <i class="fas fa-paper-plane"></i> ส่งใบลาเข้าระบบ
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function submitLeaveRequestModal() {
+      if (!isAdminLoggedIn) return;
+      const officerName = (document.getElementById('leaveOfficerNameInput')?.value || '').trim();
+      const dept = (document.getElementById('leaveDeptSelect')?.value || '').trim() || 'กรมอาญา';
+      const leaveType = (document.getElementById('leaveTypeSelect')?.value || '').trim() || 'ลากิจ';
+      const startDate = (document.getElementById('leaveStartDateInput')?.value || '').trim();
+      const endDate = (document.getElementById('leaveEndDateInput')?.value || '').trim();
+      const substitute = (document.getElementById('leaveSubInput')?.value || '').trim();
+      const contact = (document.getElementById('leaveContactInput')?.value || '').trim();
+      const reason = (document.getElementById('leaveReasonInput')?.value || '').trim();
+
+      if (!officerName || !startDate || !endDate || !reason) {
+        alert('กรุณากรอก ชื่อเจ้าหน้าที่, วันที่ลา และ เหตุผลการลา ให้ครบ');
+        return;
+      }
+      if (endDate < startDate) {
+        alert('วันที่สิ้นสุดการลาต้องไม่น้อยกว่าวันที่เริ่มลาครับ');
+        return;
+      }
+
+      const actor = getCurrentActorInfo();
+      const leaves = getLeaveRequests();
+      const newLeave = {
+        id: 'LV-' + Date.now(),
+        officerName,
+        dept,
+        leaveType,
+        startDate,
+        endDate,
+        substitute,
+        contact,
+        reason,
+        status: 'รออนุมัติ',
+        approverNote: '',
+        codeId: actor.codeId || '',
+        createdAt: new Date().toISOString()
+      };
+      leaves.unshift(newLeave);
+      if (!saveLeaveRequests(leaves)) return;
+      logOfficerActivity('LEAVE', `ยื่นใบลา (${leaveType}): ${officerName}`, `${startDate} ถึง ${endDate} | ${reason}`, newLeave.id);
+      closeModal();
+      showToast('✓ ยื่นใบลาเรียบร้อยแล้ว (สถานะ: รออนุมัติ)');
+    }
+
+    function updateLeaveStatus(leaveId, newStatus) {
+      if (!hasPermission('manageLeave')) {
+        alert('⚠️ ท่านไม่มีสิทธิ์อนุมัติหรือไม่อนุมัติใบลา');
+        return;
+      }
+      const leaves = getLeaveRequests();
+      const target = leaves.find(l => l.id === leaveId);
+      if (!target) return;
+      const actor = getCurrentActorInfo();
+      target.status = newStatus;
+      target.approverNote = `ดำเนินการโดย ${actor.label} (${formatAuditTime(new Date())})`;
+      saveLeaveRequests(leaves);
+      logOfficerActivity('LEAVE', `${newStatus} ใบลาของ ${target.officerName}`, `${target.leaveType} (${target.startDate} ถึง ${target.endDate})`, leaveId);
+      showToast(`✓ อัปเดตสถานะใบลาเป็น "${newStatus}" เรียบร้อย`);
+    }
+
+    function deleteLeaveRequest(leaveId) {
+      if (!hasPermission('manageLeave')) return;
+      const leaves = getLeaveRequests();
+      const target = leaves.find(l => l.id === leaveId);
+      if (!target) return;
+      if (!confirm(`ต้องการลบใบลาของ "${target.officerName}" ใช่หรือไม่?`)) return;
+      saveLeaveRequests(leaves.filter(l => l.id !== leaveId));
+      logOfficerActivity('LEAVE', `ลบใบลาของ ${target.officerName}`, target.leaveType, leaveId);
+      showToast('ลบใบลาเรียบร้อยแล้ว');
+    }
+
+    function copyLeaveSummary(leaveId) {
+      const l = getLeaveRequests().find(item => item.id === leaveId);
+      if (!l) return;
+      const days = countLeaveDays(l.startDate, l.endDate);
+      const text = [
+        `📝 ใบลาปฏิบัติราชการกรมอาญา`,
+        `👤 ผู้ขอลา: ${l.officerName} (${l.dept || '-'})`,
+        `📌 ประเภท: ${l.leaveType}`,
+        `📅 วันที่ลา: ${l.startDate} ถึง ${l.endDate} (${days} วัน)`,
+        `💬 เหตุผล: ${l.reason}`,
+        l.substitute ? `🤝 ผู้รับงานแทน: ${l.substitute}` : '',
+        `⚖️ สถานะ: ${l.status}`
+      ].filter(Boolean).join('\n');
+      copyTextToClipboardWithFallback(text, '✓ Copy ข้อมูลใบลาเรียบร้อยแล้ว');
+    }
+
+    // ==================== RECRUITMENT / APPLY SYSTEM (สมัครเข้ากรม - แก้ไขได้) ====================
+    const APPLICATIONS_KEY = 'dalisi_applications';
+    const MY_APPS_STORAGE_KEY = 'dalisi_my_applications';
+    let lastSubmittedAppId = '';
+    let lastRenderedApplyFormSignature = '';
+
+    function getApplications() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(APPLICATIONS_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+
+    function saveApplications(list) {
+      const trimmed = (Array.isArray(list) ? list : []).slice(0, 400);
+      try {
+        localStorage.setItem(APPLICATIONS_KEY, JSON.stringify(trimmed));
+      } catch (e) {
+        alert('ไม่สามารถบันทึกข้อมูลใบสมัครได้ เนื่องจากพื้นที่จัดเก็บเต็ม');
+        return false;
+      }
+      if (isSupabaseReady) {
+        upsertSupabaseKey('applications', trimmed, false);
+      }
+      renderMyApplicationsPanel();
+      renderAdminApplicationsList();
+      return true;
+    }
+
+    function getMyApplicationIds() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(MY_APPS_STORAGE_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+
+    function addMyApplicationId(appId) {
+      const current = getMyApplicationIds().filter(id => id !== appId);
+      current.unshift(appId);
+      try { localStorage.setItem(MY_APPS_STORAGE_KEY, JSON.stringify(current.slice(0, 20))); } catch (e) {}
+    }
+
+    function getApplyStatusBadgeClass(status) {
+      if (status === 'นัดสัมภาษณ์') return 'apply-status-interview';
+      if (status === 'ผ่านการคัดเลือก') return 'apply-status-accepted';
+      if (status === 'ไม่ผ่านการคัดเลือก') return 'apply-status-rejected';
+      return 'apply-status-pending';
+    }
+
+    function renderApplyConfig(cfgOverride) {
+      const cfg = cfgOverride || getSiteConfig();
+      const isOpen = cfg.applyOpen !== false;
+
+      if (document.getElementById('applyHeaderTitleText')) {
+        document.getElementById('applyHeaderTitleText').innerText = cfg.applyHeaderTitle || defaultSiteConfig.applyHeaderTitle;
+      }
+      if (document.getElementById('applyHeaderSubtitleText')) {
+        document.getElementById('applyHeaderSubtitleText').innerText = cfg.applyHeaderSubtitle || defaultSiteConfig.applyHeaderSubtitle;
+      }
+      if (document.getElementById('applySubmitBtn')) {
+        document.getElementById('applySubmitBtn').innerHTML = `<i class="fas fa-paper-plane"></i> ${escapeHtml(cfg.applySubmitBtn || defaultSiteConfig.applySubmitBtn)}`;
+      }
+      if (document.getElementById('applyWarningText')) {
+        document.getElementById('applyWarningText').innerText = cfg.applyWarningText || defaultSiteConfig.applyWarningText;
+      }
+      if (document.getElementById('applyClosedMessageText')) {
+        document.getElementById('applyClosedMessageText').innerText = cfg.applyClosedMessage || defaultSiteConfig.applyClosedMessage;
+      }
+
+      const openBanner = document.getElementById('applyStatusBanner');
+      const closedBanner = document.getElementById('applyClosedBanner');
+      const formWrap = document.getElementById('applyFormContainer');
+      if (openBanner) openBanner.style.display = isOpen ? 'flex' : 'none';
+      if (closedBanner) closedBanner.style.display = isOpen ? 'none' : 'block';
+      if (formWrap) formWrap.style.display = isOpen ? 'block' : 'none';
+
+      const reqList = document.getElementById('applyRequirementsList');
+      if (reqList) {
+        const lines = String(cfg.applyRequirements || defaultSiteConfig.applyRequirements || '').split('\n').map(x => x.trim()).filter(Boolean);
+        reqList.innerHTML = lines.map(line => `<li>${escapeHtml(line)}</li>`).join('');
+      }
+
+      renderApplyForm(cfg);
+    }
+
+    function renderApplyForm(cfg) {
+      const container = document.getElementById('dynamicApplyFormGrid');
+      if (!container) return;
+
+      const fields = Array.isArray(cfg.applyFields) && cfg.applyFields.length > 0 ? cfg.applyFields : defaultSiteConfig.applyFields;
+      const positions = Array.isArray(cfg.applyPositions) && cfg.applyPositions.length > 0 ? cfg.applyPositions : defaultSiteConfig.applyPositions;
+      const sig = JSON.stringify({ fields, positions });
+      if (sig === lastRenderedApplyFormSignature && container.children.length > 0) return;
+      lastRenderedApplyFormSignature = sig;
+
+      container.innerHTML = '';
+      fields.forEach(f => {
+        const group = document.createElement('div');
+        group.className = f.width === 'full' ? 'form-group full-width' : 'form-group';
+        const reqAttr = f.required ? 'required' : '';
+        const reqStar = f.required ? ' *' : '';
+        const iconHtml = f.icon ? `<i class="${escapeHtml(f.icon)}"></i> ` : '';
+        const safeId = escapeHtml(f.id);
+        const safePh = escapeHtml(f.placeholder || '');
+
+        let inputHtml = '';
+        if (f.type === 'textarea') {
+          inputHtml = `<textarea id="${safeId}" name="${safeId}" rows="4" placeholder="${safePh}" ${reqAttr}></textarea>`;
+        } else if (f.type === 'select') {
+          let opts = '<option value="">-- โปรดเลือกตำแหน่งที่สนใจสมัคร --</option>';
+          positions.forEach(pos => {
+            opts += `<option value="${escapeHtml(pos)}">${escapeHtml(pos)}</option>`;
+          });
+          inputHtml = `<select id="${safeId}" name="${safeId}" ${reqAttr}>${opts}</select>`;
+        } else {
+          inputHtml = `<input type="${escapeHtml(f.type || 'text')}" id="${safeId}" name="${safeId}" placeholder="${safePh}" ${reqAttr}>`;
+        }
+
+        group.innerHTML = `
+          <label for="${safeId}">${iconHtml}<span>${escapeHtml(f.label)}</span>${reqStar}</label>
+          ${inputHtml}
+        `;
+        container.appendChild(group);
+      });
+    }
+
+    function handleCitizenApplySubmit(e) {
+      e.preventDefault();
+      const cfg = getSiteConfig();
+      if (cfg.applyOpen === false) {
+        alert('ขออภัย ขณะนี้ปิดรับสมัครเข้ากรมชั่วคราว');
+        return;
+      }
+      const fields = Array.isArray(cfg.applyFields) && cfg.applyFields.length > 0 ? cfg.applyFields : defaultSiteConfig.applyFields;
+      const answers = [];
+      const answerMap = {};
+      fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        const val = el ? el.value.trim() : '';
+        answerMap[f.id] = val;
+        answers.push({ id: f.id, label: f.label, value: val });
+      });
+
+      const apps = getApplications();
+      const newId = `APP-2026-${String(apps.length + 1).padStart(3, '0')}`;
+      const applicantName = answerMap.applyName || (answers[0] && answers[0].value) || 'ผู้สมัคร';
+      const discord = answerMap.applyDiscord || '-';
+      const position = answerMap.applyPosition || '-';
+
+      const newApp = {
+        id: newId,
+        date: new Date().toISOString().slice(0, 10),
+        applicantName,
+        discord,
+        position,
+        answers,
+        status: 'รอพิจารณา',
+        adminNote: '',
+        createdAt: new Date().toISOString()
+      };
+
+      apps.unshift(newApp);
+      if (!saveApplications(apps)) return;
+      addMyApplicationId(newId);
+      lastSubmittedAppId = newId;
+
+      const formEl = document.getElementById('applyDepartmentForm');
+      if (formEl) formEl.reset();
+      const banner = document.getElementById('applySuccessBanner');
+      const latestIdEl = document.getElementById('latestSubmittedAppId');
+      if (latestIdEl) latestIdEl.innerText = newId;
+      if (banner) banner.style.display = 'block';
+      renderMyApplicationsPanel();
+      showToast(`✓ ส่งใบสมัครสำเร็จ! เลขใบสมัครของท่านคือ ${newId}`);
+    }
+
+    function copyLatestSubmittedAppId() {
+      const id = lastSubmittedAppId || (document.getElementById('latestSubmittedAppId')?.innerText || '').trim();
+      if (id && id !== '-') copyTextToClipboardWithFallback(id, `✓ คัดลอกเลขใบสมัคร ${id} แล้ว`);
+    }
+
+    function renderMyApplicationsPanel() {
+      const panel = document.getElementById('applyMyApplicationsPanel');
+      const listEl = document.getElementById('applyMyApplicationsList');
+      if (!panel || !listEl) return;
+
+      const myIds = getMyApplicationIds();
+      const allApps = getApplications();
+      const myApps = myIds.map(id => allApps.find(a => a.id === id)).filter(Boolean);
+
+      if (myApps.length === 0) {
+        panel.style.display = 'none';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      panel.style.display = 'block';
+      listEl.innerHTML = '';
+      myApps.forEach(a => {
+        const card = document.createElement('div');
+        card.className = 'my-case-card';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+            <strong style="color:var(--deep-red);">${escapeHtml(a.id)}</strong>
+            <span class="status-badge ${getApplyStatusBadgeClass(a.status)}" style="font-size:0.75rem;">${escapeHtml(a.status)}</span>
+          </div>
+          <div style="font-size:0.9rem; font-weight:600;">${escapeHtml(a.applicantName)}</div>
+          <div style="font-size:0.82rem; color:#665;">ตำแหน่ง: ${escapeHtml(a.position)} | วันที่: ${escapeHtml(a.date)}</div>
+          ${a.adminNote ? `<div style="font-size:0.82rem; background:#f0fdf4; border:1px solid #bbf7d0; color:#065f46; padding:5px 8px; border-radius:6px;"><strong>ข้อความจากผู้บริหาร:</strong> ${escapeHtml(a.adminNote)}</div>` : ''}
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderAdminApplicationsList() {
+      const listEl = document.getElementById('adminApplicationsList');
+      if (!listEl) return;
+      const all = getApplications();
+      const statusFilter = document.getElementById('adminAppStatusFilter')?.value || 'all';
+      const filtered = statusFilter === 'all' ? all : all.filter(a => a.status === statusFilter);
+
+      listEl.innerHTML = '';
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center; padding:1.8rem; color:#888; border:1px dashed #dcc7a8; border-radius:8px;">ยังไม่มีใบสมัครเข้ากรมตามเงื่อนไขที่เลือก</div>';
+        return;
+      }
+
+      filtered.forEach(a => {
+        const card = document.createElement('div');
+        card.className = 'worklog-card';
+        const answersHtml = (a.answers || []).map(ans =>
+          `<div><strong>${escapeHtml(ans.label)}:</strong> ${escapeHtml(ans.value || '-')}</div>`
+        ).join('');
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="color:var(--deep-red); font-size:1.05rem;">${escapeHtml(a.id)}</strong>
+                <span class="status-badge ${getApplyStatusBadgeClass(a.status)}">${escapeHtml(a.status)}</span>
+                <span style="font-size:0.82rem; color:#665;">📅 ${escapeHtml(a.date)}</span>
+              </div>
+              <div style="font-weight:700; margin-top:4px;">${escapeHtml(a.applicantName)} <span style="font-weight:400; color:#5865F2;">(Discord: ${escapeHtml(a.discord)})</span></div>
+              <div style="font-size:0.85rem; color:var(--gold-dark); font-weight:600;">ตำแหน่งที่สมัคร: ${escapeHtml(a.position)}</div>
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="action-btn-sm" onclick="copyApplicationSummary('${escapeHtml(a.id)}')"><i class="fas fa-copy"></i> Copy</button>
+              <button type="button" class="action-btn-sm" onclick="openReviewApplicationModal('${escapeHtml(a.id)}')" style="background:#fff8e6; border-color:var(--imperial-gold);"><i class="fas fa-gavel"></i> พิจารณา / นัดสัมภาษณ์</button>
+              <button type="button" class="action-btn-sm" onclick="deleteApplication('${escapeHtml(a.id)}')" style="color:#991b1b; border-color:#fca5a5;"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+          <div style="background:#fff; border:1px solid #ead9bd; border-radius:6px; padding:8px 10px; font-size:0.85rem; line-height:1.55;">
+            ${answersHtml}
+            ${a.adminNote ? `<div style="margin-top:6px; color:#047857; border-top:1px dashed #e2d1b3; padding-top:4px;"><strong>หมายเหตุผู้พิจารณา:</strong> ${escapeHtml(a.adminNote)}</div>` : ''}
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function copyApplicationSummary(appId) {
+      const a = getApplications().find(item => item.id === appId);
+      if (!a) return;
+      const text = [
+        `📄 ใบสมัครเข้ากรมอาญา [${a.id}]`,
+        ...(a.answers || []).map(ans => `• ${ans.label}: ${ans.value || '-'}`),
+        `⚖️ สถานะ: ${a.status}`
+      ].join('\n');
+      copyTextToClipboardWithFallback(text, `✓ Copy ข้อมูลใบสมัคร ${a.id} เรียบร้อย`);
+    }
+
+    function openReviewApplicationModal(appId) {
+      if (!hasPermission('manageRecruitment')) return;
+      const a = getApplications().find(item => item.id === appId);
+      if (!a) return;
+      document.getElementById('modalCaseTitle').innerHTML = `<i class="fas fa-user-check" style="color:var(--imperial-gold);"></i> พิจารณาใบสมัคร ${escapeHtml(a.id)}`;
+      document.getElementById('modalCaseContent').innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="background:#faf4e8; padding:10px; border-radius:8px; border:1px solid #e2cbab; font-size:0.9rem;">
+            <strong>ผู้สมัคร:</strong> ${escapeHtml(a.applicantName)} (Discord: ${escapeHtml(a.discord)})<br>
+            <strong>ตำแหน่ง:</strong> ${escapeHtml(a.position)}
+          </div>
+          <div>
+            <label>ผลการพิจารณา:</label>
+            <select id="reviewAppStatusSelect" style="width:100%;">
+              <option value="รอพิจารณา" ${a.status === 'รอพิจารณา' ? 'selected' : ''}>รอพิจารณา</option>
+              <option value="นัดสัมภาษณ์" ${a.status === 'นัดสัมภาษณ์' ? 'selected' : ''}>นัดสัมภาษณ์</option>
+              <option value="ผ่านการคัดเลือก" ${a.status === 'ผ่านการคัดเลือก' ? 'selected' : ''}>ผ่านการคัดเลือก</option>
+              <option value="ไม่ผ่านการคัดเลือก" ${a.status === 'ไม่ผ่านการคัดเลือก' ? 'selected' : ''}>ไม่ผ่านการคัดเลือก</option>
+            </select>
+          </div>
+          <div>
+            <label>ข้อความถึงผู้สมัคร (เช่น เวลานัดสัมภาษณ์ใน Discord / ผลคะแนน):</label>
+            <textarea id="reviewAppNoteInput" rows="3" style="width:100%;" placeholder="ระบุหมายเหตุ...">${escapeHtml(a.adminNote || '')}</textarea>
+          </div>
+          <div style="text-align:right; margin-top:8px;">
+            <button type="button" class="btn-gold" onclick="submitReviewApplicationModal('${escapeHtml(a.id)}')">
+              <i class="fas fa-save"></i> บันทึกผลการพิจารณา
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function submitReviewApplicationModal(appId) {
+      if (!hasPermission('manageRecruitment')) return;
+      const apps = getApplications();
+      const target = apps.find(a => a.id === appId);
+      if (!target) return;
+      target.status = document.getElementById('reviewAppStatusSelect')?.value || target.status;
+      target.adminNote = (document.getElementById('reviewAppNoteInput')?.value || '').trim();
+      saveApplications(apps);
+      logOfficerActivity('RECRUITMENT', `พิจารณาใบสมัคร ${appId} (${target.applicantName})`, `สถานะ: ${target.status}`, appId);
+      closeModal();
+      showToast(`✓ อัปเดตผลใบสมัคร ${appId} เรียบร้อยแล้ว`);
+    }
+
+    function deleteApplication(appId) {
+      if (!hasPermission('manageRecruitment')) return;
+      const apps = getApplications();
+      const target = apps.find(a => a.id === appId);
+      if (!target) return;
+      if (!confirm(`ต้องการลบใบสมัคร ${appId} (${target.applicantName}) ใช่หรือไม่?`)) return;
+      saveApplications(apps.filter(a => a.id !== appId));
+      logOfficerActivity('RECRUITMENT', `ลบใบสมัคร ${appId}`, target.applicantName, appId);
+      showToast('ลบใบสมัครเรียบร้อยแล้ว');
+    }
+
+    // ---------- Admin Editor for Recruitment Page & Form Fields ----------
+    function loadApplyAdminConfigValues() {
+      const cfg = getSiteConfig();
+      if (document.getElementById('custApplyOpen')) document.getElementById('custApplyOpen').value = cfg.applyOpen === false ? 'no' : 'yes';
+      if (document.getElementById('custApplyTitle')) document.getElementById('custApplyTitle').value = cfg.applyHeaderTitle || defaultSiteConfig.applyHeaderTitle;
+      if (document.getElementById('custApplySubtitle')) document.getElementById('custApplySubtitle').value = cfg.applyHeaderSubtitle || defaultSiteConfig.applyHeaderSubtitle;
+      if (document.getElementById('custApplySubmitBtn')) document.getElementById('custApplySubmitBtn').value = cfg.applySubmitBtn || defaultSiteConfig.applySubmitBtn;
+      if (document.getElementById('custApplyRequirements')) document.getElementById('custApplyRequirements').value = cfg.applyRequirements || defaultSiteConfig.applyRequirements;
+      if (document.getElementById('custApplyWarning')) document.getElementById('custApplyWarning').value = cfg.applyWarningText || defaultSiteConfig.applyWarningText;
+      if (document.getElementById('custApplyClosedMsg')) document.getElementById('custApplyClosedMsg').value = cfg.applyClosedMessage || defaultSiteConfig.applyClosedMessage;
+
+      renderAdminApplyPositionsList(cfg.applyPositions || defaultSiteConfig.applyPositions);
+      renderAdminApplyFieldsManager();
+    }
+
+    function renderAdminApplyPositionsList(positions) {
+      const box = document.getElementById('adminApplyPositionsList');
+      if (!box) return;
+      box.innerHTML = '';
+      (positions || []).forEach((pos, idx) => {
+        const row = document.createElement('div');
+        row.className = 'apply-pos-row';
+        row.style.display = 'flex';
+        row.style.gap = '8px';
+        row.style.alignItems = 'center';
+        row.innerHTML = `
+          <input type="text" class="apply-pos-input" value="${escapeHtml(pos)}" style="flex:1; padding:7px 10px;" placeholder="ชื่อตำแหน่งที่เปิดรับ...">
+          <button type="button" class="action-btn-sm" onclick="moveApplyPositionRow(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}><i class="fas fa-arrow-up"></i></button>
+          <button type="button" class="action-btn-sm" onclick="moveApplyPositionRow(${idx}, 1)" ${idx === positions.length - 1 ? 'disabled' : ''}><i class="fas fa-arrow-down"></i></button>
+          <button type="button" class="action-btn-sm" onclick="deleteApplyPositionRow(${idx})" style="color:#991b1b; border-color:#fca5a5;"><i class="fas fa-trash"></i></button>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function collectApplyPositionsFromDom() {
+      return Array.from(document.querySelectorAll('#adminApplyPositionsList .apply-pos-input'))
+        .map(inp => inp.value.trim())
+        .filter(Boolean);
+    }
+
+    function addApplyPositionRow() {
+      const cfg = getSiteConfig();
+      const cur = collectApplyPositionsFromDom();
+      const list = cur.length > 0 ? cur : [...(cfg.applyPositions || defaultSiteConfig.applyPositions)];
+      list.push('ตำแหน่งใหม่ในกรมอาญา');
+      renderAdminApplyPositionsList(list);
+    }
+
+    function moveApplyPositionRow(idx, dir) {
+      const list = collectApplyPositionsFromDom();
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      const [item] = list.splice(idx, 1);
+      list.splice(target, 0, item);
+      renderAdminApplyPositionsList(list);
+    }
+
+    function deleteApplyPositionRow(idx) {
+      const list = collectApplyPositionsFromDom();
+      if (list.length <= 1) {
+        alert('ต้องมีตำแหน่งที่เปิดรับอย่างน้อย 1 ตำแหน่ง');
+        return;
+      }
+      list.splice(idx, 1);
+      renderAdminApplyPositionsList(list);
+    }
+
+    function collectApplyFieldsEdits(cfg) {
+      if (!Array.isArray(cfg.applyFields)) cfg.applyFields = [...defaultSiteConfig.applyFields];
+      cfg.applyFields.forEach(f => {
+        const lbl = document.querySelector(`.apply-field-label[data-id="${f.id}"]`);
+        const ph = document.querySelector(`.apply-field-ph[data-id="${f.id}"]`);
+        const width = document.querySelector(`.apply-field-width[data-id="${f.id}"]`);
+        const req = document.querySelector(`.apply-field-req[data-id="${f.id}"]`);
+        if (lbl) f.label = lbl.value.trim() || f.label;
+        if (ph && !ph.disabled) f.placeholder = ph.value.trim();
+        if (width) f.width = width.value;
+        if (req) f.required = req.value === 'yes';
+      });
+    }
+
+    function renderAdminApplyFieldsManager() {
+      const box = document.getElementById('adminApplyFieldsManagerList');
+      if (!box) return;
+      const cfg = getSiteConfig();
+      const fields = Array.isArray(cfg.applyFields) && cfg.applyFields.length > 0 ? cfg.applyFields : defaultSiteConfig.applyFields;
+      box.innerHTML = '';
+
+      fields.forEach((f, idx) => {
+        const item = document.createElement('div');
+        item.style.background = '#faf6ef';
+        item.style.border = '1px solid #dcc7a8';
+        item.style.borderRadius = '8px';
+        item.style.padding = '12px';
+
+        const isSel = f.type === 'select';
+        item.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+            <strong style="color:var(--deep-red); font-size:0.94rem;"><i class="${escapeHtml(f.icon || 'fas fa-tag')}"></i> ${escapeHtml(f.label)} <span style="font-size:0.78rem; color:#776;">(${escapeHtml(f.type)})</span></strong>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="action-btn-sm" onclick="moveApplyField('${escapeHtml(f.id)}', -1)" ${idx === 0 ? 'disabled' : ''}><i class="fas fa-arrow-up"></i></button>
+              <button type="button" class="action-btn-sm" onclick="moveApplyField('${escapeHtml(f.id)}', 1)" ${idx === fields.length - 1 ? 'disabled' : ''}><i class="fas fa-arrow-down"></i></button>
+              <button type="button" class="action-btn-sm" onclick="deleteApplyField('${escapeHtml(f.id)}')" style="color:#991b1b; border-color:#fca5a5;"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:8px;">
+            <div>
+              <label style="font-size:0.8rem;">ชื่อหัวข้อช่อง:</label>
+              <input type="text" class="apply-field-label" data-id="${escapeHtml(f.id)}" value="${escapeHtml(f.label)}" style="width:100%;">
+            </div>
+            <div>
+              <label style="font-size:0.8rem;">คำอธิบายในช่อง (Placeholder):</label>
+              <input type="text" class="apply-field-ph" data-id="${escapeHtml(f.id)}" value="${escapeHtml(f.placeholder || '')}" ${isSel ? 'disabled' : ''} style="width:100%;">
+            </div>
+            <div>
+              <label style="font-size:0.8rem;">ความกว้าง:</label>
+              <select class="apply-field-width" data-id="${escapeHtml(f.id)}" style="width:100%;">
+                <option value="half" ${f.width === 'half' ? 'selected' : ''}>ครึ่งบรรทัด</option>
+                <option value="full" ${f.width === 'full' ? 'selected' : ''}>เต็มบรรทัด</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.8rem;">บังคับกรอก:</label>
+              <select class="apply-field-req" data-id="${escapeHtml(f.id)}" style="width:100%;">
+                <option value="yes" ${f.required ? 'selected' : ''}>บังคับกรอก (*)</option>
+                <option value="no" ${!f.required ? 'selected' : ''}>ไม่บังคับ</option>
+              </select>
+            </div>
+          </div>
+        `;
+        box.appendChild(item);
+      });
+    }
+
+    function addNewApplyFieldModal() {
+      if (!hasPermission('manageRecruitment')) return;
+      document.getElementById('modalCaseTitle').innerHTML = '<i class="fas fa-plus" style="color:var(--imperial-gold);"></i> เพิ่มช่องกรอกในใบสมัครเข้ากรม';
+      document.getElementById('modalCaseContent').innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label>ชื่อช่องกรอกใหม่ *:</label>
+            <input type="text" id="newApplyFieldLabel" placeholder="เช่น ความสามารถพิเศษ / เวลาออนไลน์ต่อวัน" style="width:100%;">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label>ประเภทช่อง:</label>
+              <select id="newApplyFieldType" style="width:100%;">
+                <option value="text">ข้อความสั้น (Text)</option>
+                <option value="textarea">ข้อความยาวหลายบรรทัด (Textarea)</option>
+                <option value="number">ตัวเลข (Number)</option>
+                <option value="date">วันที่ (Date)</option>
+              </select>
+            </div>
+            <div>
+              <label>ความกว้าง:</label>
+              <select id="newApplyFieldWidth" style="width:100%;">
+                <option value="half">ครึ่งบรรทัด</option>
+                <option value="full">เต็มบรรทัด</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label>ตัวอย่างข้อความในช่อง (Placeholder):</label>
+            <input type="text" id="newApplyFieldPh" placeholder="เช่น ระบุข้อมูล..." style="width:100%;">
+          </div>
+          <div>
+            <label><input type="checkbox" id="newApplyFieldReq" checked> บังคับให้ผู้สมัครต้องกรอกช่องนี้</label>
+          </div>
+          <div style="text-align:right;">
+            <button type="button" class="btn-gold" onclick="submitNewApplyField()"><i class="fas fa-plus"></i> เพิ่มช่องเข้าใบสมัคร</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function submitNewApplyField() {
+      if (!hasPermission('manageRecruitment')) return;
+      const label = (document.getElementById('newApplyFieldLabel')?.value || '').trim();
+      if (!label) {
+        alert('กรุณากรอกชื่อช่องกรอกใหม่');
+        return;
+      }
+      const cfg = getSiteConfig();
+      collectApplyFieldsEdits(cfg);
+      cfg.applyFields.push({
+        id: 'apply_custom_' + Date.now(),
+        label,
+        type: document.getElementById('newApplyFieldType')?.value || 'text',
+        placeholder: (document.getElementById('newApplyFieldPh')?.value || '').trim(),
+        width: document.getElementById('newApplyFieldWidth')?.value || 'half',
+        required: !!document.getElementById('newApplyFieldReq')?.checked,
+        icon: 'fas fa-pen'
+      });
+      saveSiteConfig(cfg);
+      logOfficerActivity('RECRUITMENT', `เพิ่มช่องในใบสมัครเข้ากรม: ${label}`);
+      closeModal();
+      renderAdminApplyFieldsManager();
+      showToast(`✓ เพิ่มช่อง "${label}" ลงในใบสมัครแล้ว`);
+    }
+
+    function moveApplyField(fieldId, dir) {
+      if (!hasPermission('manageRecruitment')) return;
+      const cfg = getSiteConfig();
+      collectApplyFieldsEdits(cfg);
+      const idx = cfg.applyFields.findIndex(f => f.id === fieldId);
+      const target = idx + dir;
+      if (idx === -1 || target < 0 || target >= cfg.applyFields.length) return;
+      const [item] = cfg.applyFields.splice(idx, 1);
+      cfg.applyFields.splice(target, 0, item);
+      saveSiteConfig(cfg);
+      renderAdminApplyFieldsManager();
+    }
+
+    function deleteApplyField(fieldId) {
+      if (!hasPermission('manageRecruitment')) return;
+      const cfg = getSiteConfig();
+      if ((cfg.applyFields || []).length <= 1) {
+        alert('ต้องเหลือช่องกรอกในใบสมัครอย่างน้อย 1 ช่อง');
+        return;
+      }
+      const target = cfg.applyFields.find(f => f.id === fieldId);
+      if (!target) return;
+      if (!confirm(`ต้องการลบช่อง "${target.label}" ออกจากใบสมัครใช่หรือไม่?`)) return;
+      cfg.applyFields = cfg.applyFields.filter(f => f.id !== fieldId);
+      saveSiteConfig(cfg);
+      logOfficerActivity('RECRUITMENT', `ลบช่องจากใบสมัครเข้ากรม: ${target.label}`);
+      renderAdminApplyFieldsManager();
+      showToast(`ลบช่อง "${target.label}" เรียบร้อยแล้ว`);
+    }
+
+    function saveApplyConfigSettings() {
+      if (!hasPermission('manageRecruitment')) {
+        alert('⚠️ ท่านไม่มีสิทธิ์แก้ไขระบบสมัครเข้ากรม');
+        return;
+      }
+      const cfg = getSiteConfig();
+      cfg.applyOpen = (document.getElementById('custApplyOpen')?.value || 'yes') === 'yes';
+      cfg.applyHeaderTitle = (document.getElementById('custApplyTitle')?.value || '').trim() || defaultSiteConfig.applyHeaderTitle;
+      cfg.applyHeaderSubtitle = (document.getElementById('custApplySubtitle')?.value || '').trim() || defaultSiteConfig.applyHeaderSubtitle;
+      cfg.applySubmitBtn = (document.getElementById('custApplySubmitBtn')?.value || '').trim() || defaultSiteConfig.applySubmitBtn;
+      cfg.applyRequirements = (document.getElementById('custApplyRequirements')?.value || '').trim() || defaultSiteConfig.applyRequirements;
+      cfg.applyWarningText = (document.getElementById('custApplyWarning')?.value || '').trim() || defaultSiteConfig.applyWarningText;
+      cfg.applyClosedMessage = (document.getElementById('custApplyClosedMsg')?.value || '').trim() || defaultSiteConfig.applyClosedMessage;
+
+      const positions = collectApplyPositionsFromDom();
+      if (positions.length > 0) cfg.applyPositions = positions;
+      collectApplyFieldsEdits(cfg);
+
+      if (!saveSiteConfig(cfg)) return;
+      logOfficerActivity('RECRUITMENT', 'บันทึกการตั้งค่าระบบสมัครเข้ากรม', `สถานะรับสมัคร: ${cfg.applyOpen ? 'เปิด' : 'ปิด'} | ตำแหน่ง: ${cfg.applyPositions.length} | ช่องกรอก: ${cfg.applyFields.length}`);
+      loadApplyAdminConfigValues();
+      showToast('✓ บันทึกการตั้งค่าระบบสมัครเข้ากรมทั้งหมดเรียบร้อย (Real-time)');
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       applySiteConfig(getSiteConfig());
       const dateInput = document.getElementById('incidentDate');
@@ -7791,6 +9469,7 @@ window.__BAKED_INITIAL_CASES__ = null;
         dateInput.value = new Date().toISOString().slice(0, 10);
       }
       renderMySubmittedCases();
+      renderMyApplicationsPanel();
       renderRegistryTable();
       renderOfficerTable();
       updateStats();
