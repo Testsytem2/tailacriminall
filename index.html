@@ -2938,17 +2938,21 @@
           </div>
         </div>
 
-        <!-- TAB LEAVE: ระบบแจ้งลาเจ้าหน้าที่ -->
+        <!-- TAB LEAVE: ระบบแจ้งลาเจ้าหน้าที่ (แยกสิทธิ์เปิดดู/ยื่นลา กับ อนุมัติ/ลบใบลา) -->
         <div id="adminTabLeave" style="display: none;">
           <div class="customizer-box">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
               <div>
                 <h4 style="margin-bottom:4px; border:none; padding:0;"><i class="fas fa-calendar-minus"></i> ระบบแจ้งลาปฏิบัติราชการของเจ้าหน้าที่</h4>
-                <p style="font-size:0.88rem; color:#665; margin:0;">เจ้าหน้าที่สามารถยื่นใบลา กำหนดวันลาและผู้รับช่วงต่อคดีได้ ส่วนแอดมิน/ผู้มีสิทธิ์สามารถอนุมัติหรือไม่อนุมัติได้</p>
+                <p style="font-size:0.88rem; color:#665; margin:0;">เจ้าหน้าที่ที่มีสิทธิ์สามารถยื่นใบลา กำหนดวันลาและผู้รับช่วงต่อคดีได้ ส่วนแอดมิน/ผู้มีสิทธิ์อนุมัติสามารถอนุมัติหรือไม่อนุมัติได้</p>
               </div>
-              <button type="button" class="btn-gold" onclick="openLeaveRequestModal()">
+              <button type="button" id="btnSubmitLeaveModal" class="btn-gold" onclick="openLeaveRequestModal()">
                 <i class="fas fa-plus"></i> ยื่นใบลาใหม่
               </button>
+            </div>
+
+            <div id="adminLeaveReadOnlyBanner" style="display:none; background:#fff8eb; border:1px solid #e6d1a7; border-radius:8px; padding:0.8rem 1rem; margin-bottom:1rem; font-size:0.86rem; color:#6b4416;">
+              <i class="fas fa-lock" style="color:var(--primary-crimson);"></i> <strong>สิทธิ์ปัจจุบัน:</strong> ท่านสามารถเปิดดูรายการใบลา Copy ใบลา และยื่นใบลาได้เท่านั้น — การอนุมัติ ไม่อนุมัติ หรือลบใบลา สงวนไว้เฉพาะผู้ดูแลหรือรหัสที่ได้รับสิทธิ์อนุมัติใบลา
             </div>
 
             <div class="audit-stats-grid" id="leaveStatsGrid"></div>
@@ -2968,9 +2972,9 @@
           </div>
         </div>
 
-        <!-- TAB RECRUITMENT: ระบบสมัครเข้ากรม (ตรวจใบสมัคร + แก้ไขฟอร์มสมัครได้ทั้งหมด) -->
+        <!-- TAB RECRUITMENT: ระบบสมัครเข้ากรม (แยกสิทธิ์เปิดดู/ตรวจใบสมัคร กับ แก้ไขฟอร์มสมัคร) -->
         <div id="adminTabRecruitment" style="display: none;">
-          <div class="customizer-box" style="margin-bottom:1.2rem;">
+          <div class="customizer-box" id="adminApplicationsSectionBox" style="margin-bottom:1.2rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
               <div>
                 <h4 style="margin-bottom:4px; border:none; padding:0;"><i class="fas fa-inbox"></i> รายการใบสมัครเข้ากรมอาญา</h4>
@@ -2990,7 +2994,11 @@
             <div id="adminApplicationsList" style="display:flex; flex-direction:column; gap:10px;"></div>
           </div>
 
-          <div class="customizer-box">
+          <div id="adminApplyReadOnlyBanner" style="display:none; background:#fff8eb; border:1px solid #e6d1a7; border-radius:8px; padding:0.9rem 1.1rem; margin-bottom:1.2rem; font-size:0.88rem; color:#6b4416;">
+            <i class="fas fa-lock" style="color:var(--primary-crimson);"></i> <strong>สิทธิ์ปัจจุบัน:</strong> ท่านได้รับสิทธิ์เปิดดูและพิจารณาใบสมัครเข้ากรมเท่านั้น — ส่วนแก้ไขหน้าและแบบฟอร์มรับสมัครสงวนไว้เฉพาะผู้ดูแลหรือรหัสที่ได้รับสิทธิ์แก้ฟอร์ม
+          </div>
+
+          <div class="customizer-box" id="adminApplyFormEditorBox">
             <h4><i class="fas fa-sliders"></i> แก้ไขหน้า &amp; แบบฟอร์มรับสมัครเข้ากรม (แก้ได้ทั้งหมด)</h4>
             <div class="customizer-grid">
               <div>
@@ -4196,14 +4204,24 @@ window.__BAKED_INITIAL_CASES__ = null;
       { key: 'editAnnouncements', label: 'จัดการประกาศต่างๆ & คำสั่งอาญา', desc: 'สร้าง แก้ไข ปักหมุด ซ่อน ลบประกาศต่างๆ และแก้ไขประกาศคำสั่งการกรมอาญา', icon: 'fas fa-bullhorn' },
       { key: 'manageCodes', label: 'สร้าง/แก้ไขรหัสผ่านและกำหนดสิทธิ์ (รหัสประกาศ/เจ้าหน้าที่)', desc: 'สร้างรหัสประกาศ รหัสเจ้าหน้าที่ และแก้ไขสิทธิ์ของรหัสอื่นๆ ในระบบได้', icon: 'fas fa-user-lock' },
       { key: 'viewAuditLogs', label: 'ดูประวัติใช้งานเจ้าหน้าที่ (Audit Log)', desc: 'ตรวจสอบประวัติว่าใครล็อกอินด้วยรหัสไหนและทำรายการอะไรบ้าง', icon: 'fas fa-clock-rotate-left' },
-      { key: 'manageLeave', label: 'อนุมัติ / จัดการใบลาเจ้าหน้าที่', desc: 'อนุมัติ ไม่อนุมัติ และลบรายการแจ้งลาของเจ้าหน้าที่', icon: 'fas fa-calendar-check' },
-      { key: 'manageRecruitment', label: 'จัดการระบบสมัครเข้ากรม & แก้ไขฟอร์มสมัคร', desc: 'ตรวจใบสมัครเข้ากรม นัดสัมภาษณ์ ตัดสินผล และแก้แบบฟอร์มรับสมัคร', icon: 'fas fa-user-plus' }
+      { key: 'viewLeave', label: 'เปิดดู & ยื่นใบลาเจ้าหน้าที่ (อนุมัติไม่ได้)', desc: 'เปิดแท็บระบบแจ้งลา ดูรายการใบลา Copy ใบลา และยื่นใบลาของตนเองได้ (แต่อนุมัติ/ไม่อนุมัติ/ลบไม่ได้)', icon: 'fas fa-calendar-minus' },
+      { key: 'manageLeave', label: 'อนุมัติ / ไม่อนุมัติ / ลบใบลาเจ้าหน้าที่', desc: 'กดอนุมัติ ไม่อนุมัติ และลบรายการใบลาของเจ้าหน้าที่ได้', icon: 'fas fa-calendar-check' },
+      { key: 'manageRecruitment', label: 'เปิดดู & พิจารณาใบสมัครเข้ากรม (แก้ฟอร์มไม่ได้)', desc: 'เปิดแท็บระบบสมัครเข้ากรม ดูใบสมัคร นัดสัมภาษณ์ ตัดสินผล และ Copy ข้อมูลได้ (แก้ไขแบบฟอร์มไม่ได้)', icon: 'fas fa-user-check' },
+      { key: 'editRecruitmentForm', label: 'แก้ไขหน้า & แบบฟอร์มสมัครเข้ากรม', desc: 'เปิด-ปิดรับสมัคร แก้ข้อความ คุณสมบัติ ตำแหน่ง และเพิ่ม/ลบ/แก้ช่องกรอกในใบสมัคร', icon: 'fas fa-sliders' }
     ];
 
     const ACCESS_CODE_PRESETS = {
       announcer: {
         label: 'ฝ่ายประกาศ / ผู้ดูแลคำสั่งอาญา',
         permissions: { viewFullCases: false, changeCaseStatus: false, editCaseDetails: false, editVerdict: false, deleteCases: false, editSiteContent: false, editDivisions: false, editFormConfig: false, editAnnouncements: true, manageCodes: false }
+      },
+      recruiter: {
+        label: 'ฝ่ายรับสมัคร / สัมภาษณ์ (เปิดดูใบสมัครได้ — แก้ฟอร์มไม่ได้)',
+        permissions: { viewFullCases: false, changeCaseStatus: false, editCaseDetails: false, editVerdict: false, deleteCases: false, editSiteContent: false, editDivisions: false, editFormConfig: false, editAnnouncements: false, manageCodes: false, manageRecruitment: true, editRecruitmentForm: false }
+      },
+      leaveMember: {
+        label: 'ฝ่ายแจ้งลา (เปิดดู & ยื่นใบลา — อนุมัติไม่ได้)',
+        permissions: { viewFullCases: false, changeCaseStatus: false, editCaseDetails: false, editVerdict: false, deleteCases: false, editSiteContent: false, editDivisions: false, editFormConfig: false, editAnnouncements: false, manageCodes: false, viewLeave: true, manageLeave: false }
       },
       judge: {
         label: 'คณะตุลาการ / ผู้พิพากษา',
@@ -4223,7 +4241,7 @@ window.__BAKED_INITIAL_CASES__ = null;
       },
       subadmin: {
         label: 'ผู้ช่วยผู้ดูแลระบบ (สร้างรหัส & จัดการทั้งหมด)',
-        permissions: { viewFullCases: true, changeCaseStatus: true, editCaseDetails: true, editVerdict: true, deleteCases: true, editSiteContent: true, editDivisions: true, editFormConfig: true, editAnnouncements: true, manageCodes: true, viewAuditLogs: true, manageLeave: true, manageRecruitment: true }
+        permissions: { viewFullCases: true, changeCaseStatus: true, editCaseDetails: true, editVerdict: true, deleteCases: true, editSiteContent: true, editDivisions: true, editFormConfig: true, editAnnouncements: true, manageCodes: true, viewAuditLogs: true, viewLeave: true, manageLeave: true, manageRecruitment: true, editRecruitmentForm: true }
       }
     };
 
@@ -4251,7 +4269,9 @@ window.__BAKED_INITIAL_CASES__ = null;
           editDivisions: false,
           editFormConfig: false,
           editAnnouncements: false,
-          manageCodes: false
+          manageCodes: false,
+          viewLeave: true,
+          manageLeave: false
         };
       }
       if (currentUserRole === 'custom') {
@@ -4824,6 +4844,10 @@ window.__BAKED_INITIAL_CASES__ = null;
       return hasPermission('viewFullCases') || hasPermission('changeCaseStatus') || hasPermission('editCaseDetails') || hasPermission('editVerdict') || hasPermission('deleteCases');
     }
 
+    function canAccessLeaveTab() {
+      return hasPermission('viewLeave') || hasPermission('manageLeave');
+    }
+
     function switchAdminTab(tabKey) {
       const btnCases = document.getElementById('btnSubnavCases');
       const btnMyWork = document.getElementById('btnSubnavMyWork');
@@ -4854,8 +4878,8 @@ window.__BAKED_INITIAL_CASES__ = null;
       // Enforce permission per tab
       if (tabKey === 'cases' && !canAccessCasesTab()) return;
       if (tabKey === 'mywork' && !isAdminLoggedIn) return;
-      if (tabKey === 'leave' && !isAdminLoggedIn) return;
-      if (tabKey === 'recruitment' && !hasPermission('manageRecruitment')) return;
+      if (tabKey === 'leave' && !canAccessLeaveTab()) return;
+      if (tabKey === 'recruitment' && !(hasPermission('manageRecruitment') || hasPermission('editRecruitmentForm'))) return;
       if (tabKey === 'customizer' && !hasPermission('editSiteContent')) return;
       if (tabKey === 'executives' && !hasPermission('editSiteContent')) return;
       if (tabKey === 'divisions' && !hasPermission('editDivisions')) return;
@@ -4883,8 +4907,16 @@ window.__BAKED_INITIAL_CASES__ = null;
       } else if (tabKey === 'recruitment') {
         if (btnRecruit) btnRecruit.classList.add('active');
         if (tabRecruit) tabRecruit.style.display = 'block';
-        loadApplyAdminConfigValues();
-        renderAdminApplicationsList();
+        const canViewApps = hasPermission('manageRecruitment');
+        const canEditApplyForm = hasPermission('editRecruitmentForm');
+        const appsBox = document.getElementById('adminApplicationsSectionBox');
+        const editorBox = document.getElementById('adminApplyFormEditorBox');
+        const roBanner = document.getElementById('adminApplyReadOnlyBanner');
+        if (appsBox) appsBox.style.display = canViewApps ? 'block' : 'none';
+        if (editorBox) editorBox.style.display = canEditApplyForm ? 'block' : 'none';
+        if (roBanner) roBanner.style.display = (canViewApps && !canEditApplyForm) ? 'block' : 'none';
+        if (canEditApplyForm) loadApplyAdminConfigValues();
+        if (canViewApps) renderAdminApplicationsList();
       } else if (tabKey === 'customizer') {
         if (btnCust) btnCust.classList.add('active');
         if (tabCust) tabCust.style.display = 'block';
@@ -4969,13 +5001,16 @@ window.__BAKED_INITIAL_CASES__ = null;
         const allowAnn = hasPermission('editAnnouncements');
         const allowCodes = hasPermission('manageCodes');
         const allowAudit = hasPermission('viewAuditLogs');
-        const allowRecruit = hasPermission('manageRecruitment');
+        const allowRecruitApps = hasPermission('manageRecruitment');
+        const allowRecruitForm = hasPermission('editRecruitmentForm');
+        const allowRecruitAny = allowRecruitApps || allowRecruitForm;
+        const allowLeaveAny = canAccessLeaveTab();
         const allowMainOrder = allowAnn || allowCust;
 
         if (subnavCases) subnavCases.style.display = allowCases ? 'inline-flex' : 'none';
         if (subnavMyWork) subnavMyWork.style.display = 'inline-flex';
-        if (subnavLeave) subnavLeave.style.display = 'inline-flex';
-        if (subnavRecruit) subnavRecruit.style.display = allowRecruit ? 'inline-flex' : 'none';
+        if (subnavLeave) subnavLeave.style.display = allowLeaveAny ? 'inline-flex' : 'none';
+        if (subnavRecruit) subnavRecruit.style.display = allowRecruitAny ? 'inline-flex' : 'none';
         if (subnavCust) subnavCust.style.display = allowCust ? 'inline-flex' : 'none';
         if (subnavExec) subnavExec.style.display = allowCust ? 'inline-flex' : 'none';
         if (subnavDiv) subnavDiv.style.display = allowDiv ? 'inline-flex' : 'none';
@@ -4988,7 +5023,12 @@ window.__BAKED_INITIAL_CASES__ = null;
         renderPublishSyncStatusBox();
         if (aboutEditBtn) aboutEditBtn.style.display = allowCust ? 'inline-flex' : 'none';
         if (execEditBtn) execEditBtn.style.display = allowCust ? 'inline-flex' : 'none';
-        if (applyEditBtn) applyEditBtn.style.display = allowRecruit ? 'inline-flex' : 'none';
+        if (applyEditBtn) {
+          applyEditBtn.style.display = allowRecruitAny ? 'inline-flex' : 'none';
+          applyEditBtn.innerHTML = allowRecruitForm
+            ? '<i class="fas fa-pen-to-square"></i> แก้ไขแบบฟอร์ม &amp; จัดการใบสมัคร'
+            : '<i class="fas fa-inbox"></i> ดูและพิจารณาใบสมัครเข้ากรม';
+        }
         if (statusAddBtn) statusAddBtn.style.display = (currentUserRole === 'admin' || allowForm) ? 'inline-flex' : 'none';
         if (annInlineBtn) annInlineBtn.style.display = allowAnn ? 'inline-flex' : 'none';
         if (homeAnnBtn) homeAnnBtn.style.display = allowAnn ? 'inline-flex' : 'none';
@@ -5022,7 +5062,8 @@ window.__BAKED_INITIAL_CASES__ = null;
         else if (allowForm) switchAdminTab('formconfig');
         else if (allowAnn) switchAdminTab('announcements');
         else if (allowCodes) switchAdminTab('accesscodes');
-        else if (allowRecruit) switchAdminTab('recruitment');
+        else if (allowRecruitAny) switchAdminTab('recruitment');
+        else if (allowLeaveAny) switchAdminTab('leave');
         else if (allowAudit) switchAdminTab('auditlogs');
         else switchAdminTab('mywork');
 
@@ -5214,6 +5255,8 @@ window.__BAKED_INITIAL_CASES__ = null;
           <label style="font-size:0.84rem; color:#665; display:block; margin-bottom:5px;">เลือกชุดสิทธิ์สำเร็จรูป (หรือติ๊กเลือกเองด้านล่าง):</label>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
             <button type="button" class="action-btn-sm" onclick="applyAccessCodePreset('announcer')" style="border-color:var(--imperial-gold); background:#fff8e6;"><i class="fas fa-bullhorn"></i> รหัสฝ่ายประกาศ</button>
+            <button type="button" class="action-btn-sm" onclick="applyAccessCodePreset('recruiter')" style="border-color:var(--imperial-gold); background:#fff8e6;"><i class="fas fa-user-check"></i> ฝ่ายรับสมัคร (แก้ฟอร์มไม่ได้)</button>
+            <button type="button" class="action-btn-sm" onclick="applyAccessCodePreset('leaveMember')" style="border-color:var(--imperial-gold); background:#fff8e6;"><i class="fas fa-calendar-minus"></i> ฝ่ายแจ้งลา (อนุมัติไม่ได้)</button>
             <button type="button" class="action-btn-sm" onclick="applyAccessCodePreset('judge')"><i class="fas fa-gavel"></i> ผู้พิพากษา (ออกคำตัดสิน)</button>
             <button type="button" class="action-btn-sm" onclick="applyAccessCodePreset('investigator')"><i class="fas fa-magnifying-glass"></i> พนักงานสืบสวน</button>
             <button type="button" class="action-btn-sm" onclick="applyAccessCodePreset('editor')"><i class="fas fa-image"></i> ผู้ดูแลเนื้อหาเว็บ</button>
@@ -8650,6 +8693,8 @@ window.__BAKED_INITIAL_CASES__ = null;
       const all = getLeaveRequests();
       const today = new Date().toISOString().slice(0, 10);
       const canManage = hasPermission('manageLeave');
+      const roBanner = document.getElementById('adminLeaveReadOnlyBanner');
+      if (roBanner) roBanner.style.display = (canAccessLeaveTab() && !canManage) ? 'block' : 'none';
 
       const pendingCount = all.filter(l => l.status === 'รออนุมัติ').length;
       const approvedCount = all.filter(l => l.status === 'อนุมัติแล้ว').length;
@@ -8726,7 +8771,10 @@ window.__BAKED_INITIAL_CASES__ = null;
     }
 
     function openLeaveRequestModal() {
-      if (!isAdminLoggedIn) return;
+      if (!isAdminLoggedIn || !canAccessLeaveTab()) {
+        alert('⚠️ รหัสผ่านของท่านไม่มีสิทธิ์เข้าใช้งานระบบแจ้งลา');
+        return;
+      }
       const cfg = getSiteConfig();
       const actor = getCurrentActorInfo();
       const today = new Date().toISOString().slice(0, 10);
@@ -8791,7 +8839,7 @@ window.__BAKED_INITIAL_CASES__ = null;
     }
 
     function submitLeaveRequestModal() {
-      if (!isAdminLoggedIn) return;
+      if (!isAdminLoggedIn || !canAccessLeaveTab()) return;
       const officerName = (document.getElementById('leaveOfficerNameInput')?.value || '').trim();
       const dept = (document.getElementById('leaveDeptSelect')?.value || '').trim() || 'กรมอาญา';
       const leaveType = (document.getElementById('leaveTypeSelect')?.value || '').trim() || 'ลากิจ';
@@ -9248,6 +9296,10 @@ window.__BAKED_INITIAL_CASES__ = null;
     }
 
     function addApplyPositionRow() {
+      if (!hasPermission('editRecruitmentForm')) {
+        alert('⚠️ รหัสผ่านของท่านไม่มีสิทธิ์แก้ไขแบบฟอร์มสมัครเข้ากรม');
+        return;
+      }
       const cfg = getSiteConfig();
       const cur = collectApplyPositionsFromDom();
       const list = cur.length > 0 ? cur : [...(cfg.applyPositions || defaultSiteConfig.applyPositions)];
@@ -9256,6 +9308,7 @@ window.__BAKED_INITIAL_CASES__ = null;
     }
 
     function moveApplyPositionRow(idx, dir) {
+      if (!hasPermission('editRecruitmentForm')) return;
       const list = collectApplyPositionsFromDom();
       const target = idx + dir;
       if (target < 0 || target >= list.length) return;
@@ -9265,6 +9318,7 @@ window.__BAKED_INITIAL_CASES__ = null;
     }
 
     function deleteApplyPositionRow(idx) {
+      if (!hasPermission('editRecruitmentForm')) return;
       const list = collectApplyPositionsFromDom();
       if (list.length <= 1) {
         alert('ต้องมีตำแหน่งที่เปิดรับอย่างน้อย 1 ตำแหน่ง');
@@ -9342,7 +9396,10 @@ window.__BAKED_INITIAL_CASES__ = null;
     }
 
     function addNewApplyFieldModal() {
-      if (!hasPermission('manageRecruitment')) return;
+      if (!hasPermission('editRecruitmentForm')) {
+        alert('⚠️ รหัสผ่านของท่านเปิดดูใบสมัครได้เท่านั้น ไม่มีสิทธิ์แก้ไขแบบฟอร์มสมัครเข้ากรม');
+        return;
+      }
       document.getElementById('modalCaseTitle').innerHTML = '<i class="fas fa-plus" style="color:var(--imperial-gold);"></i> เพิ่มช่องกรอกในใบสมัครเข้ากรม';
       document.getElementById('modalCaseContent').innerHTML = `
         <div style="display:flex; flex-direction:column; gap:10px;">
@@ -9384,7 +9441,7 @@ window.__BAKED_INITIAL_CASES__ = null;
     }
 
     function submitNewApplyField() {
-      if (!hasPermission('manageRecruitment')) return;
+      if (!hasPermission('editRecruitmentForm')) return;
       const label = (document.getElementById('newApplyFieldLabel')?.value || '').trim();
       if (!label) {
         alert('กรุณากรอกชื่อช่องกรอกใหม่');
@@ -9409,7 +9466,7 @@ window.__BAKED_INITIAL_CASES__ = null;
     }
 
     function moveApplyField(fieldId, dir) {
-      if (!hasPermission('manageRecruitment')) return;
+      if (!hasPermission('editRecruitmentForm')) return;
       const cfg = getSiteConfig();
       collectApplyFieldsEdits(cfg);
       const idx = cfg.applyFields.findIndex(f => f.id === fieldId);
@@ -9422,7 +9479,7 @@ window.__BAKED_INITIAL_CASES__ = null;
     }
 
     function deleteApplyField(fieldId) {
-      if (!hasPermission('manageRecruitment')) return;
+      if (!hasPermission('editRecruitmentForm')) return;
       const cfg = getSiteConfig();
       if ((cfg.applyFields || []).length <= 1) {
         alert('ต้องเหลือช่องกรอกในใบสมัครอย่างน้อย 1 ช่อง');
@@ -9439,8 +9496,8 @@ window.__BAKED_INITIAL_CASES__ = null;
     }
 
     function saveApplyConfigSettings() {
-      if (!hasPermission('manageRecruitment')) {
-        alert('⚠️ ท่านไม่มีสิทธิ์แก้ไขระบบสมัครเข้ากรม');
+      if (!hasPermission('editRecruitmentForm')) {
+        alert('⚠️ รหัสผ่านของท่านเปิดดูใบสมัครได้เท่านั้น ไม่มีสิทธิ์แก้ไขแบบฟอร์มสมัครเข้ากรม');
         return;
       }
       const cfg = getSiteConfig();
