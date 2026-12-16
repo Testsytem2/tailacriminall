@@ -3158,6 +3158,25 @@ NOTIFY pgrst, 'reload schema';</pre>
               </label>
             </div>
           </div>
+
+          <div class="customizer-box" style="border-color:#d4b98c; background:#fffdf8;">
+            <h4><i class="fas fa-shield-halved"></i> ระบบสำรองและกู้คืนข้อมูล (Backup &amp; Recovery)</h4>
+            <p style="font-size:0.88rem; color:#554; margin-bottom:1rem;">
+              แนะนำให้กดดาวน์โหลดไฟล์สำรองข้อมูล (.json) เก็บไว้เป็นระยะ และหากคดีความเกิดสูญหายสามารถนำเข้าจากไฟล์สำรอง หรือกู้คืนร่องรอยคดีเท่าที่เหลืออยู่ในประวัติใช้งาน (Audit Log &amp; บันทึกงาน) ได้ทันที
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="action-btn-sm" onclick="exportBackupJson()" style="background:#eff6ff; border-color:#93c5fd; color:#1d4ed8;">
+                <i class="fas fa-file-arrow-down"></i> ดาวน์โหลดไฟล์สำรองข้อมูลทั้งหมด (.json)
+              </button>
+              <label class="action-btn-sm" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px; background:#f0fdf4; border-color:#86efac; color:#166534;">
+                <i class="fas fa-file-arrow-up"></i> นำเข้า / กู้คืนจากไฟล์สำรอง (.json)
+                <input type="file" id="importBackupJsonInput" accept=".json" style="display:none;" onchange="importBackupJson(this)">
+              </label>
+              <button type="button" class="action-btn-sm" onclick="recoverCasesFromCloudLogs()" style="background:#fef3c7; border-color:#fcd34d; color:#92400e;">
+                <i class="fas fa-clock-rotate-left"></i> กู้คืนคดีที่เหลือใน Audit Log / บันทึกงาน
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -3288,6 +3307,8 @@ window.__BAKED_INITIAL_CASES__ = null;
     let sbRealtimeChannel = null;
     let isSupabaseReady = false;
     let isSupabaseVerified = false;
+    let hasCloudCasesSynced = false;
+    let isUsingUnverifiedInitialCases = false;
     let supabaseErrorNotice = '';
 
     function updateSyncStatusIndicator(state, customMsg) {
@@ -3371,6 +3392,8 @@ window.__BAKED_INITIAL_CASES__ = null;
           if (typeof renderAdminAnnouncementsList === 'function') renderAdminAnnouncementsList();
         }
       } else if (key === 'cases') {
+        hasCloudCasesSynced = true;
+        isUsingUnverifiedInitialCases = false;
         const normalized = normalizeCasesFromRemote(data);
         const nextJson = JSON.stringify(normalized);
         if (localStorage.getItem('dalisi_crime_cases') === nextJson) return;
@@ -3450,13 +3473,19 @@ window.__BAKED_INITIAL_CASES__ = null;
         }
         const rows = JSON.parse(text || '[]');
         isSupabaseVerified = true;
+        hasCloudCasesSynced = true;
         supabaseErrorNotice = '';
+        let hasRemoteCasesRow = false;
         if (Array.isArray(rows)) {
           rows.forEach(r => {
+            if (r && r.key === 'cases') hasRemoteCasesRow = true;
             if (r && r.key && r.data !== undefined) {
               handleSupabaseRemoteRow(r.key, r.data);
             }
           });
+        }
+        if (!hasRemoteCasesRow) {
+          isUsingUnverifiedInitialCases = false;
         }
         updateSyncStatusIndicator('connected', 'เชื่อมต่อ Supabase Cloud Real-time แล้ว (ซิงค์ทุกคนอัตโนมัติ)');
         if (showNotify) {
@@ -3507,6 +3536,7 @@ window.__BAKED_INITIAL_CASES__ = null;
 
     function initSupabaseSync(cfgObj) {
       const activeCfg = cfgObj || getActiveSupabaseConfig();
+      hasCloudCasesSynced = false;
       if (!activeCfg || !activeCfg.url || !activeCfg.anonKey) {
         isSupabaseReady = false;
         isSupabaseVerified = false;
@@ -4514,19 +4544,40 @@ window.__BAKED_INITIAL_CASES__ = null;
     // ==================== END AUDIT LOG ENGINE ====================
 
     function getCases() {
+      const cloudNetworkAvailable = isSupabaseReady && typeof fetch === 'function';
       const stored = localStorage.getItem("dalisi_crime_cases");
       if (stored) {
         try {
-          return JSON.parse(stored);
-        } catch(e) {
-          return initialCases;
-        }
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) {
+            return parsed;
+          }
+        } catch(e) {}
       }
+      if (cloudNetworkAvailable && !hasCloudCasesSynced) {
+        // Do not persist dummy sample cases into localStorage before cloud sync finishes
+        isUsingUnverifiedInitialCases = true;
+        return JSON.parse(JSON.stringify(initialCases));
+      }
+      isUsingUnverifiedInitialCases = false;
       localStorage.setItem("dalisi_crime_cases", JSON.stringify(initialCases));
-      return initialCases;
+      return JSON.parse(JSON.stringify(initialCases));
     }
 
-    function saveCases(data) {
+    function saveCases(data, options) {
+      const opts = options || {};
+      const cloudNetworkAvailable = isSupabaseReady && typeof fetch === 'function';
+      if (cloudNetworkAvailable && !hasCloudCasesSynced && !opts.allowBeforeSync) {
+        alert("⚠️ ระบบกำลังซิงค์ข้อมูลคดีล่าสุดจาก Cloud (Supabase) กรุณารอสักครู่หรือกดรีเฟรชหน้าเว็บแล้วลองใหม่อีกครั้ง (เพื่อป้องกันข้อมูลตัวอย่างทับข้อมูลจริงบน Cloud)");
+        pullAllFromSupabase(false);
+        return false;
+      }
+      if (cloudNetworkAvailable && isUsingUnverifiedInitialCases && !opts.allowInitialOverwrite) {
+        alert("⚠️ ข้อมูลที่แสดงอยู่เป็นเพียงข้อมูลตัวอย่างชั่วคราว ระบบกำลังดึงข้อมูลจริงจาก Cloud กรุณารอสักครู่แล้วลองใหม่");
+        pullAllFromSupabase(false);
+        return false;
+      }
+      isUsingUnverifiedInitialCases = false;
       try {
         localStorage.setItem("dalisi_crime_cases", JSON.stringify(data));
       } catch (err) {
@@ -4662,12 +4713,40 @@ window.__BAKED_INITIAL_CASES__ = null;
         alert('⚠️ กรุณาเชื่อมต่อ Supabase ก่อนกดส่งข้อมูลขึ้น Cloud');
         return;
       }
+      const activeCfg = getActiveSupabaseConfig();
       const cfg = getSiteConfig();
       const cases = getCases();
       const logs = getAuditLogs();
       const leaves = getLeaveRequests();
       const workLogs = getCaseWorkLogs();
       const apps = getApplications();
+
+      // Safety check against accidental overwrite of remote cases
+      try {
+        if (activeCfg && typeof fetch === 'function') {
+          const checkResp = await fetch(activeCfg.url + '/rest/v1/' + encodeURIComponent(activeCfg.table) + '?select=key,data', {
+            method: 'GET',
+            headers: buildSupabaseHeaders(activeCfg),
+            cache: 'no-store'
+          });
+          if (checkResp.ok) {
+            const remoteRows = await checkResp.json();
+            const remoteCasesRow = Array.isArray(remoteRows) ? remoteRows.find(r => r && r.key === 'cases') : null;
+            const remoteCount = (remoteCasesRow && Array.isArray(remoteCasesRow.data)) ? remoteCasesRow.data.length : 0;
+            if (isUsingUnverifiedInitialCases) {
+              alert('⚠️ เครื่องนี้ยังแสดงข้อมูลตัวอย่างเริ่มต้น ระบบไม่สามารถส่งข้อมูลตัวอย่างขึ้นไปทับ Supabase ได้ กรุณากด "ทดสอบเชื่อมต่อ & ดึงข้อมูลจาก Supabase" ก่อน');
+              return;
+            }
+            if (remoteCount > 0 && cases.length < remoteCount) {
+              const okConfirm = confirm(
+                `⚠️ คำเตือนความปลอดภัย!\n\nบน Supabase Cloud มีคดีอยู่ ${remoteCount} คดี แต่บนเครื่องนี้มี ${cases.length} คดี\nหากดำเนินการต่อ ข้อมูลบน Cloud จะถูกแทนที่ด้วยข้อมูลบนเครื่องนี้\n\nยืนยันส่งข้อมูลทับขึ้น Supabase หรือไม่?`
+              );
+              if (!okConfirm) return;
+            }
+          }
+        }
+      } catch (e) {}
+
       const results = await Promise.all([
         upsertSupabaseKey('siteConfig', cfg, true),
         upsertSupabaseKey('cases', cases, false),
@@ -4679,6 +4758,204 @@ window.__BAKED_INITIAL_CASES__ = null;
       if (results.every(Boolean)) {
         showToast('☁️ ส่งข้อมูลหน้าเว็บ ประกาศ รหัสผ่าน และคดีทั้งหมดขึ้น Supabase Cloud เรียบร้อยแล้ว!');
       }
+    }
+
+    function exportBackupJson() {
+      if (currentUserRole !== 'admin') {
+        alert('⚠️ เฉพาะผู้ดูแลระบบสูงสุด (Admin) เท่านั้น');
+        return;
+      }
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        version: 'dalisi-backup-v1',
+        cases: getCases(),
+        siteConfig: getSiteConfig(),
+        auditLogs: getAuditLogs(),
+        leaveRequests: getLeaveRequests(),
+        caseWorkLogs: getCaseWorkLogs(),
+        applications: getApplications()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `dalisi-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('✓ ดาวน์โหลดไฟล์สำรองข้อมูลเรียบร้อยแล้ว');
+    }
+
+    async function importBackupJson(inputEl) {
+      if (currentUserRole !== 'admin') {
+        alert('⚠️ เฉพาะผู้ดูแลระบบสูงสุด (Admin) เท่านั้น');
+        return;
+      }
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const importedCases = Array.isArray(parsed)
+          ? parsed
+          : (Array.isArray(parsed && parsed.cases) ? parsed.cases : null);
+        if (!importedCases) {
+          alert('⚠️ ไม่พบรายการคดี (cases) ในไฟล์สำรองข้อมูลนี้');
+          return;
+        }
+        const mergeMode = confirm(
+          `พบคดีในไฟล์สำรองทั้งหมด ${importedCases.length} คดี\n\nกด OK เพื่อ "ผสานเพิ่มเติม" เฉพาะเลขคดีที่ยังไม่มีในระบบ\nกด Cancel เพื่อยกเลิกการนำเข้า`
+        );
+        if (!mergeMode) return;
+        const current = getCases();
+        const existingIds = new Set(current.map(c => c && c.id));
+        const toAdd = normalizeCasesFromRemote(importedCases).filter(c => c && c.id && !existingIds.has(c.id));
+        const merged = [...toAdd, ...current];
+        hasCloudCasesSynced = true;
+        isUsingUnverifiedInitialCases = false;
+        saveCases(merged, { allowBeforeSync: true, allowInitialOverwrite: true });
+        showToast(`✓ กู้คืนคดีจากไฟล์สำรองเพิ่ม ${toAdd.length} คดี (รวมทั้งหมด ${merged.length} คดี)`);
+      } catch (err) {
+        alert('⚠️ อ่านไฟล์สำรองข้อมูลไม่สำเร็จ: ' + (err && err.message ? err.message : 'รูปแบบ JSON ไม่ถูกต้อง'));
+      } finally {
+        if (inputEl) inputEl.value = '';
+      }
+    }
+
+    function buildRecoveredCasesFromLogs() {
+      const auditAsc = [...getAuditLogs()].reverse();
+      const workLogsAsc = [...getCaseWorkLogs()].reverse();
+      const dummySubjects = new Set(initialCases.map(c => String(c.subject || '').trim()));
+      const map = new Map();
+
+      function ensureRec(id) {
+        if (!map.has(id)) {
+          map.set(id, {
+            id,
+            date: new Date().toISOString().slice(0, 10),
+            complainant: '(กู้คืนจาก Log - ไม่พบชื่อผู้แจ้งต้นฉบับ)',
+            phone: '-',
+            idCard: '-',
+            discordContact: '',
+            category: 'คดีอาญา (กู้คืนจากประวัติระบบ)',
+            subject: '',
+            location: '-',
+            details: '',
+            images: [],
+            status: 'รอดำเนินการ',
+            verdict: '',
+            dept: 'กองพิจารณาคดีและไต่สวน',
+            responsibleBy: '',
+            history: []
+          });
+        }
+        return map.get(id);
+      }
+
+      auditAsc.forEach(l => {
+        const id = String((l && l.targetId) || '').trim();
+        if (!/^CRIM-\d{4}-\d+$/i.test(id)) return;
+        const ts = String(l.timestamp || '');
+        const d = String(l.detail || '');
+        if ([...dummySubjects].some(s => s && d.includes(s))) return;
+        const c = ensureRec(id);
+        if (ts) c.date = ts.slice(0, 10);
+        if (l.actorLabel && !String(l.actorLabel).includes('Admin')) c.responsibleBy = l.actorLabel;
+
+        if (l.actionType === 'CASE_STATUS') {
+          const m = d.match(/จาก\s*"([^"]+)"\s*→\s*"([^"]+)"\s*(?:\((.+)\))?$/s);
+          if (m) {
+            const subj = (m[3] || '').trim();
+            c.status = m[2].trim();
+            if (subj) c.subject = subj;
+          }
+          c.history.push({ time: ts, note: `[${l.actorLabel}] ${l.summary}: ${d}` });
+        } else if (l.actionType === 'CASE_VERDICT') {
+          if (d.startsWith('คำตัดสิน:')) {
+            let v = d.replace(/^คำตัดสิน:\s*/, '');
+            if (/\(ตั้งเป็นตัดสินคดีแล้ว\)\s*$/.test(v)) {
+              v = v.replace(/\s*\(ตั้งเป็นตัดสินคดีแล้ว\)\s*$/, '').trim();
+              c.status = 'ตัดสินคดีแล้ว';
+            }
+            c.verdict = v;
+          } else if (d.includes('ล้างข้อความคำตัดสิน')) {
+            c.verdict = '';
+          }
+          c.history.push({ time: ts, note: `[${l.actorLabel}] ${l.summary}` });
+        } else if (l.actionType === 'CASE_EDIT') {
+          const sm = d.match(/สถานะ:\s*([^→]+)\s*→\s*(.+)$/);
+          if (sm) c.status = sm[2].trim();
+          if (d.startsWith('บันทึก:')) {
+            const noteText = d.replace(/^บันทึก:\s*/, '').trim();
+            c.details = c.details ? c.details + '\n\n' + noteText : noteText;
+          }
+          c.history.push({ time: ts, note: `[${l.actorLabel}] ${d}` });
+        } else if (l.actionType === 'WORKLOG') {
+          c.history.push({ time: ts, note: `[${l.actorLabel}] ${l.summary} (${d})` });
+        }
+      });
+
+      workLogsAsc.forEach(w => {
+        const id = String((w && w.caseId) || '').trim();
+        if (!/^CRIM-\d{4}-\d+$/i.test(id)) return;
+        const subj = String(w.subject || '').trim();
+        if (subj && dummySubjects.has(subj)) return;
+        const c = ensureRec(id);
+        if (w.date) c.date = w.date;
+        if (subj) c.subject = subj;
+        if (w.officerName && !c.responsibleBy) c.responsibleBy = w.officerName;
+        if (w.resultNote && !c.details) c.details = w.resultNote;
+        if (!c.verdict && w.resultNote && (w.resultNote.includes('คำพิพากษา') || w.resultNote.includes('ลงชื่อ'))) {
+          c.verdict = w.resultNote;
+        }
+        if (w.resultNote && w.resultNote.includes('พิพากษา') && c.status === 'รอดำเนินการ') {
+          c.status = 'ตัดสินคดีแล้ว';
+        }
+      });
+
+      const list = [];
+      map.forEach(c => {
+        if (!c.subject && !c.verdict && !c.details && c.history.length === 0) return;
+        if (!c.subject) c.subject = `คดี ${c.id} (กู้คืนจากประวัติคำตัดสิน/ระบบ)`;
+        if (!c.details) {
+          c.details = c.verdict
+            ? '[กู้คืนจากบันทึกคำตัดสิน/ประวัติระบบ — ข้อมูลคำร้องต้นฉบับถูกลบออกจากฐานข้อมูล]'
+            : '[กู้คืนจากประวัติระบบ — ข้อมูลรายละเอียดต้นฉบับถูกลบออกจากฐานข้อมูล]';
+        }
+        list.push(c);
+      });
+      return list.sort((a, b) => b.id.localeCompare(a.id));
+    }
+
+    function recoverCasesFromCloudLogs() {
+      if (currentUserRole !== 'admin') {
+        alert('⚠️ เฉพาะผู้ดูแลระบบสูงสุด (Admin) เท่านั้น');
+        return;
+      }
+      const recovered = buildRecoveredCasesFromLogs();
+      if (recovered.length === 0) {
+        alert('ไม่พบร่องรอยคดีที่กู้คืนได้ใน Audit Log / บันทึกงาน');
+        return;
+      }
+      const current = getCases();
+      const existingIds = new Set(current.map(c => c && c.id));
+      const toAdd = recovered.filter(c => !existingIds.has(c.id));
+      if (toAdd.length === 0) {
+        alert(`คดีทั้ง ${recovered.length} รายการที่พบในประวัติ Log มีอยู่ในระบบครบแล้ว`);
+        return;
+      }
+      const preview = toAdd.map(c => `• ${c.id}: ${c.subject} [${c.status}]`).join('\n');
+      const ok = confirm(
+        `พบคดีที่กู้คืนจาก Audit Log / บันทึกงาน ได้ ${toAdd.length} คดี:\n\n${preview}\n\nหมายเหตุ: ชื่อผู้แจ้ง/รูปหลักฐานต้นฉบับไม่สามารถกู้จาก Log ได้ แต่จะได้หัวข้อ คำตัดสิน สถานะ และประวัติจาก Log ครบ\n\nยืนยันนำเข้าสารบบคดีและอัปโหลดขึ้น Supabase หรือไม่?`
+      );
+      if (!ok) return;
+      const merged = [...toAdd, ...current];
+      hasCloudCasesSynced = true;
+      isUsingUnverifiedInitialCases = false;
+      saveCases(merged, { allowBeforeSync: true, allowInitialOverwrite: true });
+      logOfficerActivity('CASE_RECOVER', `กู้คืนคดีจาก Log จำนวน ${toAdd.length} คดี`, toAdd.map(c => c.id).join(', '));
+      showToast(`✓ กู้คืนคดีจาก Log เพิ่ม ${toAdd.length} คดีและซิงค์ขึ้น Supabase แล้ว`);
     }
 
     function clearSupabaseConfigOverride() {
@@ -8183,6 +8460,20 @@ window.__BAKED_INITIAL_CASES__ = null;
 
     function handleCitizenSubmit(e) {
       e.preventDefault();
+      if (isSupabaseReady && typeof fetch === 'function' && !hasCloudCasesSynced) {
+        pullAllFromSupabase(false).then(ok => {
+          if (ok && hasCloudCasesSynced) {
+            submitCitizenCaseCore();
+          } else {
+            alert('⚠️ ไม่สามารถเชื่อมต่อฐานข้อมูลกลางได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง');
+          }
+        });
+        return;
+      }
+      submitCitizenCaseCore();
+    }
+
+    function submitCitizenCaseCore() {
       const cfg = getSiteConfig();
       const fields = cfg.formFields || defaultSiteConfig.formFields;
       
@@ -8204,8 +8495,17 @@ window.__BAKED_INITIAL_CASES__ = null;
       const attachedImages = reportPendingImages.filter(isSafeImageSrc);
 
       const cases = getCases();
-      const count = cases.length + 1;
-      const newId = `CRIM-2026-${String(count).padStart(3, '0')}`;
+      let maxNum = 0;
+      cases.forEach(c => {
+        const m = String((c && c.id) || '').match(/(\d+)\s*$/);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (!isNaN(n) && n > maxNum) maxNum = n;
+        }
+      });
+      const count = Math.max(cases.length + 1, maxNum + 1);
+      const yearStr = String(new Date().getFullYear());
+      const newId = `CRIM-${yearStr}-${String(count).padStart(3, '0')}`;
 
       const now = new Date();
       const timeStr = now.toISOString().slice(0,10) + ' ' + now.toTimeString().slice(0,5);
